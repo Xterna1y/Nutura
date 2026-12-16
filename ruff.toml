@@ -1,0 +1,2 @@
+# Lets scripts/ and worker/ use the same rules as api/.
+extend = "api/pyproject.toml"

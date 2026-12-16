@@ -1,0 +1,26 @@
+[
+  {
+    "name": "handover example profile",
+    "answers": {
+      "can_escort": "SOMETIMES", "caregiver_break": "YES", "mobility": "NEEDS_HELP_OR_AID",
+      "recent_fall": "YES", "wandering": "SOMETIMES", "supervision_need": "SHORT_TIME",
+      "personal_care": "SOME", "nursing_need": "NO", "diagnosis_status": "YES"
+    },
+    "expected": ["REHAB", "EQUIPMENT_HOME_MOD", "DAY_CARE", "RESPITE", "NGO_SUPPORT", "PATIENT_TRANSPORT", "HOME_CARE"]
+  },
+  {
+    "name": "no transport when the caregiver can always escort",
+    "answers": { "can_escort": "YES", "mobility": "WHEELCHAIR" },
+    "expected": ["REHAB", "EQUIPMENT_HOME_MOD"]
+  },
+  {
+    "name": "worried but not diagnosed",
+    "answers": { "diagnosis_status": "WORRIED" },
+    "expected": ["MEMORY_CLINIC"]
+  },
+  {
+    "name": "nothing to suggest",
+    "answers": { "recent_fall": "NOT_SURE", "wandering": "NEVER", "mobility": "WALKS_ALONE" },
+    "expected": []
+  }
+]

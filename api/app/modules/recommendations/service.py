@@ -1,0 +1,87 @@
+"""Collects the inputs, calls the engine and stores the result."""
+
+from dataclasses import asdict
+from datetime import date
+from typing import Any
+
+from app.core import codes
+from app.core.db import Row, Session
+from app.core.errors import AppError, FieldError, not_found
+from app.domain.engine.pipeline import ALGORITHM_VERSION, recommend
+from app.domain.engine.types import Item, Reference
+from app.domain.profile import MatchingProfile
+from app.modules.directory.repository import directory_repository
+from app.modules.directory.service import to_engine, to_summary
+from app.modules.home.repository import home_repository
+from app.modules.profile.repository import profile_repository
+from app.modules.recommendations.repository import recommendation_repository
+from app.modules.recommendations.schemas import RecommendationIn, RunOut
+
+
+def reference() -> Reference:
+    return Reference(
+        concern_categories={c["code"]: tuple(c["categories"]) for c in codes.load("concerns")},
+        suggestion_rules=codes.load("suggestions"),
+    )
+
+
+def to_out(run: Row) -> RunOut:
+    keys = ("status", "profile_version_id", "approved_categories", "config_version", "algorithm_version")
+    return RunOut(run_id=run["id"], **{k: run[k] for k in keys}, **run["snapshot"]["result"])
+
+
+def create_run(session: Session, body: RecommendationIn) -> RunOut:
+    version = profile_repository(session).get_version(str(body.profile_version_id))
+    if version is None:
+        raise not_found("Profile version")
+    profile = MatchingProfile.model_validate(version["matching_profile"])
+    if missing := set(profile.categories_sought) - set(body.approved_categories):
+        raise AppError(
+            422,
+            "VALIDATION_FAILED",
+            f"Categories the caregiver asked for are missing: {sorted(missing)}",
+            [FieldError(field="approved_categories", code="MISSING_SOUGHT_CATEGORY")],
+        )
+
+    rows = {r["id"]: r for r in directory_repository(session).candidates(profile.area.postcode)}
+    concerns = home_repository(session).active_concerns()
+    runs = recommendation_repository(session)
+    config = runs.active_config()
+
+    result = recommend(
+        profile=profile,
+        services=[to_engine(r) for r in rows.values()],
+        approved_categories=body.approved_categories,
+        concerns=[c["concern_code"] for c in concerns],
+        config=config,
+        reference=reference(),
+        today=date.today(),
+        relaxed_distance_km=body.relaxed_distance_km,
+    )
+
+    def item_out(i: Item) -> dict[str, Any]:
+        summary = to_summary(rows[i.service_id]).model_dump(mode="json")
+        return {**asdict(i), "distance_km": round(i.distance_km, 1), "service": summary}
+
+    groups = {
+        "confirmed": [item_out(i) for i in result.confirmed],
+        "unconfirmed": [item_out(i) for i in result.unconfirmed],
+    }
+    run = {
+        "profile_version_id": version["id"],
+        "config_version": config.version,
+        "algorithm_version": ALGORITHM_VERSION,
+        "approved_categories": body.approved_categories,
+        "snapshot": {
+            "relaxed_distance_km": body.relaxed_distance_km,
+            "concern_codes": sorted({c["concern_code"] for c in concerns}),
+            "result": {
+                **groups,
+                "suggested_categories": [{"code": c, "because": b} for c, b in result.suggested_categories],
+                "relaxation_options": [asdict(o) for o in result.relaxation_options],
+            },
+        },
+    }
+    items = [{**i, "group": group} for group, found in groups.items() for i in found]
+    run_id = runs.add_run(run, items, [c["id"] for c in concerns])
+    return to_out({**run, "id": run_id, "status": "current"})

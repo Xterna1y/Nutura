@@ -1,0 +1,24 @@
+# Secrets. Only the .env.example files are committed.
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pt
+
+# Node and Expo
+node_modules/
+.expo/
+dist/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "name": {
+    "en": "Talian Kasih (Malaysian government care line)",
+    "ms": "Talian Kasih"
+  },
+  "phone": "15999",
+  "verified_by_team": false,
+  "_note": "Call and confirm this before the demo, then set verified_by_team to true."
+}

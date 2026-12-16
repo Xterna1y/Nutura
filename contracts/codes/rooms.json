@@ -1,0 +1,44 @@
+[
+  {
+    "code": "BATHROOM",
+    "label": {
+      "en": "Bathroom",
+      "ms": "Bilik air"
+    }
+  },
+  {
+    "code": "BEDROOM",
+    "label": {
+      "en": "Bedroom",
+      "ms": "Bilik tidur"
+    }
+  },
+  {
+    "code": "LIVING_ROOM",
+    "label": {
+      "en": "Living room",
+      "ms": "Ruang tamu"
+    }
+  },
+  {
+    "code": "KITCHEN",
+    "label": {
+      "en": "Kitchen",
+      "ms": "Dapur"
+    }
+  },
+  {
+    "code": "STAIRS",
+    "label": {
+      "en": "Stairs",
+      "ms": "Tangga"
+    }
+  },
+  {
+    "code": "OTHER",
+    "label": {
+      "en": "Other",
+      "ms": "Lain-lain"
+    }
+  }
+]

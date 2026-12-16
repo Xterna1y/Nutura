@@ -1,0 +1,1263 @@
+openapi: 3.1.0
+info:
+  title: NUTURA API
+  version: 0.1.0
+paths:
+  /v1/health:
+    get:
+      tags:
+      - health
+      summary: Health
+      operationId: health_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Health V1 Health Get
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/onboarding/schema:
+    get:
+      tags:
+      - profile
+      summary: Onboarding Schema
+      operationId: onboarding_schema_v1_onboarding_schema_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingSchema'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/consents:
+    post:
+      tags:
+      - profile
+      summary: Set Consent
+      operationId: set_consent_v1_consents_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/voice/interpret:
+    post:
+      tags:
+      - profile
+      summary: Voice Interpret
+      operationId: voice_interpret_v1_voice_interpret_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InterpretIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterpretOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/profile/versions:
+    post:
+      tags:
+      - profile
+      summary: Save Profile
+      operationId: save_profile_v1_profile_versions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchingProfile'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileVersionOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/recommendations:
+    post:
+      tags:
+      - recommendations
+      summary: Create
+      operationId: create_v1_recommendations_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/recommendations/current:
+    get:
+      tags:
+      - recommendations
+      summary: Current
+      operationId: current_v1_recommendations_current_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/services/{service_id}:
+    get:
+      tags:
+      - directory
+      summary: Get Service
+      operationId: get_service_v1_services__service_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Service Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetail'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Not Found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unprocessable Entity
+  /v1/assessments:
+    post:
+      tags:
+      - home
+      summary: Create Assessment
+      operationId: create_assessment_v1_assessments_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_create_assessment_v1_assessments_post'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentOut'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - HTTPBearer: []
+  /v1/concerns/{concern_id}:
+    patch:
+      tags:
+      - home
+      summary: Update Concern
+      operationId: update_concern_v1_concerns__concern_id__patch
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: concern_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Concern Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConcernAction'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConcernOut'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Not Found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unprocessable Entity
+components:
+  schemas:
+    Area:
+      properties:
+        postcode:
+          type: string
+          title: Postcode
+      type: object
+      required:
+      - postcode
+      title: Area
+    AssessmentOut:
+      properties:
+        assessment_id:
+          type: string
+          title: Assessment Id
+        room_type:
+          type: string
+          title: Room Type
+        status:
+          type: string
+          enum:
+          - queued
+          - processing
+          - completed
+          - partial
+          - failed
+          title: Status
+        model_version:
+          type: string
+          title: Model Version
+        concerns:
+          items:
+            $ref: '#/components/schemas/ConcernOut'
+          type: array
+          title: Concerns
+      type: object
+      required:
+      - assessment_id
+      - room_type
+      - status
+      - model_version
+      - concerns
+      title: AssessmentOut
+    Body_create_assessment_v1_assessments_post:
+      properties:
+        room_type:
+          type: string
+          title: Room Type
+        manual_concerns:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Manual Concerns
+        photos:
+          anyOf:
+          - items:
+              type: string
+              format: binary
+              contentMediaType: application/octet-stream
+            type: array
+          - type: 'null'
+          title: Photos
+      type: object
+      required:
+      - room_type
+      title: Body_create_assessment_v1_assessments_post
+    ConcernAction:
+      properties:
+        action:
+          type: string
+          enum:
+          - confirm
+          - dismiss
+          title: Action
+      type: object
+      required:
+      - action
+      title: ConcernAction
+    ConcernOut:
+      properties:
+        id:
+          type: string
+          title: Id
+        room_type:
+          type: string
+          title: Room Type
+        concern_code:
+          type: string
+          title: Concern Code
+        source:
+          type: string
+          enum:
+          - ai
+          - manual
+          title: Source
+        status:
+          type: string
+          enum:
+          - potential
+          - confirmed
+          - dismissed
+          - resolved
+          - expired
+          title: Status
+      type: object
+      required:
+      - id
+      - room_type
+      - concern_code
+      - source
+      - status
+      title: ConcernOut
+    ConsentIn:
+      properties:
+        purpose:
+          type: string
+          enum:
+          - general
+          - home_photo
+          title: Purpose
+        notice_version:
+          type: string
+          title: Notice Version
+        granted:
+          type: boolean
+          title: Granted
+      type: object
+      required:
+      - purpose
+      - notice_version
+      - granted
+      title: ConsentIn
+    ConsentOut:
+      properties:
+        purpose:
+          type: string
+          title: Purpose
+        notice_version:
+          type: string
+          title: Notice Version
+        granted_at:
+          type: string
+          format: date-time
+          title: Granted At
+        withdrawn_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Withdrawn At
+      type: object
+      required:
+      - purpose
+      - notice_version
+      - granted_at
+      - withdrawn_at
+      title: ConsentOut
+    ErrorBody:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        fields:
+          items:
+            $ref: '#/components/schemas/FieldError'
+          type: array
+          title: Fields
+          default: []
+      type: object
+      required:
+      - code
+      - message
+      title: ErrorBody
+    ErrorEnvelope:
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorBody'
+      type: object
+      required:
+      - error
+      title: ErrorEnvelope
+    FieldError:
+      properties:
+        field:
+          type: string
+          title: Field
+        code:
+          type: string
+          title: Code
+      type: object
+      required:
+      - field
+      - code
+      title: FieldError
+    InterpretIn:
+      properties:
+        question_id:
+          type: string
+          title: Question Id
+        transcript:
+          type: string
+          title: Transcript
+        language:
+          type: string
+          enum:
+          - en
+          - ms
+          title: Language
+          default: en
+      type: object
+      required:
+      - question_id
+      - transcript
+      title: InterpretIn
+    InterpretOut:
+      properties:
+        option_codes:
+          items:
+            type: string
+          type: array
+          title: Option Codes
+        confidence:
+          type: number
+          title: Confidence
+        alternatives:
+          items:
+            type: string
+          type: array
+          title: Alternatives
+        command:
+          anyOf:
+          - type: string
+            enum:
+            - REPEAT
+            - BACK
+          - type: 'null'
+          title: Command
+      type: object
+      required:
+      - option_codes
+      - confidence
+      - alternatives
+      title: InterpretOut
+    ItemOut:
+      properties:
+        service_id:
+          type: string
+          title: Service Id
+        service:
+          $ref: '#/components/schemas/ServiceSummary'
+        rank:
+          type: integer
+          title: Rank
+        display_score:
+          type: integer
+          title: Display Score
+        base_score:
+          type: number
+          title: Base Score
+        boost:
+          type: number
+          title: Boost
+        distance_km:
+          type: number
+          title: Distance Km
+        reasons:
+          items:
+            $ref: '#/components/schemas/ReasonOut'
+          type: array
+          title: Reasons
+      type: object
+      required:
+      - service_id
+      - service
+      - rank
+      - display_score
+      - base_score
+      - boost
+      - distance_km
+      - reasons
+      title: ItemOut
+    MatchingProfile:
+      properties:
+        schema_version:
+          type: string
+          const: '1.0'
+          title: Schema Version
+          default: '1.0'
+        area:
+          $ref: '#/components/schemas/Area'
+        distance_limit_km:
+          anyOf:
+          - type: integer
+          - type: string
+            const: ANY
+          title: Distance Limit Km
+        can_escort:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Can Escort
+        caregiver_break:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Caregiver Break
+        categories_sought:
+          items:
+            type: string
+          type: array
+          title: Categories Sought
+        budget_band:
+          type: string
+          title: Budget Band
+        schedule_slots:
+          items:
+            type: string
+          type: array
+          title: Schedule Slots
+          default: []
+        age_band:
+          type: string
+          title: Age Band
+        mobility:
+          type: string
+          title: Mobility
+        recent_fall:
+          type: string
+          title: Recent Fall
+        wandering:
+          type: string
+          title: Wandering
+        supervision_need:
+          type: string
+          title: Supervision Need
+        personal_care:
+          type: string
+          title: Personal Care
+        nursing_need:
+          type: string
+          title: Nursing Need
+        languages:
+          items:
+            type: string
+          type: array
+          title: Languages
+        diagnosis_status:
+          type: string
+          title: Diagnosis Status
+        referral_status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Referral Status
+        stage:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Stage
+        citizenship:
+          type: string
+          title: Citizenship
+        oku_status:
+          type: string
+          title: Oku Status
+        income_band:
+          type: string
+          title: Income Band
+        input_modes:
+          additionalProperties:
+            type: string
+            enum:
+            - VOICE
+            - TAP
+          type: object
+          title: Input Modes
+          default: {}
+      additionalProperties: false
+      type: object
+      required:
+      - area
+      - distance_limit_km
+      - categories_sought
+      - budget_band
+      - age_band
+      - mobility
+      - recent_fall
+      - wandering
+      - supervision_need
+      - personal_care
+      - nursing_need
+      - languages
+      - diagnosis_status
+      - citizenship
+      - oku_status
+      - income_band
+      title: MatchingProfile
+      description: 'Answer codes are checked against contracts/codes/options.json
+        in modules/profile/service.py.
+
+
+        A field is left out only when its question was not shown or was optional.
+
+        "Not sure" is NOT_SURE and "prefer not to say" is NOT_DISCLOSED, never null.'
+    OnboardingSchema:
+      properties:
+        schema_version:
+          type: string
+          title: Schema Version
+        questions:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Questions
+        suggestions:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Suggestions
+      type: object
+      required:
+      - schema_version
+      - questions
+      - suggestions
+      title: OnboardingSchema
+    ProfileVersionOut:
+      properties:
+        profile_version_id:
+          type: string
+          title: Profile Version Id
+        version_no:
+          type: integer
+          title: Version No
+      type: object
+      required:
+      - profile_version_id
+      - version_no
+      title: ProfileVersionOut
+    ReasonOut:
+      properties:
+        code:
+          type: string
+          title: Code
+        params:
+          additionalProperties: true
+          type: object
+          title: Params
+          default: {}
+      type: object
+      required:
+      - code
+      title: ReasonOut
+    RecommendationIn:
+      properties:
+        profile_version_id:
+          type: string
+          format: uuid
+          title: Profile Version Id
+        approved_categories:
+          items:
+            type: string
+          type: array
+          minItems: 1
+          title: Approved Categories
+        relaxed_distance_km:
+          anyOf:
+          - type: integer
+            enum:
+            - 10
+            - 20
+            - 30
+          - type: 'null'
+          title: Relaxed Distance Km
+      type: object
+      required:
+      - profile_version_id
+      - approved_categories
+      title: RecommendationIn
+    RelaxationOut:
+      properties:
+        type:
+          type: string
+          enum:
+          - DISTANCE
+          - CATEGORY
+          title: Type
+        would_find:
+          type: integer
+          title: Would Find
+        distance_limit_km:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Distance Limit Km
+        category:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Category
+      type: object
+      required:
+      - type
+      - would_find
+      title: RelaxationOut
+    Rule:
+      properties:
+        attribute:
+          type: string
+          title: Attribute
+        operator:
+          type: string
+          title: Operator
+        value:
+          items:
+            type: string
+          type: array
+          title: Value
+          default: []
+      type: object
+      required:
+      - attribute
+      - operator
+      title: Rule
+    RunOut:
+      properties:
+        run_id:
+          type: string
+          title: Run Id
+        status:
+          type: string
+          enum:
+          - current
+          - outdated
+          title: Status
+        profile_version_id:
+          type: string
+          title: Profile Version Id
+        approved_categories:
+          items:
+            type: string
+          type: array
+          title: Approved Categories
+        config_version:
+          type: integer
+          title: Config Version
+        algorithm_version:
+          type: string
+          title: Algorithm Version
+        confirmed:
+          items:
+            $ref: '#/components/schemas/ItemOut'
+          type: array
+          title: Confirmed
+        unconfirmed:
+          items:
+            $ref: '#/components/schemas/ItemOut'
+          type: array
+          title: Unconfirmed
+        suggested_categories:
+          items:
+            $ref: '#/components/schemas/SuggestedCategory'
+          type: array
+          title: Suggested Categories
+        relaxation_options:
+          items:
+            $ref: '#/components/schemas/RelaxationOut'
+          type: array
+          title: Relaxation Options
+      type: object
+      required:
+      - run_id
+      - status
+      - profile_version_id
+      - approved_categories
+      - config_version
+      - algorithm_version
+      - confirmed
+      - unconfirmed
+      - suggested_categories
+      - relaxation_options
+      title: RunOut
+    ServiceDetail:
+      properties:
+        id:
+          type: string
+          title: Id
+        name_en:
+          type: string
+          title: Name En
+        name_ms:
+          type: string
+          title: Name Ms
+        category_code:
+          type: string
+          title: Category Code
+        last_verified_at:
+          type: string
+          format: date
+          title: Last Verified At
+        is_demo:
+          type: boolean
+          title: Is Demo
+        also_provides:
+          items:
+            type: string
+          type: array
+          title: Also Provides
+        description_en:
+          type: string
+          title: Description En
+        provider_name:
+          type: string
+          title: Provider Name
+        phone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Phone
+        whatsapp:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Whatsapp
+        website:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Website
+        area_name:
+          type: string
+          title: Area Name
+        home_based:
+          type: boolean
+          title: Home Based
+        step_free:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Step Free
+        transport:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Transport
+        nursing_care:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Nursing Care
+        dementia_trained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Dementia Trained
+        secure_environment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Secure Environment
+        personal_care:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          title: Personal Care
+        stages_served:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Stages Served
+        languages:
+          items:
+            type: string
+          type: array
+          title: Languages
+        schedule:
+          items:
+            type: string
+          type: array
+          title: Schedule
+        cost_min:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Cost Min
+        cost_max:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Cost Max
+        cost_unit:
+          type: string
+          title: Cost Unit
+        subsidy_accepted:
+          type: boolean
+          title: Subsidy Accepted
+        rules:
+          items:
+            $ref: '#/components/schemas/Rule'
+          type: array
+          title: Rules
+        source_type:
+          type: string
+          title: Source Type
+        source_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Url
+        unknown_fields:
+          items:
+            type: string
+          type: array
+          title: Unknown Fields
+      type: object
+      required:
+      - id
+      - name_en
+      - name_ms
+      - category_code
+      - last_verified_at
+      - is_demo
+      - also_provides
+      - description_en
+      - provider_name
+      - phone
+      - whatsapp
+      - website
+      - area_name
+      - home_based
+      - step_free
+      - transport
+      - nursing_care
+      - dementia_trained
+      - secure_environment
+      - personal_care
+      - stages_served
+      - languages
+      - schedule
+      - cost_min
+      - cost_max
+      - cost_unit
+      - subsidy_accepted
+      - rules
+      - source_type
+      - source_url
+      - unknown_fields
+      title: ServiceDetail
+    ServiceSummary:
+      properties:
+        id:
+          type: string
+          title: Id
+        name_en:
+          type: string
+          title: Name En
+        name_ms:
+          type: string
+          title: Name Ms
+        category_code:
+          type: string
+          title: Category Code
+        last_verified_at:
+          type: string
+          format: date
+          title: Last Verified At
+        is_demo:
+          type: boolean
+          title: Is Demo
+      type: object
+      required:
+      - id
+      - name_en
+      - name_ms
+      - category_code
+      - last_verified_at
+      - is_demo
+      title: ServiceSummary
+      description: What a result card needs.
+    SuggestedCategory:
+      properties:
+        code:
+          type: string
+          title: Code
+        because:
+          type: string
+          title: Because
+      type: object
+      required:
+      - code
+      - because
+      title: SuggestedCategory
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer

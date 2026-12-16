@@ -1,0 +1,87 @@
+"""Reads the service directory. Owner: Ki Hurn."""
+
+from typing import Any, Protocol
+
+from app.core.db import Row, Session
+from app.modules.directory import seed_loader
+
+
+class DirectoryRepository(Protocol):
+    def area_of(self, postcode: str) -> str | None:
+        """Area code for a Klang Valley postcode, or None if it is outside."""
+
+    def candidates(self, postcode: str) -> list[Row]:
+        """Active, verified services with distance_km and covers_area. The engine does the rest."""
+
+    def get(self, service_id: str) -> Row | None: ...
+
+
+class MemoryDirectory:
+    def area_of(self, postcode: str) -> str | None:
+        place = seed_loader.postcodes().get(postcode)
+        return place["area_code"] if place else None
+
+    def _row(self, s: Row) -> Row:
+        return {**s, "last_verified_at": seed_loader.verified_on(s)}
+
+    def candidates(self, postcode: str) -> list[Row]:
+        here = seed_loader.postcodes()[postcode]
+        return [
+            {
+                **self._row(s),
+                "distance_km": seed_loader.distance_km(here, s),
+                "covers_area": here["area_code"] in s["coverage"],
+            }
+            for s in seed_loader.services()
+        ]
+
+    def get(self, service_id: str) -> Row | None:
+        return next((self._row(s) for s in seed_loader.services() if s["id"] == service_id), None)
+
+
+_SELECT = """
+select s.id::text, s.name_en, s.name_ms, s.description_en, s.category_code, s.also_provides,
+       s.area_name, s.home_based, s.step_free, s.transport, s.nursing_care, s.dementia_trained,
+       s.secure_environment, s.personal_care, s.stages_served, s.status, s.verification_status,
+       s.last_verified_at, s.source_type, s.source_url, s.is_demo,
+       p.name as provider_name, p.phone, p.whatsapp, p.website,
+       c.amount_min::float as cost_min, c.amount_max::float as cost_max,
+       coalesce(c.unit, 'unknown') as cost_unit, coalesce(c.subsidy_accepted, false) as subsidy_accepted,
+       array(select language_code from service_language x where x.service_id = s.id order by 1) as languages,
+       array(select slot_code from service_schedule x where x.service_id = s.id order by 1) as schedule,
+       coalesce((select jsonb_agg(jsonb_build_object(
+                   'attribute', attribute, 'operator', operator, 'value', value) order by attribute, operator)
+                 from service_eligibility_rule x where x.service_id = s.id), '[]') as rules
+       {extra}
+from service s
+join provider p on p.id = s.provider_id
+left join service_cost c on c.service_id = s.id
+"""
+
+
+class PostgresDirectory:
+    def __init__(self, conn: Any):
+        self.conn = conn
+
+    def area_of(self, postcode: str) -> str | None:
+        row = self.conn.execute(
+            "select area_code from postcode_centroid where postcode = %s", [postcode]
+        ).fetchone()
+        return row["area_code"] if row else None
+
+    def candidates(self, postcode: str) -> list[Row]:
+        extra = """, st_distance(s.location, h.geom) / 1000 as distance_km,
+            exists(select 1 from service_coverage_area a
+                   where a.service_id = s.id and a.area_code = h.area_code) as covers_area"""
+        sql = _SELECT.format(extra=extra) + (
+            "cross join (select geom, area_code from postcode_centroid where postcode = %s) h "
+            "where s.status = 'active' and s.verification_status = 'verified'"
+        )
+        return self.conn.execute(sql, [postcode]).fetchall()
+
+    def get(self, service_id: str) -> Row | None:
+        return self.conn.execute(_SELECT.format(extra="") + " where s.id = %s", [service_id]).fetchone()
+
+
+def directory_repository(session: Session) -> DirectoryRepository:
+    return PostgresDirectory(session.conn) if session.conn else MemoryDirectory()

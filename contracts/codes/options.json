@@ -1,0 +1,1476 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "A1",
+      "part": "A",
+      "field": "categories_sought",
+      "type": "multi",
+      "title": {
+        "en": "What kind of help are you looking for?",
+        "ms": "Apakah jenis bantuan yang anda cari?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "MEMORY_CLINIC",
+          "label": {
+            "en": "Memory clinic",
+            "ms": "Klinik memori"
+          },
+          "phrases": [
+            "memory clinic",
+            "clinic",
+            "doctor",
+            "specialist"
+          ]
+        },
+        {
+          "code": "HOME_CARE",
+          "label": {
+            "en": "Home care",
+            "ms": "Penjagaan di rumah"
+          },
+          "phrases": [
+            "home care",
+            "carer at home",
+            "come to the house",
+            "helper at home"
+          ]
+        },
+        {
+          "code": "DAY_CARE",
+          "label": {
+            "en": "Day care",
+            "ms": "Jagaan harian"
+          },
+          "phrases": [
+            "day care",
+            "daycare",
+            "day centre",
+            "day center"
+          ]
+        },
+        {
+          "code": "RESPITE",
+          "label": {
+            "en": "Respite care",
+            "ms": "Jagaan gantian"
+          },
+          "phrases": [
+            "respite",
+            "short stay",
+            "short break"
+          ]
+        },
+        {
+          "code": "NURSING_HOME",
+          "label": {
+            "en": "Nursing home",
+            "ms": "Rumah jagaan"
+          },
+          "phrases": [
+            "nursing home",
+            "care home",
+            "residential"
+          ]
+        },
+        {
+          "code": "REHAB",
+          "label": {
+            "en": "Rehabilitation",
+            "ms": "Pemulihan"
+          },
+          "phrases": [
+            "rehab",
+            "rehabilitation",
+            "physiotherapy",
+            "physio",
+            "therapy"
+          ]
+        },
+        {
+          "code": "NGO_SUPPORT",
+          "label": {
+            "en": "Support group or NGO",
+            "ms": "Kumpulan sokongan atau NGO"
+          },
+          "phrases": [
+            "support group",
+            "ngo",
+            "charity"
+          ]
+        },
+        {
+          "code": "PATIENT_TRANSPORT",
+          "label": {
+            "en": "Patient transport",
+            "ms": "Pengangkutan pesakit"
+          },
+          "phrases": [
+            "transport",
+            "ambulance",
+            "ride"
+          ]
+        },
+        {
+          "code": "EQUIPMENT_HOME_MOD",
+          "label": {
+            "en": "Equipment and home changes",
+            "ms": "Peralatan dan ubah suai rumah"
+          },
+          "phrases": [
+            "equipment",
+            "grab bar",
+            "wheelchair rental",
+            "home modification",
+            "home changes"
+          ]
+        },
+        {
+          "code": "SUGGEST",
+          "label": {
+            "en": "Suggest for me",
+            "ms": "Cadangkan untuk saya"
+          },
+          "phrases": [
+            "suggest",
+            "suggest for me",
+            "not sure",
+            "don't know"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "part": "A",
+      "field": "caregiver_break",
+      "type": "single",
+      "title": {
+        "en": "Do you need a break or support for yourself?",
+        "ms": "Adakah anda perlukan rehat atau sokongan untuk diri sendiri?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "i do"
+          ]
+        },
+        {
+          "code": "LATER",
+          "label": {
+            "en": "Maybe later",
+            "ms": "Mungkin nanti"
+          },
+          "phrases": [
+            "later",
+            "maybe",
+            "not now"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope",
+            "i'm fine",
+            "i am fine"
+          ]
+        }
+      ],
+      "droppable": 2
+    },
+    {
+      "id": "A3",
+      "part": "A",
+      "field": "distance_limit_km",
+      "type": "single",
+      "title": {
+        "en": "How far can you travel for care?",
+        "ms": "Berapa jauh anda boleh pergi untuk mendapatkan penjagaan?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "KM_5",
+          "label": {
+            "en": "Up to 5 km",
+            "ms": "Sehingga 5 km"
+          },
+          "phrases": [],
+          "value": 5,
+          "range": [
+            0,
+            5
+          ]
+        },
+        {
+          "code": "KM_10",
+          "label": {
+            "en": "Up to 10 km",
+            "ms": "Sehingga 10 km"
+          },
+          "phrases": [],
+          "value": 10,
+          "range": [
+            10,
+            10
+          ]
+        },
+        {
+          "code": "KM_20",
+          "label": {
+            "en": "Up to 20 km",
+            "ms": "Sehingga 20 km"
+          },
+          "phrases": [],
+          "value": 20,
+          "range": [
+            20,
+            20
+          ]
+        },
+        {
+          "code": "ANY",
+          "label": {
+            "en": "Any distance",
+            "ms": "Mana-mana jarak"
+          },
+          "phrases": [
+            "any distance",
+            "anywhere",
+            "doesn't matter",
+            "any"
+          ],
+          "value": "ANY"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "part": "A",
+      "field": "can_escort",
+      "type": "single",
+      "title": {
+        "en": "Can you take them to appointments yourself?",
+        "ms": "Bolehkah anda membawa mereka ke temu janji sendiri?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "i can"
+          ]
+        },
+        {
+          "code": "SOMETIMES",
+          "label": {
+            "en": "Sometimes",
+            "ms": "Kadang-kadang"
+          },
+          "phrases": [
+            "sometimes",
+            "depends"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope",
+            "i can't",
+            "i cannot"
+          ]
+        }
+      ],
+      "droppable": 1
+    },
+    {
+      "id": "A5",
+      "part": "A",
+      "field": "budget_band",
+      "type": "single",
+      "title": {
+        "en": "What is your monthly budget for care?",
+        "ms": "Berapakah bajet bulanan anda untuk penjagaan?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "FREE_ONLY",
+          "label": {
+            "en": "Free services only",
+            "ms": "Perkhidmatan percuma sahaja"
+          },
+          "phrases": [
+            "free",
+            "free only",
+            "no budget"
+          ],
+          "range": [
+            0,
+            0
+          ]
+        },
+        {
+          "code": "U500",
+          "label": {
+            "en": "Under RM500",
+            "ms": "Bawah RM500"
+          },
+          "phrases": [],
+          "range": [
+            1,
+            499.99
+          ]
+        },
+        {
+          "code": "RM500_1500",
+          "label": {
+            "en": "RM500 to RM1,500",
+            "ms": "RM500 hingga RM1,500"
+          },
+          "phrases": [],
+          "range": [
+            500,
+            1500
+          ]
+        },
+        {
+          "code": "RM1500_3000",
+          "label": {
+            "en": "RM1,500 to RM3,000",
+            "ms": "RM1,500 hingga RM3,000"
+          },
+          "phrases": [],
+          "range": [
+            1500.01,
+            3000
+          ]
+        },
+        {
+          "code": "O3000",
+          "label": {
+            "en": "Over RM3,000",
+            "ms": "Lebih RM3,000"
+          },
+          "phrases": [],
+          "range": [
+            3000.01,
+            1000000
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "part": "A",
+      "field": "schedule_slots",
+      "type": "multi",
+      "title": {
+        "en": "When do you need help?",
+        "ms": "Bilakah anda perlukan bantuan?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "WEEKDAY_DAY",
+          "label": {
+            "en": "Weekdays, daytime",
+            "ms": "Hari bekerja, siang"
+          },
+          "phrases": [
+            "weekday",
+            "weekdays",
+            "daytime",
+            "office hours"
+          ]
+        },
+        {
+          "code": "EVENING",
+          "label": {
+            "en": "Evenings",
+            "ms": "Waktu petang dan malam"
+          },
+          "phrases": [
+            "evening",
+            "evenings"
+          ]
+        },
+        {
+          "code": "WEEKEND",
+          "label": {
+            "en": "Weekends",
+            "ms": "Hujung minggu"
+          },
+          "phrases": [
+            "weekend",
+            "weekends",
+            "saturday",
+            "sunday"
+          ]
+        },
+        {
+          "code": "OVERNIGHT",
+          "label": {
+            "en": "Overnight",
+            "ms": "Sepanjang malam"
+          },
+          "phrases": [
+            "overnight",
+            "at night"
+          ]
+        },
+        {
+          "code": "H24",
+          "label": {
+            "en": "24 hours",
+            "ms": "24 jam"
+          },
+          "phrases": [
+            "24 hours",
+            "twenty four hours",
+            "all day and night",
+            "round the clock"
+          ]
+        },
+        {
+          "code": "FLEXIBLE",
+          "label": {
+            "en": "Flexible",
+            "ms": "Fleksibel"
+          },
+          "phrases": [
+            "flexible",
+            "any time",
+            "anytime"
+          ]
+        }
+      ],
+      "visible_when": [
+        {
+          "field": "categories_sought",
+          "not_subset_of": [
+            "MEMORY_CLINIC",
+            "EQUIPMENT_HOME_MOD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "part": "B",
+      "field": "postcode",
+      "type": "postcode",
+      "title": {
+        "en": "Where do they live?",
+        "ms": "Di manakah mereka tinggal?"
+      },
+      "required": true,
+      "voice": false,
+      "options": [],
+      "help": {
+        "en": "Enter their 5-digit postcode",
+        "ms": "Masukkan poskod 5 digit mereka"
+      }
+    },
+    {
+      "id": "B2",
+      "part": "B",
+      "field": "age_band",
+      "type": "single",
+      "title": {
+        "en": "How old are they?",
+        "ms": "Berapakah umur mereka?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "U60",
+          "label": {
+            "en": "Under 60",
+            "ms": "Bawah 60"
+          },
+          "phrases": [],
+          "range": [
+            18,
+            59
+          ]
+        },
+        {
+          "code": "A60_64",
+          "label": {
+            "en": "60 to 64",
+            "ms": "60 hingga 64"
+          },
+          "phrases": [],
+          "range": [
+            60,
+            64
+          ]
+        },
+        {
+          "code": "A65_74",
+          "label": {
+            "en": "65 to 74",
+            "ms": "65 hingga 74"
+          },
+          "phrases": [],
+          "range": [
+            65,
+            74
+          ]
+        },
+        {
+          "code": "A75_PLUS",
+          "label": {
+            "en": "75 or older",
+            "ms": "75 ke atas"
+          },
+          "phrases": [],
+          "range": [
+            75,
+            120
+          ]
+        },
+        {
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu menyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "part": "B",
+      "field": "mobility",
+      "type": "single",
+      "title": {
+        "en": "How do they get around?",
+        "ms": "Bagaimanakah mereka bergerak?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "WALKS_ALONE",
+          "label": {
+            "en": "Walks alone",
+            "ms": "Berjalan sendiri"
+          },
+          "phrases": [
+            "walks alone",
+            "walk alone",
+            "walks by himself",
+            "walks by herself",
+            "no help"
+          ]
+        },
+        {
+          "code": "NEEDS_HELP_OR_AID",
+          "label": {
+            "en": "Needs help or a walking aid",
+            "ms": "Perlukan bantuan atau alat berjalan"
+          },
+          "phrases": [
+            "walking stick",
+            "walker",
+            "walking frame",
+            "needs help",
+            "cane"
+          ]
+        },
+        {
+          "code": "WHEELCHAIR",
+          "label": {
+            "en": "Uses a wheelchair",
+            "ms": "Menggunakan kerusi roda"
+          },
+          "phrases": [
+            "wheelchair"
+          ]
+        },
+        {
+          "code": "MOSTLY_BED",
+          "label": {
+            "en": "Mostly in bed",
+            "ms": "Kebanyakannya di katil"
+          },
+          "phrases": [
+            "in bed",
+            "bedridden",
+            "mostly in bed"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "part": "B",
+      "field": "recent_fall",
+      "type": "single",
+      "title": {
+        "en": "Have they fallen in the last 6 months?",
+        "ms": "Pernahkah mereka jatuh dalam 6 bulan lepas?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "fell",
+            "has fallen"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope",
+            "has not",
+            "hasn't"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "part": "B",
+      "field": "wandering",
+      "type": "single",
+      "title": {
+        "en": "Do they wander or get lost?",
+        "ms": "Adakah mereka merayau atau sesat?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "NEVER",
+          "label": {
+            "en": "Never",
+            "ms": "Tidak pernah"
+          },
+          "phrases": [
+            "never",
+            "no"
+          ]
+        },
+        {
+          "code": "SOMETIMES",
+          "label": {
+            "en": "Sometimes",
+            "ms": "Kadang-kadang"
+          },
+          "phrases": [
+            "sometimes",
+            "once in a while",
+            "yes"
+          ]
+        },
+        {
+          "code": "OFTEN",
+          "label": {
+            "en": "Often",
+            "ms": "Kerap"
+          },
+          "phrases": [
+            "often",
+            "a lot",
+            "all the time",
+            "every day"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "part": "B",
+      "field": "supervision_need",
+      "type": "single",
+      "title": {
+        "en": "Can they be left alone safely?",
+        "ms": "Bolehkah mereka ditinggalkan bersendirian dengan selamat?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "FEW_HOURS",
+          "label": {
+            "en": "For a few hours",
+            "ms": "Untuk beberapa jam"
+          },
+          "phrases": [
+            "few hours",
+            "a few hours"
+          ]
+        },
+        {
+          "code": "SHORT_TIME",
+          "label": {
+            "en": "Only for a short time",
+            "ms": "Untuk seketika sahaja"
+          },
+          "phrases": [
+            "short time",
+            "short while",
+            "a few minutes"
+          ]
+        },
+        {
+          "code": "NOT_AT_ALL",
+          "label": {
+            "en": "Not at all",
+            "ms": "Tidak boleh langsung"
+          },
+          "phrases": [
+            "not at all",
+            "never",
+            "no"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "part": "B",
+      "field": "personal_care",
+      "type": "single",
+      "title": {
+        "en": "Do they need help with bathing, dressing or the toilet?",
+        "ms": "Adakah mereka perlukan bantuan mandi, berpakaian atau ke tandas?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "NONE",
+          "label": {
+            "en": "No help needed",
+            "ms": "Tidak perlu bantuan"
+          },
+          "phrases": [
+            "no help",
+            "none",
+            "no"
+          ]
+        },
+        {
+          "code": "SOME",
+          "label": {
+            "en": "Some help",
+            "ms": "Sedikit bantuan"
+          },
+          "phrases": [
+            "some",
+            "some help",
+            "a little"
+          ]
+        },
+        {
+          "code": "FULL",
+          "label": {
+            "en": "Full help",
+            "ms": "Bantuan penuh"
+          },
+          "phrases": [
+            "full",
+            "full help",
+            "everything"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "part": "B",
+      "field": "nursing_need",
+      "type": "single",
+      "title": {
+        "en": "Do they need nursing care, such as tube feeding, wound care or injections?",
+        "ms": "Adakah mereka perlukan penjagaan jururawat, seperti susuan tiub, penjagaan luka atau suntikan?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "tube feeding",
+            "injections",
+            "wound"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "part": "B",
+      "field": "languages",
+      "type": "multi",
+      "title": {
+        "en": "Which languages are they most comfortable with?",
+        "ms": "Bahasa manakah yang paling selesa bagi mereka?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "MALAY",
+          "label": {
+            "en": "Malay",
+            "ms": "Bahasa Melayu"
+          },
+          "phrases": [
+            "malay",
+            "bahasa"
+          ]
+        },
+        {
+          "code": "ENGLISH",
+          "label": {
+            "en": "English",
+            "ms": "Bahasa Inggeris"
+          },
+          "phrases": [
+            "english"
+          ]
+        },
+        {
+          "code": "MANDARIN",
+          "label": {
+            "en": "Mandarin",
+            "ms": "Mandarin"
+          },
+          "phrases": [
+            "mandarin",
+            "chinese"
+          ]
+        },
+        {
+          "code": "TAMIL",
+          "label": {
+            "en": "Tamil",
+            "ms": "Tamil"
+          },
+          "phrases": [
+            "tamil"
+          ]
+        },
+        {
+          "code": "CANTONESE",
+          "label": {
+            "en": "Cantonese",
+            "ms": "Kantonis"
+          },
+          "phrases": [
+            "cantonese"
+          ]
+        },
+        {
+          "code": "HOKKIEN",
+          "label": {
+            "en": "Hokkien",
+            "ms": "Hokkien"
+          },
+          "phrases": [
+            "hokkien"
+          ]
+        },
+        {
+          "code": "ANY",
+          "label": {
+            "en": "Any language",
+            "ms": "Mana-mana bahasa"
+          },
+          "phrases": [
+            "any",
+            "any language"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "part": "B",
+      "field": "diagnosis_status",
+      "type": "single",
+      "title": {
+        "en": "Has a doctor said they have dementia?",
+        "ms": "Adakah doktor mengesahkan mereka menghidap demensia?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup"
+          ]
+        },
+        {
+          "code": "AWAITING",
+          "label": {
+            "en": "Waiting for tests or results",
+            "ms": "Menunggu ujian atau keputusan"
+          },
+          "phrases": [
+            "waiting",
+            "awaiting"
+          ]
+        },
+        {
+          "code": "WORRIED",
+          "label": {
+            "en": "No, but I am worried",
+            "ms": "Tidak, tetapi saya bimbang"
+          },
+          "phrases": [
+            "worried",
+            "no"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "part": "B",
+      "field": "referral_status",
+      "type": "single",
+      "title": {
+        "en": "Do you have a referral letter?",
+        "ms": "Adakah anda mempunyai surat rujukan?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "HAS_LETTER",
+          "label": {
+            "en": "Yes, I have one",
+            "ms": "Ya, ada"
+          },
+          "phrases": [
+            "yes",
+            "i have one"
+          ]
+        },
+        {
+          "code": "NO_LETTER",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ],
+      "visible_when": [
+        {
+          "field": "diagnosis_status",
+          "in": [
+            "YES",
+            "AWAITING"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "part": "B",
+      "field": "stage",
+      "type": "single",
+      "title": {
+        "en": "What stage did the doctor say?",
+        "ms": "Tahap manakah yang dinyatakan oleh doktor?"
+      },
+      "required": false,
+      "voice": true,
+      "options": [
+        {
+          "code": "EARLY",
+          "label": {
+            "en": "Early",
+            "ms": "Awal"
+          },
+          "phrases": [
+            "early",
+            "mild"
+          ]
+        },
+        {
+          "code": "MIDDLE",
+          "label": {
+            "en": "Middle",
+            "ms": "Pertengahan"
+          },
+          "phrases": [
+            "middle",
+            "moderate"
+          ]
+        },
+        {
+          "code": "LATE",
+          "label": {
+            "en": "Late",
+            "ms": "Lewat"
+          },
+          "phrases": [
+            "late",
+            "severe",
+            "advanced"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        }
+      ],
+      "droppable": 3,
+      "visible_when": [
+        {
+          "field": "diagnosis_status",
+          "in": [
+            "YES"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "part": "B",
+      "field": "citizenship",
+      "type": "single",
+      "title": {
+        "en": "Is the person a Malaysian citizen?",
+        "ms": "Adakah mereka warganegara Malaysia?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "MALAYSIAN",
+          "label": {
+            "en": "Yes, Malaysian",
+            "ms": "Ya, warganegara Malaysia"
+          },
+          "phrases": [
+            "yes",
+            "malaysian",
+            "citizen"
+          ]
+        },
+        {
+          "code": "PR",
+          "label": {
+            "en": "Permanent resident",
+            "ms": "Pemastautin tetap"
+          },
+          "phrases": [
+            "permanent resident",
+            "p r"
+          ]
+        },
+        {
+          "code": "OTHER",
+          "label": {
+            "en": "Other",
+            "ms": "Lain-lain"
+          },
+          "phrases": [
+            "other",
+            "no",
+            "foreigner"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        },
+        {
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu menyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "part": "B",
+      "field": "oku_status",
+      "type": "single",
+      "title": {
+        "en": "Do they have an OKU card?",
+        "ms": "Adakah mereka mempunyai kad OKU?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup"
+          ]
+        },
+        {
+          "code": "APPLYING",
+          "label": {
+            "en": "Applying",
+            "ms": "Sedang memohon"
+          },
+          "phrases": [
+            "applying",
+            "applied"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        },
+        {
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu menyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "part": "B",
+      "field": "income_band",
+      "type": "single",
+      "title": {
+        "en": "Which income group is their household in?",
+        "ms": "Isi rumah mereka dalam kumpulan pendapatan mana?"
+      },
+      "required": true,
+      "voice": true,
+      "options": [
+        {
+          "code": "B40",
+          "label": {
+            "en": "B40",
+            "ms": "B40"
+          },
+          "phrases": [
+            "b forty",
+            "b 40"
+          ]
+        },
+        {
+          "code": "M40",
+          "label": {
+            "en": "M40",
+            "ms": "M40"
+          },
+          "phrases": [
+            "m forty",
+            "m 40"
+          ]
+        },
+        {
+          "code": "T20",
+          "label": {
+            "en": "T20",
+            "ms": "T20"
+          },
+          "phrases": [
+            "t twenty",
+            "t 20"
+          ]
+        },
+        {
+          "code": "NOT_SURE",
+          "label": {
+            "en": "Not sure",
+            "ms": "Tidak pasti"
+          },
+          "phrases": [
+            "not sure",
+            "don't know",
+            "do not know",
+            "no idea",
+            "unsure"
+          ]
+        },
+        {
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu menyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
+          ]
+        }
+      ]
+    }
+  ]
+}

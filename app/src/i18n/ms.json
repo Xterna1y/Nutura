@@ -1,0 +1,172 @@
+{
+  "common": {
+    "next": "Seterusnya",
+    "back": "Kembali",
+    "cancel": "Batal",
+    "change": "Tukar",
+    "skip": "Langkau soalan ini",
+    "retry": "Cuba lagi",
+    "loading": "Memuatkan",
+    "soon": "Bahagian ini dirancang untuk kemudian.",
+    "demo": "Data demo",
+    "language": "English"
+  },
+  "errors": {
+    "OFFLINE": "Kami tidak dapat menghubungi NUTURA. Semak internet anda dan cuba lagi.",
+    "UNAUTHORIZED": "Sila log masuk semula.",
+    "CONSENT_REQUIRED": "Kami perlukan kebenaran anda dahulu.",
+    "VALIDATION_FAILED": "Sesetengah jawapan perlu disemak semula.",
+    "POSTCODE_NOT_IN_AREA": "Poskod ini bukan di Lembah Klang.",
+    "UNKNOWN": "Ada masalah. Sila cuba lagi."
+  },
+  "signIn": {
+    "title": "Log masuk",
+    "intro": "NUTURA membantu anda mencari perkhidmatan penjagaan demensia di Lembah Klang.",
+    "email": "E-mel anda",
+    "send": "Hantar kod",
+    "codeTitle": "Masukkan kod anda",
+    "codeIntro": "Kami menghantar kod 6 digit ke {{email}}.",
+    "code": "Kod 6 digit",
+    "verify": "Log masuk",
+    "wrongCode": "Kod itu tidak berjaya. Semak dan cuba lagi.",
+    "sendFailed": "Kami tidak dapat menghantar kod. Semak alamat e-mel dan cuba lagi.",
+    "devNote": "Mod pembangun: tiada e-mel dihantar. Taip mana-mana 6 digit.",
+    "signOut": "Log keluar"
+  },
+  "consent": {
+    "title": "Kebenaran anda",
+    "body": "NUTURA menyimpan jawapan anda tentang orang yang anda jaga, termasuk butiran kesihatan dan pendapatan, untuk mencadangkan perkhidmatan. Rakaman suara tidak disimpan.",
+    "limits": "NUTURA memberi cadangan sahaja. Ia tidak membuat diagnosis dan tidak boleh menjamin penerimaan sesuatu perkhidmatan.",
+    "agree": "Saya setuju",
+    "decline": "Tidak, log keluar"
+  },
+  "tabs": {
+    "Home": "Utama",
+    "ForYou": "Untuk anda",
+    "Discover": "Teroka",
+    "Saved": "Disimpan",
+    "Safety": "Keselamatan"
+  },
+  "home": {
+    "title": "Cari penjagaan yang sesuai",
+    "start": "Jawab soalan",
+    "resume": "Sambung jawapan anda",
+    "edit": "Semak atau tukar jawapan",
+    "safety": "Semak keselamatan rumah"
+  },
+  "before": {
+    "title": "Sebelum soalan",
+    "body": "Kami akan bertanya tentang bantuan yang anda perlukan, kemudian tentang orang yang anda jaga. Ia mengambil masa kira-kira 5 minit.",
+    "saved": "Jawapan anda disimpan dalam telefon ini, jadi anda boleh berhenti dan kembali.",
+    "start": "Mula"
+  },
+  "question": {
+    "progress": "Soalan {{n}} daripada {{total}}",
+    "partA": "Tentang anda dan bantuan yang diperlukan",
+    "partB": "Tentang orang yang anda jaga",
+    "multi": "Pilih semua yang berkenaan",
+    "postcode": "Poskod"
+  },
+  "voice": {
+    "speak": "Jawab dengan suara",
+    "listening": "Sedang mendengar",
+    "finished": "Saya sudah selesai",
+    "isThisRight": "Adakah ini betul?",
+    "yes": "Ya",
+    "no": "Tidak",
+    "didYouMean": "Adakah anda maksudkan salah satu ini?",
+    "retry": "Kami tidak dapat menangkapnya. Sila cuba sekali lagi.",
+    "tap": "Sila ketik jawapan anda",
+    "tapInstead": "Ketik jawapan",
+    "denied": "Untuk menjawab dengan suara, benarkan mikrofon dalam Tetapan."
+  },
+  "suggest": {
+    "title": "Jenis ini mungkin membantu",
+    "body": "Pilih yang anda mahu lihat. Tiada apa-apa ditambah melainkan anda memilihnya.",
+    "none": "Pilih jenis bantuan yang anda mahu lihat.",
+    "needOne": "Pilih sekurang-kurangnya satu jenis."
+  },
+  "review": {
+    "title": "Semak jawapan anda",
+    "save": "Simpan dan lihat perkhidmatan",
+    "missing": "Belum dijawab",
+    "finish": "Jawab soalan yang bertanda di bawah dahulu.",
+    "types": "Jenis bantuan untuk ditunjukkan",
+    "skipped": "Dilangkau"
+  },
+  "results": {
+    "finding": "Mencari perkhidmatan",
+    "matches": "Padanan ({{n}})",
+    "toCheck": "Untuk disemak ({{n}})",
+    "toCheckHelp": "Ini mungkin sesuai, tetapi ada perkara penting yang belum disahkan. Tanya penyedia dahulu.",
+    "outdated": "Jawapan atau semakan rumah anda telah berubah. Muat semula senarai ini.",
+    "refresh": "Muat semula",
+    "noRun": "Jawab soalan untuk melihat perkhidmatan bagi anda.",
+    "emptyTab": "Tiada apa-apa dalam senarai ini.",
+    "noMatch": "Belum ada perkhidmatan yang sepadan",
+    "widen": "Cari sehingga {{km}} km ({{n}} ditemui)",
+    "addType": "Sertakan {{type}} ({{n}} ditemui)",
+    "alsoHelp": "Anda juga boleh lihat",
+    "add": "Tambah {{type}}",
+    "score": "padanan",
+    "scoreLabel": "Skor padanan {{score}} daripada 100",
+    "distance": "Kira-kira {{km}} km",
+    "checked": "Butiran disemak {{date}}",
+    "support": "Perlu bercakap dengan seseorang? {{name}}: {{phone}}"
+  },
+  "service": {
+    "why": "Mengapa cadangan ini",
+    "check": "Sila semak dengan penyedia",
+    "call": "Telefon",
+    "whatsapp": "WhatsApp",
+    "by": "Dikendalikan oleh {{name}}",
+    "cannotOpen": "Telefon ini tidak dapat membuka aplikasi itu."
+  },
+  "unit": {
+    "per_month": "sebulan",
+    "per_day": "sehari",
+    "per_session": "setiap sesi",
+    "per_item": "setiap barang"
+  },
+  "capability": {
+    "step_free": "akses tanpa tangga",
+    "transport": "pengangkutan",
+    "nursing_care": "penjagaan jururawat",
+    "dementia_trained": "latihan demensia",
+    "secure_environment": "ruang selamat bagi yang merayau",
+    "personal_care": "bantuan penjagaan diri",
+    "languages": "bahasa",
+    "schedule": "waktu operasi",
+    "stages_served": "tahap demensia yang diterima",
+    "cost": "kos"
+  },
+  "attribute": {
+    "age": "umur",
+    "citizenship": "kewarganegaraan",
+    "income": "pendapatan",
+    "oku": "kad OKU",
+    "diagnosis": "diagnosis",
+    "referral": "surat rujukan"
+  },
+  "safety": {
+    "title": "Semakan keselamatan",
+    "consent": "NUTURA akan melihat gambar yang anda pilih untuk kemungkinan bahaya. Elakkan gambar yang menunjukkan orang. Gambar disemak dan kemudian tidak disimpan.",
+    "agree": "Saya setuju dengan semakan gambar",
+    "room": "Bilik yang mana?",
+    "photos": "Tambah sehingga 3 gambar",
+    "choose": "Pilih gambar",
+    "chosen": "{{n}} gambar dipilih",
+    "manual": "Atau beritahu kami apa yang anda lihat",
+    "run": "Semak bilik ini",
+    "disclaimer": "Ini ialah kemungkinan kebimbangan yang ditemui dalam gambar anda. Ini bukan pemeriksaan rumah profesional dan tidak bermaksud rumah anda selamat.",
+    "sample": "Hasil contoh: model gambar belum dihidupkan, jadi gambar anda tidak diperiksa.",
+    "none": "Tiada kemungkinan kebimbangan disenaraikan.",
+    "confirm": "Ya, ini satu kebimbangan",
+    "dismiss": "Tidak, ketepikan",
+    "potential": "Kemungkinan kebimbangan",
+    "confirmed": "Disahkan",
+    "dismissed": "Diketepikan",
+    "another": "Semak bilik lain",
+    "see": "Lihat perkhidmatan"
+  }
+}

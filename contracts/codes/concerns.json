@@ -1,0 +1,119 @@
+[
+  {
+    "code": "TRIP_RUG",
+    "label": {
+      "en": "Loose rug",
+      "ms": "Permaidani longgar"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Remove the rug or fix it to the floor with non-slip backing.",
+      "ms": "Alihkan permaidani atau lekatkan dengan alas tidak licin."
+    }
+  },
+  {
+    "code": "TRIP_CLUTTER",
+    "label": {
+      "en": "Things on the floor",
+      "ms": "Barang di atas lantai"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Clear the walking path.",
+      "ms": "Kosongkan laluan berjalan."
+    }
+  },
+  {
+    "code": "LEVEL_CHANGE",
+    "label": {
+      "en": "Step or uneven floor",
+      "ms": "Anak tangga atau lantai tidak rata"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Mark the edge in a bright colour or ask about a small ramp.",
+      "ms": "Tandakan tepi dengan warna terang atau tanya tentang tanjakan kecil."
+    }
+  },
+  {
+    "code": "STAIRS_NO_HANDRAIL",
+    "label": {
+      "en": "Stairs without a handrail",
+      "ms": "Tangga tanpa susur tangan"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Ask about fitting a handrail.",
+      "ms": "Tanya tentang pemasangan susur tangan."
+    }
+  },
+  {
+    "code": "NO_GRAB_BAR",
+    "label": {
+      "en": "No grab bar in the bathroom",
+      "ms": "Tiada palang pemegang di bilik air"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Ask about fitting a grab bar beside the toilet and shower.",
+      "ms": "Tanya tentang pemasangan palang pemegang di tepi tandas dan pancuran."
+    }
+  },
+  {
+    "code": "TRIP_CABLE",
+    "label": {
+      "en": "Cable across the floor",
+      "ms": "Kabel merentangi lantai"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Move the cable against the wall.",
+      "ms": "Alihkan kabel ke tepi dinding."
+    }
+  },
+  {
+    "code": "LOW_LIGHT",
+    "label": {
+      "en": "Dim lighting",
+      "ms": "Pencahayaan malap"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Use a brighter bulb or add a night light.",
+      "ms": "Gunakan mentol lebih terang atau tambah lampu malam."
+    }
+  },
+  {
+    "code": "OBSTRUCTED_PATH",
+    "label": {
+      "en": "Blocked walking path",
+      "ms": "Laluan terhalang"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Move furniture to leave a clear path.",
+      "ms": "Alihkan perabot supaya laluan lapang."
+    }
+  }
+]

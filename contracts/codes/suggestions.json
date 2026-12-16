@@ -1,0 +1,195 @@
+[
+  {
+    "code": "FALL",
+    "when": [
+      {
+        "field": "recent_fall",
+        "in": [
+          "YES"
+        ]
+      }
+    ],
+    "categories": [
+      "REHAB",
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "label": {
+      "en": "They had a recent fall",
+      "ms": "Mereka baru-baru ini jatuh"
+    }
+  },
+  {
+    "code": "WANDERS",
+    "when": [
+      {
+        "field": "wandering",
+        "in": [
+          "SOMETIMES",
+          "OFTEN"
+        ]
+      }
+    ],
+    "categories": [
+      "DAY_CARE",
+      "RESPITE",
+      "NGO_SUPPORT"
+    ],
+    "label": {
+      "en": "They sometimes wander",
+      "ms": "Mereka kadang-kadang merayau"
+    }
+  },
+  {
+    "code": "MOBILITY",
+    "when": [
+      {
+        "field": "mobility",
+        "in": [
+          "NEEDS_HELP_OR_AID",
+          "WHEELCHAIR",
+          "MOSTLY_BED"
+        ]
+      }
+    ],
+    "categories": [
+      "REHAB",
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "label": {
+      "en": "They need help getting around",
+      "ms": "Mereka perlukan bantuan bergerak"
+    }
+  },
+  {
+    "code": "MOBILITY_TRANSPORT",
+    "when": [
+      {
+        "field": "mobility",
+        "in": [
+          "NEEDS_HELP_OR_AID",
+          "WHEELCHAIR",
+          "MOSTLY_BED"
+        ]
+      },
+      {
+        "field": "can_escort",
+        "in": [
+          "SOMETIMES",
+          "NO"
+        ]
+      }
+    ],
+    "categories": [
+      "PATIENT_TRANSPORT"
+    ],
+    "label": {
+      "en": "You cannot always take them yourself",
+      "ms": "Anda tidak selalu dapat membawa mereka"
+    }
+  },
+  {
+    "code": "SUPERVISION",
+    "when": [
+      {
+        "field": "supervision_need",
+        "in": [
+          "SHORT_TIME",
+          "NOT_AT_ALL"
+        ]
+      }
+    ],
+    "categories": [
+      "DAY_CARE",
+      "HOME_CARE",
+      "RESPITE"
+    ],
+    "label": {
+      "en": "They cannot be left alone for long",
+      "ms": "Mereka tidak boleh ditinggalkan lama"
+    }
+  },
+  {
+    "code": "PERSONAL_CARE",
+    "when": [
+      {
+        "field": "personal_care",
+        "in": [
+          "SOME",
+          "FULL"
+        ]
+      }
+    ],
+    "categories": [
+      "HOME_CARE"
+    ],
+    "label": {
+      "en": "They need help with personal care",
+      "ms": "Mereka perlukan bantuan penjagaan diri"
+    }
+  },
+  {
+    "code": "NURSING",
+    "when": [
+      {
+        "field": "nursing_need",
+        "in": [
+          "YES"
+        ]
+      }
+    ],
+    "categories": [
+      "HOME_CARE",
+      "NURSING_HOME"
+    ],
+    "label": {
+      "en": "They need nursing care",
+      "ms": "Mereka perlukan penjagaan jururawat"
+    }
+  },
+  {
+    "code": "CAREGIVER_BREAK",
+    "when": [
+      {
+        "field": "caregiver_break",
+        "in": [
+          "YES"
+        ]
+      }
+    ],
+    "categories": [
+      "RESPITE",
+      "NGO_SUPPORT"
+    ],
+    "label": {
+      "en": "You asked for a break",
+      "ms": "Anda perlukan rehat"
+    }
+  },
+  {
+    "code": "WORRIED",
+    "when": [
+      {
+        "field": "diagnosis_status",
+        "in": [
+          "WORRIED"
+        ]
+      }
+    ],
+    "categories": [
+      "MEMORY_CLINIC"
+    ],
+    "label": {
+      "en": "You are worried about their memory",
+      "ms": "Anda bimbang tentang ingatan mereka"
+    }
+  },
+  {
+    "code": "HOME_CONCERN",
+    "when": null,
+    "categories": [],
+    "label": {
+      "en": "Suggested because of your home check",
+      "ms": "Dicadangkan kerana semakan rumah anda"
+    }
+  }
+]

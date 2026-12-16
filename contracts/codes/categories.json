@@ -1,0 +1,65 @@
+[
+  {
+    "code": "MEMORY_CLINIC",
+    "label": {
+      "en": "Memory clinic",
+      "ms": "Klinik memori"
+    }
+  },
+  {
+    "code": "HOME_CARE",
+    "label": {
+      "en": "Home care",
+      "ms": "Penjagaan di rumah"
+    }
+  },
+  {
+    "code": "DAY_CARE",
+    "label": {
+      "en": "Day care",
+      "ms": "Jagaan harian"
+    }
+  },
+  {
+    "code": "RESPITE",
+    "label": {
+      "en": "Respite care",
+      "ms": "Jagaan gantian"
+    }
+  },
+  {
+    "code": "NURSING_HOME",
+    "label": {
+      "en": "Nursing home",
+      "ms": "Rumah jagaan"
+    }
+  },
+  {
+    "code": "REHAB",
+    "label": {
+      "en": "Rehabilitation",
+      "ms": "Pemulihan"
+    }
+  },
+  {
+    "code": "NGO_SUPPORT",
+    "label": {
+      "en": "Support group or NGO",
+      "ms": "Kumpulan sokongan atau NGO"
+    }
+  },
+  {
+    "code": "PATIENT_TRANSPORT",
+    "label": {
+      "en": "Patient transport",
+      "ms": "Pengangkutan pesakit"
+    }
+  },
+  {
+    "code": "EQUIPMENT_HOME_MOD",
+    "label": {
+      "en": "Equipment and home changes",
+      "ms": "Peralatan dan ubah suai rumah"
+    }
+  }
+]

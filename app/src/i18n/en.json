@@ -1,0 +1,172 @@
+{
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "change": "Change",
+    "skip": "Skip this question",
+    "retry": "Try again",
+    "loading": "Loading",
+    "soon": "This part is planned for later.",
+    "demo": "Demo data",
+    "language": "Bahasa Melayu"
+  },
+  "errors": {
+    "OFFLINE": "We cannot reach NUTURA. Check your internet and try again.",
+    "UNAUTHORIZED": "Please sign in again.",
+    "CONSENT_REQUIRED": "We need your permission first.",
+    "VALIDATION_FAILED": "Some answers need another look.",
+    "POSTCODE_NOT_IN_AREA": "This postcode is not in the Klang Valley.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "NUTURA helps you find dementia care services in the Klang Valley.",
+    "email": "Your email",
+    "send": "Send me a code",
+    "codeTitle": "Enter your code",
+    "codeIntro": "We sent a 6-digit code to {{email}}.",
+    "code": "6-digit code",
+    "verify": "Sign in",
+    "wrongCode": "That code did not work. Check it and try again.",
+    "sendFailed": "We could not send a code. Check the email address and try again.",
+    "devNote": "Developer mode: no email is sent. Type any 6 digits.",
+    "signOut": "Sign out"
+  },
+  "consent": {
+    "title": "Your permission",
+    "body": "NUTURA saves your answers about the person you care for, including health and income details, to suggest services. Voice recordings are never kept.",
+    "limits": "NUTURA gives suggestions only. It does not diagnose, and it cannot promise that a service will accept you.",
+    "agree": "I agree",
+    "decline": "No, sign out"
+  },
+  "tabs": {
+    "Home": "Home",
+    "ForYou": "For you",
+    "Discover": "Discover",
+    "Saved": "Saved",
+    "Safety": "Safety"
+  },
+  "home": {
+    "title": "Find the right care",
+    "start": "Answer the questions",
+    "resume": "Continue your answers",
+    "edit": "Check or change your answers",
+    "safety": "Check home safety"
+  },
+  "before": {
+    "title": "Before the questions",
+    "body": "We ask about the help you need, then about the person you care for. It takes about 5 minutes.",
+    "saved": "Your answers are kept on this phone, so you can stop and come back.",
+    "start": "Start"
+  },
+  "question": {
+    "progress": "Question {{n}} of {{total}}",
+    "partA": "About you and the help you need",
+    "partB": "About the person you care for",
+    "multi": "Choose all that apply",
+    "postcode": "Postcode"
+  },
+  "voice": {
+    "speak": "Answer by voice",
+    "listening": "Listening",
+    "finished": "I have finished",
+    "isThisRight": "Is this right?",
+    "yes": "Yes",
+    "no": "No",
+    "didYouMean": "Did you mean one of these?",
+    "retry": "We did not catch that. Please try once more.",
+    "tap": "Please tap your answer",
+    "tapInstead": "Tap an answer instead",
+    "denied": "To answer by voice, allow the microphone in Settings."
+  },
+  "suggest": {
+    "title": "These types may help",
+    "body": "Choose the ones you want to see. Nothing is added unless you choose it.",
+    "none": "Choose the kinds of help you want to see.",
+    "needOne": "Choose at least one type."
+  },
+  "review": {
+    "title": "Check your answers",
+    "save": "Save and see services",
+    "missing": "Not answered yet",
+    "finish": "Answer the questions marked below first.",
+    "types": "Types of help to show",
+    "skipped": "Skipped"
+  },
+  "results": {
+    "finding": "Finding services",
+    "matches": "Matches ({{n}})",
+    "toCheck": "To check ({{n}})",
+    "toCheckHelp": "These may suit you, but something important is not confirmed. Ask the provider first.",
+    "outdated": "Your answers or home check changed. Refresh to update this list.",
+    "refresh": "Refresh",
+    "noRun": "Answer the questions to see services for you.",
+    "emptyTab": "Nothing in this list.",
+    "noMatch": "No service matches yet",
+    "widen": "Look up to {{km}} km away ({{n}} found)",
+    "addType": "Include {{type}} ({{n}} found)",
+    "alsoHelp": "You could also look at",
+    "add": "Add {{type}}",
+    "score": "match",
+    "scoreLabel": "Match score {{score}} out of 100",
+    "distance": "About {{km}} km",
+    "checked": "Details checked {{date}}",
+    "support": "Need to talk to someone? {{name}}: {{phone}}"
+  },
+  "service": {
+    "why": "Why this suggestion",
+    "check": "Please check with the provider",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "by": "Run by {{name}}",
+    "cannotOpen": "This phone cannot open that app."
+  },
+  "unit": {
+    "per_month": "per month",
+    "per_day": "per day",
+    "per_session": "per session",
+    "per_item": "per item"
+  },
+  "capability": {
+    "step_free": "step-free access",
+    "transport": "transport",
+    "nursing_care": "nursing care",
+    "dementia_trained": "dementia training",
+    "secure_environment": "a secure space for people who wander",
+    "personal_care": "help with personal care",
+    "languages": "languages",
+    "schedule": "opening times",
+    "stages_served": "dementia stages accepted",
+    "cost": "cost"
+  },
+  "attribute": {
+    "age": "age",
+    "citizenship": "citizenship",
+    "income": "income",
+    "oku": "OKU card",
+    "diagnosis": "diagnosis",
+    "referral": "referral letter"
+  },
+  "safety": {
+    "title": "Safety check",
+    "consent": "NUTURA will look at the photos you choose for possible hazards. Avoid photos that show people. Photos are checked and then not kept.",
+    "agree": "I agree to a photo check",
+    "room": "Which room?",
+    "photos": "Add up to 3 photos",
+    "choose": "Choose photos",
+    "chosen": "{{n}} photos chosen",
+    "manual": "Or tell us what you see",
+    "run": "Check this room",
+    "disclaimer": "These are possible concerns found in your photos. This is not a professional home inspection and does not mean your home is safe.",
+    "sample": "Sample result: the photo model is not switched on, so your photos were not examined.",
+    "none": "No possible concerns were listed.",
+    "confirm": "Yes, this is a concern",
+    "dismiss": "No, dismiss it",
+    "potential": "Possible concern",
+    "confirmed": "Confirmed",
+    "dismissed": "Dismissed",
+    "another": "Check another room",
+    "see": "See services"
+  }
+}
