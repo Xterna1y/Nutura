@@ -10,6 +10,7 @@ import type {
   MatchingProfile,
   Run,
   ServiceDetail,
+  ServicePhoto,
 } from './types';
 
 function baseUrl(): string {
@@ -66,6 +67,7 @@ export const api = {
     request<Run>('POST', '/recommendations', { profile_version_id, approved_categories, relaxed_distance_km }),
   currentRun: () => request<Run>('GET', '/recommendations/current'),
   service: (id: string) => request<ServiceDetail>('GET', `/services/${id}`),
+  photo: (id: string) => request<ServicePhoto | null>('GET', `/services/${id}/photo`),
   assess: (form: FormData) => request<Assessment>('POST', '/assessments', form),
   updateConcern: (id: string, action: 'confirm' | 'dismiss') =>
     request<Concern>('PATCH', `/concerns/${id}`, { action }),

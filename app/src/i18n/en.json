@@ -123,6 +123,8 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "maps": "Open in Google Maps",
+    "photo": "Photo of {{name}}",
+    "photoBy": "Photo: {{name}}",
     "by": "Run by {{name}}",
     "cannotOpen": "This phone cannot open that app."
   },

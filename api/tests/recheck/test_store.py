@@ -4,7 +4,7 @@ import os
 from datetime import date
 
 import pytest
-from recheck import store
+from recheck import places, store
 from recheck.discover import REGISTERS, Lead
 from recheck.fetch import Page
 
@@ -154,3 +154,30 @@ def test_a_changed_phone_is_a_conflict(conn):
     store.collect(conn, [key], read)
     sql = "select outcome from service_fact where service_id = %s and field = 'listed_phone'"
     assert conn.execute(sql, [key]).fetchone()["outcome"] == "conflict"
+
+
+@needs_database
+def test_google_places_are_matched_once(conn, draft):
+    conn.execute(
+        "update service set description_en = 'A home.', address = '1 Jalan Ria, 48000 Rawang' where id = %s",
+        [draft],
+    )
+    asked = []
+
+    def search(text):
+        asked.append(text)
+        return [
+            {
+                "id": "g1",
+                "displayName": {"text": "Rawang Test"},
+                "formattedAddress": "1, Jalan Ria, 48000 Rawang",
+            }
+        ]
+
+    assert any("matched: RAWANG TEST HOME" in x for x in places.match(conn, search))
+    before = len(asked)
+    places.match(conn, search)
+    assert not any("RAWANG TEST HOME" in x for x in asked[before:])
+    assert (
+        conn.execute("select google_place_id g from service where id = %s", [draft]).fetchone()["g"] == "g1"
+    )

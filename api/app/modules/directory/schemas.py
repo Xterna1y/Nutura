@@ -23,6 +23,18 @@ class Rule(BaseModel):
     value: list[str] = []
 
 
+class PhotoCredit(BaseModel):
+    name: str
+    url: str
+
+
+class ServicePhoto(BaseModel):
+    """From Google Maps. The app must show the credits and the words "Google Maps" with it."""
+
+    url: str
+    credits: list[PhotoCredit]
+
+
 class ServiceDetail(ServiceSummary):
     also_provides: list[str]
     description_en: str
