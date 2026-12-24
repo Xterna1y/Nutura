@@ -1,0 +1,247 @@
+[
+ {
+  "id": "d0884a92-374a-5261-bdcf-26ab4b7ff962",
+  "description_en": "A nursing home for older people in Section 16, Petaling Jaya. It takes long and short stays, charged by the day or month depending on the room. Rehabilitation and physiotherapy are also offered.",
+  "also_provides": [
+   "RESPITE"
+  ],
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.mycomforthomecarecentre.com/services/nursing-home-pj/",
+    "quote": "We provide Long Term and Short-Term stays"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE",
+    "source_url": "https://www.mycomforthomecarecentre.com/services/nursing-home-pj/",
+    "quote": "We provide Long Term and Short-Term stays"
+   }
+  ]
+ },
+ {
+  "id": "d7b812a9-c122-55e7-be57-ca65e3b61799",
+  "description_en": "A nursing home in Bandar Sungai Long, Kajang, for long stays and day care. It helps with daily living, such as bathing, feeding and medicines, and gives light physiotherapy each day.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.mintygreen-wellness.com/services",
+    "quote": "Assist in Activities of Daily Living (ADL)"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://www.mintygreen-wellness.com/day-care",
+    "quote": "Mintygreen Day Care"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.mintygreen-wellness.com/services",
+    "quote": "Personal Grooming Medicine dispensary Bathing"
+   }
+  ]
+ },
+ {
+  "id": "f8205e07-f99d-5441-a2d2-feb6d46f63b4",
+  "description_en": "A nursing home in Section 7, Petaling Jaya. It lists dementia care, respite stays, rehabilitation and care for people with high nursing needs, such as tube feeding, tracheostomy and oxygen.",
+  "also_provides": [
+   "REHAB",
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.myagedcare.com.my/",
+    "quote": "Dementia Care VIEW MORE Rehabilitation Programme"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "REHAB, RESPITE",
+    "source_url": "https://www.myagedcare.com.my/",
+    "quote": "Rehabilitation Programme VIEW MORE"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.myagedcare.com.my/services-2/",
+    "quote": "NGT Feeding Tracheostomy Care Oxygen Therapy"
+   }
+  ]
+ },
+ {
+  "id": "cfd17d9c-fb88-5f11-aa56-a016fad9f9df",
+  "description_en": "A home for older people in Damansara Perdana, Petaling Jaya, started in 1998. A volunteer site says it houses people with Alzheimer's and people who are bedridden, as well as older people who are mobile.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://nl.volunteer.deedmob.com/o/My-Fathers-Home",
+    "quote": "The home houses elderlies with Alzheimer"
+   }
+  ]
+ },
+ {
+  "id": "431d6df9-0a39-5536-86f1-aa7075f7c8e3",
+  "description_en": "A home for older people in Grandville, Subang Jaya, founded by a doctor. It takes long and short stays and gives 24-hour personal care, physiotherapy and dementia care.",
+  "also_provides": [
+   "RESPITE"
+  ],
+  "personal_care": "yes",
+  "phone": "+60163119469",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://myprecioushomecare.com/dementia-care/",
+    "quote": "Types of Dementia We Care For"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE",
+    "source_url": "https://myprecioushomecare.com/",
+    "quote": "We provide you Long Term & Short Term stay"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://myprecioushomecare.com/",
+    "quote": "We provide 24-hour personal care"
+   },
+   {
+    "field": "phone",
+    "outcome": "supported",
+    "value": "+60163119469",
+    "source_url": "https://myprecioushomecare.com/contact-us/",
+    "quote": "Call Us: 016 311 9469"
+   }
+  ]
+ },
+ {
+  "id": "89b326a8-7288-5ffd-8df3-11dc09a76faa",
+  "description_en": "A nursing home off Jalan Kapar in Klang, part of a group with several homes. It cares for older people with dementia, stroke, feeding tubes and tracheostomies, with nursing care all day and night. Families can visit daily.",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://mynoblecare.com/nursing-homes/nursing-home-klang/",
+    "quote": "tracheostomies, dementia and Alzheimer’s are part of daily life here"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://mynoblecare.com/nursing-homes/nursing-home-klang/",
+    "quote": "Nursing Care 24/7"
+   }
+  ]
+ },
+ {
+  "id": "4c8bb50c-54fb-5e29-9883-ab3523e8e082",
+  "description_en": "A retirement home for older men in Taman Sakap, Kajang, run by a church as a charity. It mainly takes older people who need shelter or whose families cannot care for them. Day care is also offered.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "to care for male residents"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "provide day care services for those who return home in the evenings"
+   },
+   {
+    "field": "social_links",
+    "outcome": "conflict",
+    "value": "The social pages belong to the parent church, not to this home",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "Kajang Retirement Home"
+   }
+  ]
+ },
+ {
+  "id": "fbdf4a4d-5fa6-5cfc-8830-f50ce04b1638",
+  "description_en": "A retirement home for older women in Taman Sakap, Kajang, run by a church as a charity. It mainly takes older people who need shelter or whose families cannot care for them. Day care is also offered.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "serving female residents"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "provide day care services for those who return home in the evenings"
+   },
+   {
+    "field": "social_links",
+    "outcome": "conflict",
+    "value": "The social pages belong to the parent church, not to this home",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "Kajang Retirement Home"
+   }
+  ]
+ },
+ {
+  "id": "929199c9-fc3e-5b91-b95f-35d334d40dd7",
+  "description_en": "A charity transit home in Beranang for patients left in hospital with nobody to take them home. Government hospitals refer people there while a longer-term place is found. Call to ask who it takes now.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://pusatjagaan-nurhasanah.blogspot.com/",
+    "quote": "rumah transit untuk pesakit terdampar"
+   }
+  ]
+ },
+ {
+  "id": "0bba8108-26dc-5596-ba03-0b0277c06d7a",
+  "description_en": "A charity home for older people in Kampung Tunku, Petaling Jaya. A charity directory says it gives shelter, support and medical care to older people without means.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/persatuan-kebajikan-orang-orang-tua-bahagia-selangor-en-yuan-old-folk-home/",
+    "quote": "They provide shelter, support, and medical care to destitute old folks"
+   }
+  ]
+ }
+]

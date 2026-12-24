@@ -1,0 +1,67 @@
+[
+ {
+  "id": "4f132cad-50ee-5f92-b6a4-3cfca6e349c2",
+  "description_en": "A residential care centre for older people in Seri Kembangan. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "WELLNESS ELDERLY HOME CARE CENTRE, NO. 1142 JALAN SK 8/6, 43300 SERI KEMBANGAN, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "1ee7600b-670a-5044-a1e9-9a431dd31e59",
+  "description_en": "A residential home for older people in Jalan Durian, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "BETHEL RETIREMENT CARE CENTRE, 11, JALAN DURIAN, OFF JALAN DATO DOLLAH, 41100 KLANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "40caaa6e-e528-5ba6-8f7d-9b5b10e85773",
+  "description_en": "A residential home for older people in Taman Klang Jaya, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "PUSAT JAGAAN ORANG TUA KASIH SAYANG, NO. 25, JALAN SERUNAI 1, TAMAN KLANG JAYA, 41200 KLANG, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "b8bdd615-dbf5-548c-8408-9e92937768a2",
+  "description_en": "A residential home for older people in Jalan Othman, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "PUSAT JAGAAN ORANG TUA SURIA, NO. 3, JALAN OTHMAN, 46000 PETALING JAYA, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "dd15cc7f-25d7-5e71-9f80-4c0d98bdf6b5",
+  "description_en": "A residential home for older people in Bandar Damai Perdana, Cheras. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "PUSAT JAGAAN WARGA TUA DAMAI, NO. 30, JALAN DAMAI PERDANA 2/6B, BANDAR DAMAI PERDANA 56000 CHERAS, KUALA LUMPUR, Selangor, residential"
+   }
+  ]
+ }
+]

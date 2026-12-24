@@ -1,0 +1,195 @@
+[
+ {
+  "id": "f2e44a1d-d229-5506-8fc6-e365c51dfdd7",
+  "description_en": "A charity in Taman Maju, Kajang, with separate homes for children, single mothers and older people. Call to ask which home takes older people and what care it gives.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-yesuvin-mahligai-ym-selangor-pkyms/",
+    "quote": "including boys, girls, single mothers, old men, women"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "A charity directory gives the office as 21C Jalan Maju 1, but the register gives 66 Jalan Maju 7",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-yesuvin-mahligai-ym-selangor-pkyms/",
+    "quote": "Yesuvin Mahligai"
+   }
+  ]
+ },
+ {
+  "id": "f2d8064d-991f-590b-a849-7ab545f71972",
+  "description_en": "A welfare home for older people and people with disabilities in Batang Kali, open since 2003. Call to ask what care it gives and if it has room.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/sri-sayang-welfare-home/",
+    "quote": "is a welfare home for the aged and handicapped"
+   }
+  ]
+ },
+ {
+  "id": "fd90fea4-7857-5240-a8de-19ac4d59e9e5",
+  "description_en": "A care home for older men in Section 11, Shah Alam. It offers residential care, dementia care, short respite stays, senior day care and rehabilitation. Carers are on duty all day and night, and visits are by appointment.",
+  "also_provides": [
+   "RESPITE",
+   "DAY_CARE",
+   "REHAB"
+  ],
+  "cost_min": 3750,
+  "cost_unit": "per_month",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.woodrose.com.my/homes/residence-2-jalan-gamelan/",
+    "quote": "Men only."
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, DAY_CARE, REHAB",
+    "source_url": "https://www.woodrose.com.my/homes/residence-2-jalan-gamelan/",
+    "quote": "Short-term respite"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "3750",
+    "source_url": "https://www.woodrose.com.my/homes/residence-2-jalan-gamelan/",
+    "quote": "Beds from RM3,750 a month"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "per_month",
+    "source_url": "https://www.woodrose.com.my/homes/residence-2-jalan-gamelan/",
+    "quote": "Beds from RM3,750 a month"
+   }
+  ]
+ },
+ {
+  "id": "3d23146e-3077-5704-bae3-2064b9c021cb",
+  "description_en": "A care home for older women in Section 11, Shah Alam. It offers residential care, dementia care, short respite stays, senior day care and rehabilitation. Carers are on duty all day and night, and visits are by appointment.",
+  "also_provides": [
+   "RESPITE",
+   "DAY_CARE",
+   "REHAB"
+  ],
+  "cost_min": 3950,
+  "cost_unit": "per_month",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.woodrose.com.my/homes/residence-1-jalan-silat/",
+    "quote": "Women only."
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, DAY_CARE, REHAB",
+    "source_url": "https://www.woodrose.com.my/homes/residence-1-jalan-silat/",
+    "quote": "Short-term respite"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "3950",
+    "source_url": "https://www.woodrose.com.my/homes/residence-1-jalan-silat/",
+    "quote": "Beds from RM3,950 a month"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "per_month",
+    "source_url": "https://www.woodrose.com.my/homes/residence-1-jalan-silat/",
+    "quote": "Beds from RM3,950 a month"
+   }
+  ]
+ },
+ {
+  "id": "1d9698d2-0213-57fb-a804-902c5df800eb",
+  "description_en": "A residential care centre for older people in Kawasan 1, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "AURORA HOME CARE CENTRE, 57 JALAN RAYA BARAT, KAWASAN 1, 41100 KLANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "b42f933a-698a-5a9e-8882-e8f6acadd702",
+  "description_en": "A residential care centre for older people in Jalan Singgahsana, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "AURORA HOME CARE CENTRE, 47 JALAN SINGGAHSANA 1B/KU2, 41050 KLANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "aac472db-4ee9-5e16-bb83-03a827ee0b9a",
+  "description_en": "A residential care centre for older people in Jalan Meru, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "AURORA HOME CARE CENTRE, NO. 166E, JALAN SIREH DI JALAN MERU, 41050 KLANG, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "2831abfb-536f-51ec-8e2d-77532b60c475",
+  "description_en": "A residential care centre for older people in Taman Sri Andalas, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "AURORA SENIOR CARE CENTRE, NO. 35, JALAN TUN ABDUL RAZAK /KS02, TAMAN SRI ANDALAS 41200 KLANG, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "6ecc1499-2969-5b9e-86c8-97361d1242d5",
+  "description_en": "A residential care centre for older people in Taman Ferngrove, Cheras. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "BLISSFUL HEART CARE CENTRE, 124, JALAN PAKIS 2, 43200 TAMAN FERNGROVE, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "ab5289b7-3e40-5baa-915c-b4dd349cf2d1",
+  "description_en": "A residential care centre for older people in USJ 6, Subang Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "BLOSSOM HOME CARE CENTRE, NO. 1 JALAN USJ 6/1, UEP SUBANG JAYA, 47610 SELANGOR, Selangor, residential"
+   }
+  ]
+ }
+]
