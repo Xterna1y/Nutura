@@ -713,7 +713,9 @@ components:
           type: number
           title: Boost
         distance_km:
-          type: number
+          anyOf:
+          - type: number
+          - type: 'null'
           title: Distance Km
         reasons:
           items:
@@ -1048,8 +1050,10 @@ components:
           type: string
           title: Category Code
         last_verified_at:
-          type: string
-          format: date
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
           title: Last Verified At
         is_demo:
           type: boolean
@@ -1228,8 +1232,10 @@ components:
           type: string
           title: Category Code
         last_verified_at:
-          type: string
-          format: date
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
           title: Last Verified At
         is_demo:
           type: boolean

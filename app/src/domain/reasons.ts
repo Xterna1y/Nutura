@@ -12,6 +12,10 @@ export function formatDate(iso: string, language: 'en' | 'ms'): string {
   });
 }
 
+/** A service with no known address is only shown when it comes to the home. */
+export const distanceText = (km: number | null, t: TFunction) =>
+  km === null ? t('results.comesToYou') : t('results.distance', { km });
+
 /** For a label used mid-sentence. Keeps names such as NGO as they are. */
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 

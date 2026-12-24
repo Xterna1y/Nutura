@@ -8,7 +8,7 @@ import { ReasonList } from '../components/ReasonList';
 import { ScoreBadge } from '../components/ScoreBadge';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel } from '../domain/codes';
-import { reasonKind } from '../domain/reasons';
+import { distanceText, reasonKind } from '../domain/reasons';
 import { useText } from '../i18n';
 import type { ScreenProps } from '../navigation';
 import { useSession } from '../state/session';
@@ -66,7 +66,7 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
     >
       <Heading>{label({ en: item.service.name_en, ms: item.service.name_ms })}</Heading>
       <Body muted>
-        {label(categoryLabel(item.service.category_code))} · {t('results.distance', { km: item.distance_km })}
+        {label(categoryLabel(item.service.category_code))} · {distanceText(item.distance_km, t)}
       </Body>
       <ScoreBadge score={item.display_score} />
       <ProvenanceTag date={item.service.last_verified_at} isDemo={item.service.is_demo} />

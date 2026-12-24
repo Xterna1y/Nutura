@@ -25,7 +25,7 @@ def build_reasons(s: Service, checks: list[Check], scores: list[Score], boost: f
 
     matched = sorted(starting("MATCHED_"), key=lambda r: MATCHED_ORDER.index(r.code))[:MAX_MATCHED]
     home = [Reason("HOME_CONCERN", {"points": round(boost * 100)})] if boost else []
-    assert s.last_verified_at is not None
+    verified = s.last_verified_at
     return (
         *home,
         *matched,
@@ -33,5 +33,5 @@ def build_reasons(s: Service, checks: list[Check], scores: list[Score], boost: f
         *starting("UNKNOWN_"),
         *starting("ASK_"),
         *starting("RELAXED_"),
-        Reason("VERIFIED_ON", {"date": s.last_verified_at.isoformat()}),
+        *([Reason("VERIFIED_ON", {"date": verified.isoformat()})] if verified else []),
     )

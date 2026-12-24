@@ -65,9 +65,10 @@ def recommend(
     def ranked(group: list[tuple[Service, Item]]) -> tuple[Item, ...]:
         def key(pair: tuple[Service, Item]) -> tuple[float, float, float, int, str]:
             s, i = pair
-            assert s.last_verified_at is not None
             total = round(i.base_score + i.boost, 9)
-            return (-total, -round(i.base_score, 9), s.distance_km, -s.last_verified_at.toordinal(), s.id)
+            distance = math.inf if s.distance_km is None else s.distance_km
+            checked = s.last_verified_at.toordinal() if s.last_verified_at else 0
+            return (-total, -round(i.base_score, 9), distance, -checked, s.id)
 
         return tuple(replace(i, rank=n) for n, (_, i) in enumerate(sorted(group, key=key), start=1))
 

@@ -322,7 +322,7 @@ export interface components {
             /** Boost */
             boost: number;
             /** Distance Km */
-            distance_km: number;
+            distance_km: number | null;
             /** Reasons */
             reasons: components["schemas"]["ReasonOut"][];
         };
@@ -498,11 +498,8 @@ export interface components {
             name_ms: string;
             /** Category Code */
             category_code: string;
-            /**
-             * Last Verified At
-             * Format: date
-             */
-            last_verified_at: string;
+            /** Last Verified At */
+            last_verified_at: string | null;
             /** Is Demo */
             is_demo: boolean;
             /** Also Provides */
@@ -587,11 +584,8 @@ export interface components {
             name_ms: string;
             /** Category Code */
             category_code: string;
-            /**
-             * Last Verified At
-             * Format: date
-             */
-            last_verified_at: string;
+            /** Last Verified At */
+            last_verified_at: string | null;
             /** Is Demo */
             is_demo: boolean;
         };

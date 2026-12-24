@@ -13,7 +13,7 @@ class ServiceSummary(BaseModel):
     name_en: str
     name_ms: str
     category_code: str
-    last_verified_at: date
+    last_verified_at: date | None  # None means not verified yet
     is_demo: bool
 
 

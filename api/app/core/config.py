@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=API_DIR / ".env", extra="ignore")
 
     data_mode: Literal["memory", "postgres"] = "memory"
+    # Which services memory mode holds. Postgres holds whatever was loaded into it.
+    seed_services: Literal["demo", "real"] = "demo"
     auth_mode: Literal["dev", "supabase"] = "dev"
     database_url: str = ""
     supabase_url: str = ""

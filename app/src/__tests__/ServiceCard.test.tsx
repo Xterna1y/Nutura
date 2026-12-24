@@ -36,3 +36,22 @@ test('shows everything the handover asks for on a card', async () => {
   expect(screen.getByText(/Details checked 1 Dec 2026 · Demo data/)).toBeTruthy();
   expect(screen.queryByText(/%/)).toBeNull();
 });
+
+test('labels a service nobody has verified, and makes up no date or distance', async () => {
+  const unverified: ResultItem = {
+    ...item,
+    distance_km: null,
+    service: { ...item.service, last_verified_at: null, is_demo: false },
+    reasons: [{ code: 'UNKNOWN_VERIFICATION', params: {} }, ...item.reasons],
+  };
+  await render(<ServiceCard item={unverified} toCheck onPress={() => undefined} />);
+  expect(screen.getAllByText(/Not verified/i)).toHaveLength(1);
+  expect(screen.getByText(/Day care · Comes to your home/)).toBeTruthy();
+  expect(screen.queryByText(/checked|Demo data|km/i)).toBeNull();
+});
+
+test('says a real service was checked online', async () => {
+  const real = { ...item, service: { ...item.service, is_demo: false } };
+  await render(<ServiceCard item={real} toCheck={false} onPress={() => undefined} />);
+  expect(screen.getByText('Checked online 1 Dec 2026. Please call to confirm.')).toBeTruthy();
+});

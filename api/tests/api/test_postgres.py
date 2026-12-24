@@ -14,7 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core import db
-from app.core.config import Settings, get_settings
+from app.core.config import REPO_ROOT, Settings, get_settings
 from app.core.db import get_pool
 from app.main import app
 from tests.api.test_flow import photo
@@ -93,6 +93,47 @@ def run_memory(example):
     config = RankingConfig(**codes.load("ranking_config"))
     r = recommend(MatchingProfile(**example), services, APPROVED, [], config, reference(), date.today())
     return [(g, i.service_id, i.display_score) for g in ("confirmed", "unconfirmed") for i in getattr(r, g)]
+
+
+@pytest.fixture
+def real_directory(monkeypatch):
+    """Real services in the database, with the demo ones hidden. Puts everything back afterwards."""
+    from app.modules.directory import seed_loader
+
+    sql = (REPO_ROOT / "db/seed/seed_real.sql").read_text(encoding="utf-8")
+    ids = [s["id"] for s in seed_loader.services("real")]
+    monkeypatch.setattr(get_settings(), "seed_services", "real")
+    with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
+        for _ in range(2):  # it must be safe to run again
+            conn.execute(sql)
+        conn.execute("update service set status = 'retired' where is_demo")
+        yield conn
+        conn.execute("update service set status = 'active' where is_demo")
+        conn.execute(
+            "delete from recommendation_run where id in "
+            "(select run_id from recommendation_item where service_id = any(%s::uuid[]))",
+            [ids],
+        )
+        conn.execute("delete from service where id = any(%s::uuid[])", [ids])
+        conn.execute(
+            "delete from provider p where not exists (select 1 from service where provider_id = p.id)"
+        )
+
+
+def test_real_services_match_memory_mode(real_directory, sign_in, example):
+    example.update(distance_limit_km="ANY", income_band="B40", categories_sought=["DAY_CARE"])
+    counts = "select verification_status, count(*) from service where not is_demo group by 1 order by 1"
+    assert real_directory.execute(counts).fetchall() == [("unverified", 5), ("verified", 15)]
+    client = sign_in()
+    found = run(client, example)
+    assert shape(found) == run_memory(example)
+    hidden = [i for i in found["unconfirmed"] if i["service"]["last_verified_at"] is None]
+    assert hidden and any(i["distance_km"] is None for i in hidden)
+    detail = client.get(f"/v1/services/{hidden[0]['service_id']}")
+    assert detail.status_code == 200 and detail.json()["provider_name"]
+    # Loading again keeps a caregiver's saved results.
+    real_directory.execute((REPO_ROOT / "db/seed/seed_real.sql").read_text(encoding="utf-8"))
+    assert client.get("/v1/recommendations/current").json() == found
 
 
 def test_home_check_and_refresh(sign_in, example):

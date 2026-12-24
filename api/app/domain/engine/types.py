@@ -32,7 +32,7 @@ class EligibilityRule:
 class Service:
     id: str
     categories: tuple[str, ...]
-    distance_km: float
+    distance_km: float | None  # None means the address is not known
     last_verified_at: date | None
     covers_area: bool = False
     home_based: bool = False
@@ -94,7 +94,7 @@ class Item:
     display_score: int
     base_score: float
     boost: float
-    distance_km: float
+    distance_km: float | None
     criterion_scores: dict[str, float]
     reasons: tuple[Reason, ...]
 
