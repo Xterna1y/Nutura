@@ -144,6 +144,14 @@
     }
   },
   {
+    "code": "UNKNOWN_SUBSIDY",
+    "kind": "unknown",
+    "text": {
+      "en": "Not free, so ask if a subsidy is available",
+      "ms": "Tidak percuma, jadi tanya sama ada subsidi disediakan"
+    }
+  },
+  {
     "code": "UNKNOWN_LANGUAGE",
     "kind": "unknown",
     "text": {

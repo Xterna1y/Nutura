@@ -564,8 +564,11 @@ export interface components {
             cost_max: number | null;
             /** Cost Unit */
             cost_unit: string;
-            /** Subsidy Accepted */
-            subsidy_accepted: boolean;
+            /**
+             * Subsidy Accepted
+             * @enum {string}
+             */
+            subsidy_accepted: "yes" | "no" | "unknown";
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /** Source Type */

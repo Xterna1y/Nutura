@@ -160,7 +160,8 @@
     "languages": "languages",
     "schedule": "opening times",
     "stages_served": "dementia stages accepted",
-    "cost": "cost"
+    "cost": "cost",
+    "subsidy_accepted": "subsidy"
   },
   "attribute": {
     "age": "age",

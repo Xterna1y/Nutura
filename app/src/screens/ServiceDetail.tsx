@@ -42,9 +42,10 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
   const covered = new Set<unknown>(
     item.reasons.flatMap((r) => [
       (r.params as { capability?: string } | undefined)?.capability,
-      { UNKNOWN_LANGUAGE: 'languages', UNKNOWN_COST: 'cost', UNKNOWN_ACCESS: 'step_free', UNKNOWN_SCHEDULE: 'schedule' }[r.code],
+      { UNKNOWN_LANGUAGE: 'languages', UNKNOWN_COST: 'cost', UNKNOWN_ACCESS: 'step_free', UNKNOWN_SCHEDULE: 'schedule', UNKNOWN_SUBSIDY: 'subsidy_accepted' }[r.code],
     ]),
   );
+  if (detail?.cost_unit === 'free') covered.add('subsidy_accepted');
   const alsoAsk = (detail?.unknown_fields ?? []).filter((f) => !f.startsWith('rule_') && !covered.has(f));
 
   return (

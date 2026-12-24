@@ -23,7 +23,7 @@ const item = {
   reasons: [],
 };
 
-async function show(detail: { address: string | null; home_based: boolean }) {
+async function show(detail: Record<string, unknown>) {
   const full = { ...item.service, description_en: 'A home.', provider_name: 'Example', unknown_fields: [], photos: [], ...detail };
   jest.spyOn(api, 'service').mockResolvedValue(full as never);
   const props = { route: { params: { item } } } as unknown as Parameters<typeof ServiceDetailScreen>[0];
@@ -46,4 +46,12 @@ test.each([
 ])('has no map button without a place to visit: %o', async (detail) => {
   await show(detail);
   expect(screen.queryByText('Open in Google Maps')).toBeNull();
+});
+
+test.each([
+  ['per_month', 1],
+  ['free', 0],
+])('asks about an unconfirmed subsidy unless the service is free: %s', async (cost_unit, times) => {
+  await show({ address: null, home_based: false, cost_unit, unknown_fields: ['subsidy_accepted'] });
+  expect(screen.queryAllByText('? subsidy')).toHaveLength(times);
 });

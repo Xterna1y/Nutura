@@ -44,6 +44,7 @@ insert into reason_code (code, kind, description) values
   ('UNKNOWN_CARE', 'unknown', 'Not confirmed: {{capability}}'),
   ('UNKNOWN_COST', 'unknown', 'Cost not listed'),
   ('UNKNOWN_COST_UNIT', 'unknown', 'Charged {{unit}}, so ask about the monthly cost'),
+  ('UNKNOWN_SUBSIDY', 'unknown', 'Not free, so ask if a subsidy is available'),
   ('UNKNOWN_LANGUAGE', 'unknown', 'Languages not listed'),
   ('UNKNOWN_SCHEDULE', 'unknown', 'Opening times not listed'),
   ('ASK_AGE', 'ask', 'Ask about the age requirement'),

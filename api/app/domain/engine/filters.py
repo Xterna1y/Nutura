@@ -142,9 +142,13 @@ def mc06_care(s: Service, p: MatchingProfile, config: RankingConfig) -> list[Che
 
 
 def mc07_free(s: Service, p: MatchingProfile) -> Check:
-    if p.budget_band != "FREE_ONLY" or s.cost_unit == "free" or s.subsidy_accepted:
+    if p.budget_band != "FREE_ONLY" or s.cost_unit == "free" or s.subsidy_accepted == "yes":
         return Check("MC-07", Outcome.PASS)
-    return Check("MC-07", Outcome.UNKNOWN if s.cost_unit == "unknown" else Outcome.FAIL)
+    if s.cost_unit == "unknown":
+        return Check("MC-07", Outcome.UNKNOWN)
+    if s.subsidy_accepted == "unknown":
+        return Check("MC-07", Outcome.UNKNOWN, (Reason("UNKNOWN_SUBSIDY"),))
+    return Check("MC-07", Outcome.FAIL)
 
 
 def run_filters(

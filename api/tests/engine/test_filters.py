@@ -7,6 +7,7 @@ import pytest
 
 from app.domain.engine.filters import months_before
 from app.domain.engine.pipeline import display_score, recommend
+from app.domain.engine.scoring import wc03_affordability, wc04_language
 from app.domain.engine.types import EligibilityRule, Service
 from app.modules.recommendations.service import reference
 
@@ -137,10 +138,27 @@ def test_mc06_nursing_and_secure_care(place):
 
 
 def test_mc07_free_only(place):
-    assert place(budget_band="FREE_ONLY")[0] == "excluded"
+    assert place({"subsidy_accepted": "no"}, budget_band="FREE_ONLY")[0] == "excluded"
+    group, reasons = place(budget_band="FREE_ONLY")  # nobody asked about a subsidy
+    assert group == "unconfirmed" and "UNKNOWN_SUBSIDY" in reasons
+    assert "UNKNOWN_SUBSIDY" not in place()[1]
     assert place({"cost_unit": "free", "cost_max": None}, budget_band="FREE_ONLY")[0] == "confirmed"
-    assert place({"subsidy_accepted": True}, budget_band="FREE_ONLY")[0] == "confirmed"
+    assert place({"subsidy_accepted": "yes"}, budget_band="FREE_ONLY")[0] == "confirmed"
     assert place({"cost_unit": "unknown", "cost_max": None}, budget_band="FREE_ONLY")[0] == "unconfirmed"
+
+
+def test_only_a_confirmed_subsidy_adds_to_the_score(profile):
+    b40 = profile.model_copy(update={"income_band": "B40", "budget_band": "U500"})
+    score = {
+        x: wc03_affordability(replace(OK, subsidy_accepted=x), b40).value for x in ("yes", "no", "unknown")
+    }
+    assert score == {"yes": 0.5, "no": 0.4, "unknown": 0.4}
+
+
+def test_shared_languages_are_in_one_order(profile):
+    chosen = profile.model_copy(update={"languages": ["TAMIL", "ENGLISH", "MALAY"]})
+    found = wc04_language(replace(OK, languages=("MALAY", "TAMIL", "ENGLISH")), chosen).reasons[0]
+    assert found.params == {"languages": ["ENGLISH", "MALAY", "TAMIL"]}
 
 
 def test_stage_never_filters(place):

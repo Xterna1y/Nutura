@@ -18,6 +18,8 @@ from app.core.config import REPO_ROOT
 Source = Literal["demo", "real"]
 SEED_FILES: dict[Source, str] = {"demo": "services.csv", "real": "services_real.csv"}
 SEED_DIR = REPO_ROOT / "db" / "seed"
+# The sphere PostGIS uses: the mean radius of WGS 84.
+EARTH_RADIUS_KM = (2 * 6378.137 + 6356.752314245179) / 3
 NAMESPACE = uuid.UUID("5b1d1f5e-6f0e-4c39-9d5f-5f2f6c1d7a10")
 
 
@@ -114,6 +116,7 @@ def services(source: Source = "demo") -> list[dict[str, Any]]:
                             "dementia_trained",
                             "secure_environment",
                             "personal_care",
+                            "subsidy_accepted",
                         )
                     },
                     "stages_served": _list(r["stages_served"]) or None,
@@ -122,7 +125,6 @@ def services(source: Source = "demo") -> list[dict[str, Any]]:
                     "cost_min": float(r["cost_min"]) if r["cost_min"] else None,
                     "cost_max": float(r["cost_max"]) if r["cost_max"] else None,
                     "cost_unit": r["cost_unit"] or "unknown",
-                    "subsidy_accepted": r["subsidy_accepted"] == "yes",
                     "rules": [_rule(x) for x in r["rules"].split(";") if x],
                     "coverage": _list(r["coverage"]),
                     "status": "active",
@@ -145,4 +147,4 @@ def distance_km(a: dict[str, Any], b: dict[str, Any]) -> float | None:
         return None
     lat1, lng1, lat2, lng2 = map(math.radians, (a["lat"], a["lng"], b["lat"], b["lng"]))
     h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lng2 - lng1) / 2) ** 2
-    return 6371.0 * 2 * math.asin(math.sqrt(h))
+    return EARTH_RADIUS_KM * 2 * math.asin(math.sqrt(h))

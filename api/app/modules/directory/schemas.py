@@ -54,7 +54,7 @@ class ServiceDetail(ServiceSummary):
     cost_min: float | None
     cost_max: float | None
     cost_unit: str
-    subsidy_accepted: bool
+    subsidy_accepted: TriState
     rules: list[Rule]
     source_type: str
     source_url: str | None

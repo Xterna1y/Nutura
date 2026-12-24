@@ -50,7 +50,7 @@ class Service:
     cost_min: float | None = None
     cost_max: float | None = None
     cost_unit: str = "unknown"
-    subsidy_accepted: bool = False
+    subsidy_accepted: TriState = "unknown"
     rules: tuple[EligibilityRule, ...] = ()
 
     @property

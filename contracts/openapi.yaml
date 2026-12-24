@@ -1173,7 +1173,11 @@ components:
           type: string
           title: Cost Unit
         subsidy_accepted:
-          type: boolean
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
           title: Subsidy Accepted
         rules:
           items:

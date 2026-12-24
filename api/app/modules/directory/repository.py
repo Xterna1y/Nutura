@@ -83,7 +83,8 @@ class PostgresDirectory:
         return row["area_code"] if row else None
 
     def candidates(self, postcode: str) -> list[Row]:
-        extra = """, st_distance(s.location, h.centroid) / 1000 as distance_km,
+        # false measures on a sphere, like seed_loader.distance_km.
+        extra = """, st_distance(s.location, h.centroid, false) / 1000 as distance_km,
             exists(select 1 from service_coverage_area a
                    where a.service_id = s.id and a.area_code = h.area_code) as covers_area"""
         sql = _SELECT.format(extra=extra) + (
