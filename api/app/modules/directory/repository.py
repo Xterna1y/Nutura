@@ -50,7 +50,7 @@ class MemoryDirectory:
 
 _SELECT = """
 select s.id::text, s.name_en, s.name_ms, s.description_en, s.category_code, s.also_provides,
-       s.area_name, s.home_based, s.step_free, s.transport, s.nursing_care, s.dementia_trained,
+       s.area_name, s.address, s.home_based, s.step_free, s.transport, s.nursing_care, s.dementia_trained,
        s.secure_environment, s.personal_care, s.stages_served, s.status, s.verification_status,
        s.last_verified_at, s.source_type, s.source_url, s.is_demo,
        p.name as provider_name, p.phone, p.whatsapp, p.website,

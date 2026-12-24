@@ -8,6 +8,7 @@ import { ReasonList } from '../components/ReasonList';
 import { ScoreBadge } from '../components/ScoreBadge';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel } from '../domain/codes';
+import { mapsUrl } from '../domain/maps';
 import { distanceText, reasonKind } from '../domain/reasons';
 import { useText } from '../i18n';
 import type { ScreenProps } from '../navigation';
@@ -81,6 +82,16 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
           {/* TODO(Thomas): provider descriptions are English only for now. */}
           <Body>{detail.description_en}</Body>
           <Body muted>{t('service.by', { name: detail.provider_name })}</Body>
+          {detail.address && !detail.home_based ? (
+            <>
+              <Body>{detail.address}</Body>
+              <Button
+                kind="secondary"
+                label={t('service.maps')}
+                onPress={() => open(mapsUrl(detail.address!))}
+              />
+            </>
+          ) : null}
         </>
       ) : null}
       <Card>

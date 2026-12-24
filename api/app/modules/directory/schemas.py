@@ -31,6 +31,7 @@ class ServiceDetail(ServiceSummary):
     whatsapp: str | None
     website: str | None
     area_name: str
+    address: str | None  # None means we do not know it
     home_based: bool
     step_free: TriState
     transport: TriState

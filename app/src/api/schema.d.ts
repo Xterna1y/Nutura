@@ -516,6 +516,8 @@ export interface components {
             website: string | null;
             /** Area Name */
             area_name: string;
+            /** Address */
+            address: string | null;
             /** Home Based */
             home_based: boolean;
             /**

@@ -122,6 +122,7 @@
     "check": "Please check with the provider",
     "call": "Call",
     "whatsapp": "WhatsApp",
+    "maps": "Open in Google Maps",
     "by": "Run by {{name}}",
     "cannotOpen": "This phone cannot open that app."
   },

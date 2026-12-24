@@ -63,7 +63,7 @@ def directory_sql(services: list[dict], upsert: bool = False) -> list[str]:
         "personal_care",
     ]
     plain = ["id", "provider_id", "category_code", "also_provides", "name_en", "name_ms", "description_en"]
-    plain += ["area_name", "home_based", *flags, "stages_served", "status", "verification_status"]
+    plain += ["area_name", "address", "home_based", *flags, "stages_served", "status", "verification_status"]
     plain += ["source_type", "source_url", "is_demo"]
 
     def rows(fn) -> list[str]:

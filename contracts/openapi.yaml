@@ -1087,6 +1087,11 @@ components:
         area_name:
           type: string
           title: Area Name
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Address
         home_based:
           type: boolean
           title: Home Based
@@ -1198,6 +1203,7 @@ components:
       - whatsapp
       - website
       - area_name
+      - address
       - home_based
       - step_free
       - transport

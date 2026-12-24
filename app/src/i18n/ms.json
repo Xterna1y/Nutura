@@ -122,6 +122,7 @@
     "check": "Sila semak dengan penyedia",
     "call": "Telefon",
     "whatsapp": "WhatsApp",
+    "maps": "Buka di Google Maps",
     "by": "Dikendalikan oleh {{name}}",
     "cannotOpen": "Telefon ini tidak dapat membuka aplikasi itu."
   },
