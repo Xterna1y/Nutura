@@ -68,3 +68,20 @@ def test_useful_pages_stay_on_the_site():
         "https://x.example/contact",
         "https://x.example/pricing",
     ]
+
+
+@pytest.mark.parametrize(
+    ("address", "postcode", "outside"),
+    [
+        ("1 JALAN A, 48000 RAWANG, SELANGOR", "48000", False),
+        ("TAMAN CHERAS PERDANA, 43200 BATU 9, CHERAS", "43200", False),
+        ("JALAN BUNGA, 45200 SABAK BERNAM", "", True),
+        ("JALAN BESAR, 4330 SERI KEMBANGAN", "", False),
+    ],
+)
+def test_places_outside_the_app_area(address, postcode, outside):
+    assert (discover.postcode(address), discover.outside(address)) == (postcode, outside)
+    found = discover.leads(
+        [row("X", "JKM elderly", address=address)], {}, {}, {}, discover.date(2026, 12, 24)
+    )
+    assert len(found) == (0 if outside else 1)

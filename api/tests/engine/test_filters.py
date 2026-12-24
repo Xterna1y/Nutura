@@ -67,10 +67,9 @@ def test_mc01_exactly_six_months_is_still_fresh(place):
     assert months_before(date(2026, 8, 31), 6) == date(2026, 2, 28)
 
 
-def test_mc01_unverified_goes_to_check(place):
-    group, reasons = place({"verification_status": "unverified", "last_verified_at": None})
-    assert group == "unconfirmed"
-    assert "UNKNOWN_VERIFICATION" in reasons and "VERIFIED_ON" not in reasons
+def test_mc01_unverified_is_never_shown(place):
+    group, _ = place({"verification_status": "unverified", "last_verified_at": None})
+    assert group == "excluded"
 
 
 def test_mc02_category_must_be_approved(place):

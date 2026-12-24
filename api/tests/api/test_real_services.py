@@ -7,6 +7,7 @@ import pytest
 from app.core import codes
 from app.core.config import get_settings
 from app.modules.directory import seed_loader
+from app.modules.directory.repository import MemoryDirectory
 from tests.api.test_flow import recommend, save
 
 REAL = seed_loader.services("real")
@@ -36,16 +37,28 @@ def test_a_row_without_postcode_must_come_to_the_home():
         seed_loader._place(row)
 
 
-def test_unverified_services_are_shown_only_under_to_check(real, client, example):
+def test_unverified_services_are_never_shown(real, client, example):
     # No distance limit and every category, so nearly everything can appear.
     answers = {**example, "distance_limit_km": "ANY", "income_band": "B40"}
     run = recommend(client, save(client, answers), codes.category_codes())
-    confirmed = {i["service_id"] for i in run["confirmed"]}
-    to_check = {i["service_id"]: i for i in run["unconfirmed"]}
-    assert confirmed and not confirmed & UNVERIFIED
-    assert UNVERIFIED <= to_check.keys()
+    shown = {i["service_id"] for group in ("confirmed", "unconfirmed") for i in run[group]}
+    assert shown and not shown & UNVERIFIED
     for i in UNVERIFIED:
-        assert to_check[i]["service"]["last_verified_at"] is None
-        assert "UNKNOWN_VERIFICATION" in [r["code"] for r in to_check[i]["reasons"]]
-        assert client.get(f"/v1/services/{i}").json()["last_verified_at"] is None
-    assert None in {to_check[i]["distance_km"] for i in UNVERIFIED}
+        assert client.get(f"/v1/services/{i}").status_code == 404
+
+
+@pytest.mark.parametrize(
+    "gap",
+    [
+        {"status": "retired"},
+        {"status": "draft"},
+        {"verification_status": "stale"},
+        {"description_en": ""},
+        {"phone": None, "whatsapp": None, "website": None},
+    ],
+)
+def test_inactive_or_incomplete_services_are_not_candidates(real, monkeypatch, gap):
+    row = next(s for s in REAL if s["verification_status"] == "verified")
+    for change, expected in (({}, 1), (gap, 0)):
+        monkeypatch.setattr(seed_loader, "services", lambda source, c=change: [{**row, **c}])
+        assert len(MemoryDirectory().candidates("47301")) == expected

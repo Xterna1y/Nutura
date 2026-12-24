@@ -12,9 +12,9 @@ class DirectoryRepository(Protocol):
         """Area code for a Klang Valley postcode, or None if it is outside."""
 
     def candidates(self, postcode: str) -> list[Row]:
-        """Active services, verified or not yet, with distance_km and covers_area.
+        """Active, verified services that have a description and a way to contact them.
 
-        distance_km is None when the address is not known. The engine does the rest."""
+        Adds distance_km, None when the address is not known, and covers_area. The engine does the rest."""
 
     def get(self, service_id: str) -> Row | None: ...
 
@@ -25,7 +25,9 @@ class MemoryDirectory:
         return place["area_code"] if place else None
 
     def _services(self) -> list[Row]:
-        return seed_loader.services(get_settings().seed_services)
+        """The ones a caregiver may see. The database does this with its read policy."""
+        found = seed_loader.services(get_settings().seed_services)
+        return [s for s in found if s["status"] == "active" and s["verification_status"] == "verified"]
 
     def _row(self, s: Row) -> Row:
         return {**s, "last_verified_at": seed_loader.verified_on(s)}
@@ -39,6 +41,7 @@ class MemoryDirectory:
                 "covers_area": here["area_code"] in s["coverage"],
             }
             for s in self._services()
+            if s["description_en"] and (s["phone"] or s["whatsapp"] or s["website"])
         ]
 
     def get(self, service_id: str) -> Row | None:
@@ -81,7 +84,8 @@ class PostgresDirectory:
                    where a.service_id = s.id and a.area_code = h.area_code) as covers_area"""
         sql = _SELECT.format(extra=extra) + (
             "cross join (select geom, area_code from postcode_centroid where postcode = %s) h "
-            "where s.status = 'active' and s.verification_status in ('verified', 'unverified')"
+            "where s.status = 'active' and s.verification_status = 'verified' "
+            "and s.description_en <> '' and coalesce(p.phone, p.whatsapp, p.website) is not null"
         )
         return self.conn.execute(sql, [postcode]).fetchall()
 

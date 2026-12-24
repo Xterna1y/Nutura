@@ -56,7 +56,7 @@ found on the provider's own website. The pages themselves are never read, becaus
 | Likely closed | The page says so, or 3 failed checks on different days over at least 14 days with no other sign |
 
 A check that robots.txt or the site refused counts as "not checked", never as a failure.
-The app hides `draft`, `retired` and `stale` places. It shows `unverified` ones under "To check".
+The app only shows `active` and `verified` places, so `draft`, `retired`, `stale` and `unverified` ones are hidden.
 That is why "Unsure" stays in the report.
 
 ## Keeping sources.csv up to date

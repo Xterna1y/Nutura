@@ -6,6 +6,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime
+from functools import lru_cache
 from pathlib import Path
 
 from recheck import extract, jkm, moh
@@ -19,6 +20,7 @@ REGISTERS = {
 }
 # The mixed register also holds orphanages and special needs centres. Unclear names are kept.
 _CHILDREN = re.compile(r"anak yatim|kanak|kids|child|autis|orphan|asnaf|tahfiz|taska|montessori|baby", re.I)
+_AREA = Path(__file__).resolve().parents[1] / "db" / "seed" / "postcode_centroids.csv"
 _DEMENTIA = re.compile(r"dementia|alzheimer|memory|memori|ingatan|nyanyuk", re.I)
 
 Row = dict[str, str | None]
@@ -69,6 +71,23 @@ def read() -> list[Row] | None:
     return [{**row, "register": name} for name, rows in named.items() for row in rows]
 
 
+@lru_cache
+def klang_valley() -> frozenset[str]:
+    """The postcodes the app covers."""
+    with open(_AREA, encoding="utf-8", newline="") as f:
+        return frozenset(r["postcode"] for r in csv.DictReader(f))
+
+
+def postcode(address: str) -> str:
+    """The last number in the address that is a postcode the app covers, or blank."""
+    return next((x for x in reversed(re.findall(r"\b\d{5}\b", address)) if x in klang_valley()), "")
+
+
+def outside(address: str) -> bool:
+    """True if it has a postcode and the app does not cover it. No clear postcode is not proof."""
+    return bool(re.search(r"\b\d{5}\b", address)) and not postcode(address)
+
+
 def _same_place(row: Row) -> tuple[str, str]:
     postcodes = re.findall(r"\b\d{5}\b(?=[^\d]*$)", row["address"] or "")
     return (row["name"] or "").casefold(), "".join(postcodes)
@@ -99,7 +118,7 @@ def leads(
     first_register: dict[tuple[str, str], str | None] = {}
     out = []
     for row in {_id(r): r for r in register}.values():
-        if _id(row) in known:
+        if _id(row) in known or outside(row["address"] or ""):
             continue
         if first_register.setdefault(_same_place(row), row.get("register")) != row.get("register"):
             continue  # the same name and postcode on a second register

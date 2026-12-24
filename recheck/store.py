@@ -4,7 +4,6 @@ A draft has status = 'draft', which the app cannot read. Only approve() makes a 
 """
 
 import json
-import re
 import uuid
 from collections.abc import Callable, Iterable
 from datetime import date
@@ -16,7 +15,7 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 from recheck import extract, fetch
-from recheck.discover import REGISTERS, Lead
+from recheck.discover import REGISTERS, Lead, postcode
 from recheck.fetch import Page
 
 Row = dict[str, Any]
@@ -68,7 +67,7 @@ def add_drafts(conn: Any, found: list[Lead]) -> int:
     added = 0
     for x in found:
         key = str(uuid.uuid5(uuid.NAMESPACE_URL, "nutura-lead:" + x.id))
-        code = (re.findall(r"\b\d{5}\b(?=[^\d]*$)", x.address) or [""])[0]
+        code = postcode(x.address)
         conn.execute(
             "insert into provider (id, name, phone) values (%s, %s, %s) on conflict (id) do nothing",
             [key, x.name, f"+{x.phone}" if x.phone.startswith("60") else x.phone or None],

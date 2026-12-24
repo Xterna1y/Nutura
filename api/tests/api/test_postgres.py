@@ -127,10 +127,19 @@ def test_real_services_match_memory_mode(real_directory, sign_in, example):
     client = sign_in()
     found = run(client, example)
     assert shape(found) == run_memory(example)
-    hidden = [i for i in found["unconfirmed"] if i["service"]["last_verified_at"] is None]
-    assert hidden and any(i["distance_km"] is None for i in hidden)
-    detail = client.get(f"/v1/services/{hidden[0]['service_id']}")
-    assert detail.status_code == 200 and detail.json()["provider_name"]
+    shown = [i for group in ("confirmed", "unconfirmed") for i in found[group]]
+    assert shown and all(i["service"]["last_verified_at"] for i in shown)
+    unverified = "select id::text from service where not is_demo and verification_status = 'unverified'"
+    for r in real_directory.execute(unverified).fetchall():
+        assert client.get(f"/v1/services/{r[0]}").status_code == 404
+    # The same service stops being recommended as soon as its contact or description is gone.
+    gone = [shown[0]["service_id"]]
+    before = real_directory.execute("select description_en from service where id = %s", gone).fetchone()
+    real_directory.execute("update service set description_en = '' where id = %s", gone)
+    with_gap = shape(run(client, example))
+    real_directory.execute("update service set description_en = %s where id = %s", [before[0], *gone])
+    assert gone[0] not in {x[1] for x in with_gap} and len(with_gap) == len(shown) - 1
+    found = run(client, example)
     # Loading again keeps a caregiver's saved results.
     real_directory.execute((REPO_ROOT / "db/seed/seed_real.sql").read_text(encoding="utf-8"))
     assert client.get("/v1/recommendations/current").json() == found

@@ -38,8 +38,6 @@ def distance_limit(profile: MatchingProfile, relaxed_km: int | None) -> float | 
 
 
 def mc01_listed(s: Service, config: RankingConfig, today: date) -> Check:
-    if s.status == "active" and s.verification_status == "unverified":
-        return Check("MC-01", Outcome.UNKNOWN, (Reason("UNKNOWN_VERIFICATION"),))
     ok = (
         s.status == "active"
         and s.verification_status == "verified"

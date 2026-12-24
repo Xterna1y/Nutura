@@ -301,7 +301,7 @@ A caregiver answer of NOT_SURE or NOT_DISCLOSED means the criterion is NOT_APPLI
 
 | ID | Rule | Never relaxed? |
 |---|---|---|
-| MC-01 | Service is active, verified and not stale (verified within 6 months). Not verified yet: goes to **To check** with UNKNOWN_VERIFICATION | yes |
+| MC-01 | Service is active, verified and not stale (verified within 6 months), and has a description and a phone, WhatsApp or website | yes |
 | MC-02 | Category is in the approved set | relax only with permission |
 | MC-03 | Within the distance limit (straight line from the postcode centroid), or a home service covering the area | relax only with permission |
 | MC-04 | Eligibility rules (age, citizenship, income, OKU, diagnosis or referral) | yes |
@@ -391,7 +391,7 @@ Tables:
 
 Row-level security is on for **every** table:
 - caregivers access only rows where `user_id = auth.uid()`;
-- caregivers can read services only where `status='active'` and `verification_status` is `verified` or `unverified`. Unverified ones are labelled;
+- caregivers can read services only where `status='active'` and `verification_status='verified'`;
 - the API queries as the caller, so RLS applies.
 
 **Seed directory.** 20–30 services across at least day care, respite, home care, rehab, memory clinic, NGO support and equipment/home modification. Include:
