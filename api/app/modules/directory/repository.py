@@ -48,23 +48,26 @@ class MemoryDirectory:
         return next((self._row(s) for s in self._services() if s["id"] == service_id), None)
 
 
+# Column names follow Figure 4.4. They are given the API's and the engine's names here, so nothing
+# above this layer changed.
 _SELECT = """
 select s.id::text, s.name_en, s.name_ms, s.description_en, s.category_code, s.also_provides,
-       s.area_name, s.address, s.home_based, s.step_free, s.transport, s.nursing_care, s.dementia_trained,
-       s.secure_environment, s.personal_care, s.stages_served, s.status, s.verification_status,
-       s.last_verified_at, s.source_type, s.source_url, s.is_demo,
-       p.name as provider_name, p.phone, p.whatsapp, p.website,
-       c.amount_min::float as cost_min, c.amount_max::float as cost_max,
-       coalesce(c.unit, 'unknown') as cost_unit, coalesce(c.subsidy_accepted, false) as subsidy_accepted,
+       s.area_name, s.delivery_mode in ('home', 'both') as home_based, s.wheelchair_access as step_free,
+       s.transport, s.nursing_care, s.dementia_trained, s.secure_environment, s.personal_care,
+       s.stages_served, s.availability as status, s.verification_status,
+       (s.last_verified_at at time zone 'Asia/Kuala_Lumpur')::date as last_verified_at,
+       s.source_type, s.source_url, s.is_demo,
+       p.name as provider_name, coalesce(s.phone, p.phone) as phone,
+       coalesce(s.whatsapp, p.whatsapp) as whatsapp, p.website,
+       s.cost_min::float, s.cost_max::float, s.cost_unit, s.subsidy_accepted,
        array(select language_code from service_language x where x.service_id = s.id order by 1) as languages,
        array(select slot_code from service_schedule x where x.service_id = s.id order by 1) as schedule,
        coalesce((select jsonb_agg(jsonb_build_object(
                    'attribute', attribute, 'operator', operator, 'value', value) order by attribute, operator)
-                 from service_eligibility_rule x where x.service_id = s.id), '[]') as rules
+                 from eligibility_rule x where x.service_id = s.id), '[]') as rules
        {extra}
 from service s
 join provider p on p.id = s.provider_id
-left join service_cost c on c.service_id = s.id
 """
 
 
@@ -74,18 +77,19 @@ class PostgresDirectory:
 
     def area_of(self, postcode: str) -> str | None:
         row = self.conn.execute(
-            "select area_code from postcode_centroid where postcode = %s", [postcode]
+            "select area_code from postcode_area where postcode = %s", [postcode]
         ).fetchone()
         return row["area_code"] if row else None
 
     def candidates(self, postcode: str) -> list[Row]:
-        extra = """, st_distance(s.location, h.geom) / 1000 as distance_km,
+        extra = """, st_distance(s.location, h.centroid) / 1000 as distance_km,
             exists(select 1 from service_coverage_area a
                    where a.service_id = s.id and a.area_code = h.area_code) as covers_area"""
         sql = _SELECT.format(extra=extra) + (
-            "cross join (select geom, area_code from postcode_centroid where postcode = %s) h "
-            "where s.status = 'active' and s.verification_status = 'verified' "
-            "and s.description_en <> '' and coalesce(p.phone, p.whatsapp, p.website) is not null"
+            "cross join (select centroid, area_code from postcode_area where postcode = %s) h "
+            "where s.availability = 'active' and s.verification_status = 'verified' "
+            "and s.description_en <> '' "
+            "and coalesce(s.phone, s.whatsapp, p.phone, p.whatsapp, p.website) is not null"
         )
         return self.conn.execute(sql, [postcode]).fetchall()
 

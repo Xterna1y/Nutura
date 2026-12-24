@@ -69,7 +69,7 @@ def get_session(user: CurrentUser) -> Iterator[Session]:
     with get_pool().connection() as conn:
         conn.execute("select set_config('request.jwt.claims', %s, true)", [json.dumps(user.claims)])
         conn.execute("set local role authenticated")
-        conn.execute("insert into caregiver_account (user_id) values (%s) on conflict do nothing", [user.id])
+        conn.execute("insert into caregiver_account (id) values (%s) on conflict do nothing", [user.id])
         yield Session(user.id, conn, _store)
 
 

@@ -43,7 +43,7 @@ jobs:
         run: |
           python scripts/build_seed.py
           python scripts/export_openapi.py
-          git diff --exit-code -- contracts db/seed
+          git diff --exit-code -- contracts db/seed db/migrations/0008_reference_data.sql
 
   app:
     runs-on: ubuntu-latest

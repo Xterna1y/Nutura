@@ -1,6 +1,6 @@
 """Keeps drafts and their evidence in the database. Needs psycopg, so use the Python in api/.venv.
 
-A draft has status = 'draft', which the app cannot read. Only approve() makes a place visible.
+A draft has availability = 'draft', which the app cannot read. Only approve() makes a place visible.
 """
 
 import json
@@ -38,6 +38,8 @@ CONTACT = {"website", "phone", "whatsapp"}
 LISTS = {"also_provides", "stages_served", "languages", "schedule"}
 COST = {"cost_min", "cost_max", "cost_unit"}
 SETTABLE = TEXT | CONTACT | LISTS | COST | {"category_code", *FLAGS}
+# Review files use the API's field names. The database's name where it differs (Figure 4.4).
+COLUMN = {"step_free": "wheelchair_access"}
 
 
 def connect(url: str, live: bool = False) -> psycopg.Connection[Row]:
@@ -74,10 +76,10 @@ def add_drafts(conn: Any, found: list[Lead]) -> int:
         )
         new = conn.execute(
             """insert into service (id, provider_id, category_code, name_en, name_ms, address, area_name,
-                                    location, status, source_type, source_url)
-               select %s, %s, %s, %s, %s, %s, coalesce(p.area_name, ''),
-                      coalesce(p.geom, 'POINT EMPTY'::geography), 'draft', 'official_register', %s
-               from (select 1) one left join postcode_centroid p on p.postcode = %s
+                                    postcode, location, availability, source_type, source_url)
+               select %s, %s, %s, %s, %s, %s, coalesce(p.area_name, ''), p.postcode,
+                      coalesce(p.centroid, 'POINT EMPTY'::geography), 'draft', 'official_register', %s
+               from (select 1) one left join postcode_area p on p.postcode = %s
                on conflict (id) do nothing""",
             [
                 *(key, key, "DAY_CARE" if x.kind == "day" else "NURSING_HOME", x.name, x.name),
@@ -102,7 +104,7 @@ def collect(conn: Any, ids: list[str] | None = None, read: Read = fetch.fetch_al
     rows = conn.execute(
         """select s.id::text, s.name_en, s.provider_id, p.website, p.phone, p.whatsapp, p.social_links
            from service s join provider p on p.id = s.provider_id
-           where not s.is_demo and s.status <> 'retired' and p.website is not null
+           where not s.is_demo and s.availability <> 'retired' and p.website is not null
              and (%s::uuid[] is null or s.id = any(%s::uuid[])) order by s.name_en""",
         [ids, ids],
     ).fetchall()
@@ -166,15 +168,17 @@ def collect(conn: Any, ids: list[str] | None = None, read: Read = fetch.fetch_al
 def todo(conn: Any, need: str, limit: int) -> list[Row]:
     """Places waiting for a website search or a description, best leads first, with all their facts."""
     waiting = {
-        "website": """p.website is null and s.status = 'draft' and not exists (select 1 from service_fact w
+        "website": """p.website is null and s.availability = 'draft'
+                      and not exists (select 1 from service_fact w
                       where w.service_id = s.id and w.field = 'website' and w.checked_by = 'assistant')""",
-        "description": """s.description_en = '' and s.status in ('draft', 'active')
+        "description": """s.description_en = '' and s.availability in ('draft', 'active')
                           and coalesce(p.phone, p.whatsapp, p.website) is not null
                           and (p.website is not null or exists (select 1 from service_fact w
                           where w.service_id = s.id and w.field = 'website' and w.checked_by = 'assistant'))""",
     }[need]
     return conn.execute(
-        f"""select s.id::text, s.name_en, s.address, s.category_code, s.status, p.phone, p.whatsapp,
+        f"""select s.id::text, s.name_en, s.address, s.category_code, s.availability as status,
+                   p.phone, p.whatsapp,
                    p.website, p.social_links,
                    (select jsonb_agg(jsonb_build_object('field', f.field, 'value', f.value, 'outcome',
                       f.outcome, 'source_url', f.source_url, 'quote', f.quote, 'checked_by', f.checked_by)
@@ -282,10 +286,10 @@ def _apply(conn: Any, item: Row, row: Row) -> None:
         )
     if item.get("reject"):
         _fact(conn, key, "rejected", "found", "assistant", value=item["reject"])
-        conn.execute("update service set status = 'retired' where id = %s", [key])
+        conn.execute("update service set availability = 'retired' where id = %s", [key])
         return
     for name in item.keys() & (TEXT | {"category_code", "also_provides", "stages_served", *FLAGS}):
-        conn.execute(f"update service set {name} = %s where id = %s", [item[name], key])
+        conn.execute(f"update service set {COLUMN.get(name, name)} = %s where id = %s", [item[name], key])
     for name in item.keys() & CONTACT:
         conn.execute(f"update provider set {name} = %s where id = %s", [item[name], row["provider_id"]])
     for name, table, column in (
@@ -298,10 +302,8 @@ def _apply(conn: Any, item: Row, row: Row) -> None:
                 conn.execute(f"insert into {table} (service_id, {column}) values (%s, %s)", [key, code])
     if item.keys() & COST:
         conn.execute(
-            """insert into service_cost (service_id, amount_min, amount_max, unit) values (%s, %s, %s, %s)
-               on conflict (service_id) do update set amount_min = excluded.amount_min,
-                 amount_max = excluded.amount_max, unit = excluded.unit""",
-            [key, item.get("cost_min"), item.get("cost_max"), item.get("cost_unit", "unknown")],
+            "update service set cost_min = %s, cost_max = %s, cost_unit = %s where id = %s",
+            [item.get("cost_min"), item.get("cost_max"), item.get("cost_unit", "unknown"), key],
         )
     tidy = {}
     for site, url in item.get("social_links", {}).items():
@@ -323,11 +325,12 @@ def review(conn: Any, items: list[Row], read: Read = fetch.fetch_all) -> list[st
     rows = {
         r["id"]: r
         for r in conn.execute(
-            """select s.id::text, s.name_en, s.status, s.description_en, s.source_url, s.provider_id,
+            """select s.id::text, s.name_en, s.availability as status, s.description_en, s.source_url,
+                      s.provider_id,
                       p.social_links, (select f.value from service_fact f where f.service_id = s.id
                        and f.field = 'register' and f.checked_by = 'engine' limit 1) as register
                from service s join provider p on p.id = s.provider_id
-               where s.id = any(%s::uuid[]) and not s.is_demo and s.status <> 'retired'""",
+               where s.id = any(%s::uuid[]) and not s.is_demo and s.availability <> 'retired'""",
             [[x["id"] for x in items]],
         ).fetchall()
     }
@@ -362,15 +365,16 @@ def ready(conn: Any) -> list[Row]:
                       and (f.outcome in ('conflict', 'unchecked') or f.field in ('note', 'paused', 'closed'))
                   ), '[]') as look
            from service s join provider p on p.id = s.provider_id
-           where s.status = 'draft' and s.description_en <> '' order by s.name_en"""
+           where s.availability = 'draft' and s.description_en <> '' order by s.name_en"""
     ).fetchall()
 
 
 def approve(conn: Any, ids: list[str], today: date) -> list[str]:
     """Shows these drafts in the app as verified today. Only for a person to run."""
     done = conn.execute(
-        """update service set status = 'active', verification_status = 'verified', last_verified_at = %s
-           where id = any(%s::uuid[]) and status = 'draft' and description_en <> ''
+        """update service set availability = 'active', verification_status = 'verified',
+             last_verified_at = %s::timestamp at time zone 'Asia/Kuala_Lumpur', updated_at = now()
+           where id = any(%s::uuid[]) and availability = 'draft' and description_en <> ''
              and exists (select 1 from provider p where p.id = provider_id
                          and coalesce(p.phone, p.whatsapp, p.website) is not null)
              and not st_isempty(location::geometry)

@@ -27,7 +27,7 @@ def reference() -> Reference:
 
 def to_out(run: Row) -> RunOut:
     keys = ("status", "profile_version_id", "approved_categories", "config_version", "algorithm_version")
-    return RunOut(run_id=run["id"], **{k: run[k] for k in keys}, **run["snapshot"]["result"])
+    return RunOut(run_id=run["id"], **{k: run[k] for k in keys}, **run["result"])
 
 
 def create_run(session: Session, body: RecommendationIn) -> RunOut:
@@ -73,16 +73,16 @@ def create_run(session: Session, body: RecommendationIn) -> RunOut:
         "config_version": config.version,
         "algorithm_version": ALGORITHM_VERSION,
         "approved_categories": body.approved_categories,
-        "snapshot": {
-            "relaxed_distance_km": body.relaxed_distance_km,
-            "concern_codes": sorted({c["concern_code"] for c in concerns}),
-            "result": {
-                **groups,
-                "suggested_categories": [{"code": c, "because": b} for c, b in result.suggested_categories],
-                "relaxation_options": [asdict(o) for o in result.relaxation_options],
-            },
+        "relaxed_distance_km": body.relaxed_distance_km,
+        "result": {
+            **groups,
+            "suggested_categories": [{"code": c, "because": b} for c, b in result.suggested_categories],
+            "relaxation_options": [asdict(o) for o in result.relaxation_options],
         },
     }
     items = [{**i, "group": group} for group, found in groups.items() for i in found]
-    run_id = runs.add_run(run, items, [c["id"] for c in concerns])
-    return to_out({**run, "id": run_id, "status": "current"})
+    runs.add_run(run, items, [c["id"] for c in concerns])
+    # Read back, so this answer is exactly what GET /recommendations/current gives later.
+    saved = runs.latest()
+    assert saved is not None
+    return to_out(saved)

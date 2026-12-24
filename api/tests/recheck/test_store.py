@@ -75,7 +75,7 @@ def test_a_remote_database_needs_live():
 def test_drafts_are_added_once_and_hidden_from_the_app(conn, draft):
     assert store.add_drafts(conn, [lead()]) == 0
     row = one(conn, draft)
-    assert (row["status"], row["category_code"], row["phone"]) == ("draft", "DAY_CARE", "+60392215155")
+    assert (row["availability"], row["category_code"], row["phone"]) == ("draft", "DAY_CARE", "+60392215155")
     assert row["address"] and row["area_name"]
     conn.commit()
     with conn.transaction(force_rollback=True):
@@ -105,7 +105,11 @@ def test_whole_path_from_draft_to_approved(conn, draft):
     assert [r["id"] for r in store.ready(conn)].count(draft) == 1
     assert store.approve(conn, [draft], date(2026, 12, 24)) == ["approved RAWANG TEST HOME"]
     row = one(conn, draft)
-    assert (row["status"], row["verification_status"], row["nursing_care"]) == ("active", "verified", "yes")
+    assert (row["availability"], row["verification_status"], row["nursing_care"]) == (
+        "active",
+        "verified",
+        "yes",
+    )
     again = store.review(conn, [{"id": draft, "nursing_care": "no", "facts": []}], read)
     assert "only a draft can change this" in again[0]
 
@@ -142,7 +146,7 @@ def test_register_quotes_social_pages_and_rejects(conn, draft):
     look = next(r for r in store.ready(conn) if r["id"] == draft)["look"]
     assert [(x["field"], x["outcome"]) for x in look] == [("facebook", "unchecked")]
     assert "not relevant" in store.review(conn, [{"id": draft, "reject": "duplicate"}], read)[0]
-    assert one(conn, draft)["status"] == "retired"
+    assert one(conn, draft)["availability"] == "retired"
     assert store.add_drafts(conn, [lead()]) == 0  # it does not come back
 
 

@@ -359,39 +359,21 @@ The panel shows up to 3 matched reasons, all unmet reasons, then unknown and ask
 
 ---
 
-## 9. Database (demo subset)
+## 9. Database
 
-Tables:
-- **Account and profile:**
-  - `caregiver_account (user_id PK = auth.uid, language)`
-  - `consent_record (user_id, purpose general|home_photo, notice_version, granted_at, withdrawn_at)`
-  - `profile_version (id, user_id, version_no, schema_version, matching_profile jsonb, is_current, created_at)`: never updated except `is_current`
-- **Directory:**
-  - `provider (id, name, phone, whatsapp, website, social_links jsonb)`
-  - `service (id, provider_id, category_code, name_en, name_ms, description_en, address, location geography(point), home_based bool, step_free yes|no|unknown, transport yes|no|unknown, nursing_care, dementia_trained, secure_environment, personal_care (yes|no|unknown), stages_served text[] or null, status draft|active|retired, verification_status unverified|verified|stale, last_verified_at, source_type, source_url, is_demo bool)`
-  - `service_fact (service_id, field, value, source_url, quote, outcome, checked_by, checked_at)`: where each fact came from. Internal, the app cannot read it
-  - `service_language (service_id, language_code)`
-  - `service_schedule (service_id, slot_code)`
-  - `service_cost (service_id, amount_min, amount_max, unit per_month|per_day|per_session|per_item|free|unknown, subsidy_accepted)`
-  - `service_eligibility_rule (service_id, attribute, operator, value)`
-  - `service_coverage_area (service_id, area_code)`
-- **Recommendations:**
-  - `ranking_config (version PK, weights jsonb, parameters jsonb, is_active)`
-  - `recommendation_run (id, user_id, profile_version_id, config_version, algorithm_version, approved_categories, status current|outdated, snapshot jsonb, created_at)`
-  - `recommendation_item (run_id, service_id, group confirmed|unconfirmed, rank, base_score, boost, criterion_scores jsonb, reasons jsonb)`
-  - `run_concern (run_id, concern_id)`
-- **Home (Module B demo):**
-  - `home_profile (id, user_id)`
-  - `room (id, user_id, home_id, room_type, state not_assessed|fresh|stale, last_assessed_at)`
-  - `assessment (id, user_id, room_id, status queued|processing|completed|partial|failed, model_version)`
-  - `media_asset (id, assessment_id, storage_path, retention_until)`
-  - `detection (assessment_id, class, confidence, box, concern_id)`
-  - `concern (id, user_id, room_id, assessment_id, concern_code, source ai|manual, severity, status potential|confirmed|dismissed|resolved|expired)`
-- **Reference:** `postcode_centroid (postcode, area, geom)`, plus the code tables, or read codes from `contracts/codes`.
+The tables follow Figures 4.1 to 4.5 in `NUTURA_KiHurn_Figures_aligned` (migrations 0007 to 0010), so names in the report and the database match. There are 45 tables: the figures' 42, plus `service_schedule`, `service_coverage_area` and `service_fact`. `docs/schema_vs_diagrams.md` lists every column the database keeps that the figures do not show yet.
+
+- **Account and profile (4.2):** `caregiver_account`, `consent_record` (`general | home_media`), `profile_draft`, `care_recipient`, `care_profile_version` (one column per answer; never updated except `is_current`), `profile_need`, `profile_service_type`, `profile_language`. `profile_answers(version_id)` turns a version back into the matching profile the API and engine use.
+- **Directory and reference (4.4):** `provider`, `service` (`availability draft|active|retired`, `delivery_mode`, costs, `wheelchair_access` ...), `service_language`, `service_schedule`, `eligibility_rule`, `service_coverage_area`, `service_fact`, `postcode_area`, `service_category`, `language`, `need_category_map`, and the curator console's `curator`, `service_verification`, `import_batch`, `import_row_error`, `audit_change`.
+- **Recommendations (4.3):** `ranking_config_version`, `recommendation_run`, `recommendation_item` (`service_snapshot`, `score`, `home_boost`), `item_reason`, `reason_code`, `run_concern`, `shortlist_item`, `feedback`.
+- **Home (4.5):** `home_profile`, `room`, `assessment`, `media_upload`, `derived_media`, `detection`, `concern`, `concern_event`, `measurement`, `fix`, `hazard_class`, `hazard_rule`, `hazard_category_map`.
+
+The repositories in `api/app/modules/*/repository.py` give columns the API's names where the two differ (for example `availability as status`), so the API contract, the app and the engine did not change.
 
 Row-level security is on for **every** table:
-- caregivers access only rows where `user_id = auth.uid()`;
-- caregivers can read services only where `status='active'` and `verification_status='verified'`;
+- caregivers access only their own rows: `account_id = auth.uid()`, or through the parent row (a room through its home profile, an item through its run);
+- caregivers can read services only where `availability='active'` and `verification_status='verified'`;
+- the curator tables and `service_fact` have no access from the app until the curator role exists;
 - the API queries as the caller, so RLS applies.
 
 **Seed directory.** 20–30 services across at least day care, respite, home care, rehab, memory clinic, NGO support and equipment/home modification. Include:

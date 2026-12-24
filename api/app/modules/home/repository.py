@@ -65,45 +65,64 @@ class MemoryHome:
         ]
 
 
-_CONCERN = """select c.id::text, c.room_id::text, r.room_type, c.concern_code, c.source, c.status
-              from concern c join room r on r.id = c.room_id where c.user_id = %s """
+# Rooms, assessments and concerns belong to a caregiver through their home profile (Figure 4.5).
+_CONCERN = """select c.id::text, c.room_id::text, r.room_type, c.hazard_code as concern_code,
+                c.source, c.status
+              from concern c join room r on r.id = c.room_id
+              join home_profile h on h.id = r.home_profile_id where h.account_id = %s """
+_MINE = "select r.id from room r join home_profile h on h.id = r.home_profile_id where h.account_id = %s"
 
 
 class PostgresHome:
     def __init__(self, conn: Any, user_id: str):
         self.conn, self.user_id = conn, user_id
 
+    def _room(self, room_type: str) -> str:
+        run = self.conn.execute
+        run(
+            "insert into home_profile (account_id) values (%s) on conflict (account_id) do nothing",
+            [self.user_id],
+        )
+        home = run("select id from home_profile where account_id = %s", [self.user_id]).fetchone()["id"]
+        run(
+            """insert into room (home_profile_id, room_type) values (%s, %s)
+               on conflict (home_profile_id, room_type) do nothing""",
+            [home, room_type],
+        )
+        return run(
+            "select id::text from room where home_profile_id = %s and room_type = %s", [home, room_type]
+        ).fetchone()["id"]
+
     def add_assessment(
         self, room_type: str, model_version: str, detections: list[Row], concerns: list[Row]
     ) -> tuple[str, list[Row]]:
         run = self.conn.execute
-        home = run(
-            """insert into home_profile (user_id) values (%s)
-               on conflict (user_id) do update set user_id = excluded.user_id returning id""",
-            [self.user_id],
-        ).fetchone()["id"]
-        room = run(
-            """insert into room (user_id, home_id, room_type) values (%s, %s, %s)
-               on conflict (home_id, room_type) do update set last_assessed_at = now() returning id::text""",
-            [self.user_id, home, room_type],
-        ).fetchone()["id"]
+        room = self._room(room_type)
+        run("update room set last_assessed_at = now() where id = %s", [room])
         assessment = run(
-            """insert into assessment (user_id, room_id, status, model_version)
-               values (%s, %s, 'completed', %s) returning id::text""",
-            [self.user_id, room, model_version],
+            """insert into assessment (room_id, status, model_version, finished_at)
+               values (%s, 'completed', %s, now()) returning id::text""",
+            [room, model_version],
         ).fetchone()["id"]
         for d in detections:
             run(
-                "insert into detection (assessment_id, class, confidence, box) values (%s, %s, %s, %s)",
+                "insert into detection (assessment_id, object_class, confidence, region) "
+                "values (%s, %s, %s, %s)",
                 [assessment, d["label"], d["confidence"], Jsonb(d["box"])],
             )
         rows = []
         for c in concerns:
             new = run(
-                """insert into concern (user_id, room_id, assessment_id, concern_code, source, status)
-                   values (%s, %s, %s, %s, %s, %s) returning id::text""",
-                [self.user_id, room, assessment, c["concern_code"], c["source"], c["status"]],
+                """insert into concern (room_id, assessment_id, hazard_code, source, status,
+                                        last_confirmed_at)
+                   values (%s, %s, %s, %s, %s, case when %s = 'confirmed' then now() end)
+                   returning id::text""",
+                [room, assessment, c["concern_code"], c["source"], c["status"], c["status"]],
             ).fetchone()
+            run(
+                "insert into concern_event (concern_id, to_status, actor) values (%s, %s, %s)",
+                [new["id"], c["status"], "caregiver" if c["source"] == "manual" else "system"],
+            )
             rows.append({**c, "id": new["id"], "room_id": room, "room_type": room_type})
         return assessment, rows
 
@@ -111,14 +130,24 @@ class PostgresHome:
         return self.conn.execute(_CONCERN + "and c.id = %s", [self.user_id, concern_id]).fetchone()
 
     def set_status(self, concern_id: str, status: str) -> None:
-        self.conn.execute(
-            "update concern set status = %s where id = %s and user_id = %s",
-            [status, concern_id, self.user_id],
-        )
+        old = self.conn.execute(
+            f"""update concern set status = %s, updated_at = now(),
+                  last_confirmed_at = case when %s = 'confirmed' then now() else last_confirmed_at end
+                where id = %s and room_id in ({_MINE})
+                returning (select status from concern where id = %s) as before""",
+            [status, status, concern_id, self.user_id, concern_id],
+        ).fetchone()
+        if old:
+            self.conn.execute(
+                "insert into concern_event (concern_id, from_status, to_status, actor) "
+                "values (%s, %s, %s, 'caregiver')",
+                [concern_id, old["before"], status],
+            )
 
     def mark_room_fresh(self, room_id: str) -> None:
         self.conn.execute(
-            "update room set state = 'fresh', last_assessed_at = now() where id = %s and user_id = %s",
+            f"""update room set state = 'fresh', last_assessed_at = now(), state_updated_at = now()
+                where id = %s and id in ({_MINE})""",
             [room_id, self.user_id],
         )
 

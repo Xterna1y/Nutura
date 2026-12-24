@@ -94,6 +94,7 @@ def services(source: Source = "demo") -> list[dict[str, Any]]:
                     "lng": place["lng"],
                     "area_name": place["area_name"],
                     "address": r.get("address") or None,
+                    "postcode": r["postcode"] or None,
                     "home_based": r["home_based"] == "yes",
                     **{
                         k: r[k] or "unknown"
