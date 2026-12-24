@@ -1,0 +1,124 @@
+[
+ {
+  "id": "dd75e192-0ade-518c-82ef-76bc8cbc5fe6",
+  "website": "https://jasperlodge.com.my/",
+  "phone": "+60182046966",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://jasperlodge.com.my/",
+    "source_url": "https://jasperlodge.com.my/nursing-home-klang-valley/",
+    "quote": "PJ5 SS1 33, Jalan SS 1/25, Kampung Tunku"
+   },
+   {
+    "field": "phone",
+    "outcome": "supported",
+    "value": "+60182046966",
+    "source_url": "https://jasperlodge.com.my/",
+    "quote": "+6018 204 6966"
+   }
+  ]
+ },
+ {
+  "id": "204d4e48-e9a5-5f56-a14c-8cb7f1991f68",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "667bc78f-89e7-5d53-ac35-baacc0ef0a92",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c079f0cb-c467-57ca-adb4-d0e27ee12888",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "017edc4e-943c-591f-8d8c-1d6b3196dcce",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "1e7c0d9c-bdc7-5573-ab7c-5202616ee614",
+  "website": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+    "source_url": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+    "quote": "No. 1, Jalan 12/17, Seksyen 12"
+   }
+  ]
+ },
+ {
+  "id": "cb865448-b858-5202-bb65-d7dfc5d82187",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f530f68d-8c18-50a2-b297-e26538fe0ffb",
+  "reject": "Duplicate. Same address and phone as Lecadia Prima Care (91109cd7), which is already in the list"
+ },
+ {
+  "id": "19f24931-54b0-5b23-ba15-4ec246bf22f6",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no own website found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "3f565a47-ccc8-5676-b98a-58735beaccb9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

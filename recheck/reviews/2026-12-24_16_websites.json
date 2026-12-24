@@ -1,0 +1,99 @@
+[
+ {
+  "id": "1ee7600b-670a-5044-a1e9-9a431dd31e59",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "32592f81-df11-5611-a530-52ee5adac4b5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "news mentions a Rumah Caring in Kajang, not confirmed as this one",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f4904078-6640-5396-a4e1-9f826c98c02f",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "3ce47a4b-f32f-53b1-98bd-abf1d6c623f4",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "809a75e6-0059-57d1-93b5-a90fc7558b0e",
+  "website": "https://www.genesiscare.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.genesiscare.com.my/",
+    "source_url": "https://www.genesiscare.com.my/",
+    "quote": "41, Jalan Ria 1, Kawasan Perindustrian Ria"
+   }
+  ]
+ },
+ {
+  "id": "2657052a-1806-52b9-9043-fd8ad7093540",
+  "reject": "Duplicate register entry. Same name and address, but this entry has phone 019-2922902 as 809a75e6, which is kept"
+ },
+ {
+  "id": "5fb62fed-0c95-507c-bb81-2117211fdbee",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "a4c9eef7-bf16-5d6e-be55-7c5a8ab28441",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "a6a0c937-f503-5d88-bb27-da0a5b8db8e9",
+  "reject": "Not for older people. Its site https://montfort.org.my/ says it is \"dedicated to helping underprivileged youths\""
+ },
+ {
+  "id": "17fa62bb-7dc8-5031-81bd-a74953d50d08",
+  "reject": "Not for older people. Its page https://fundraiser.givinghub.asia/organizations/association-of-social-services-and-community-development-of-gombak-district-selangor-pspk says \"Our mission is to facilitate the development of underprivileged women and children\""
+ }
+]

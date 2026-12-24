@@ -1,0 +1,106 @@
+[
+ {
+  "id": "f76eb97f-b725-5366-ab65-d36c3265f54e",
+  "reject": "Duplicate register entry. Same name and address. The website shows the phone number of the kept entry as 6fa9725e, which is kept"
+ },
+ {
+  "id": "0b2920bf-eb92-587a-860c-9fcc3cbcb3c3",
+  "reject": "Duplicate register entry. Same name and address, but this entry has phone 012-6595890 as 2b9e13c1, which is kept"
+ },
+ {
+  "id": "2b9e13c1-f279-5bfa-92b2-3a9805be319a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a directory links only a Facebook post",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "4f132cad-50ee-5f92-b6a4-3cfca6e349c2",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f872b107-c54c-508c-b141-2cce379b0c0b",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c96d62a6-82d8-5f68-9352-6a2ce0fa06d7",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "cc505baa-c84b-5c3a-9654-39b5818916b1",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "331aa27d-c8f6-559d-9147-8e4da5e02a11",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7b11c057-b5a0-5e96-b6b1-9f1ff722a353",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "35186f3f-3837-59d1-b2f3-89a79a302198",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

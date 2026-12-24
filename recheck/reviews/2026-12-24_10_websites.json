@@ -1,0 +1,135 @@
+[
+ {
+  "id": "14cdbfdf-bf71-5003-9753-43323028d825",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f9943cc3-d497-5df1-8fb9-b33dfda70655",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a directory links only a Facebook post",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "0bba8108-26dc-5596-ba03-0b0277c06d7a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "enyuanpj.org is listed as its site but no longer exists",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/EnYuanPJ/"
+  }
+ },
+ {
+  "id": "0b8eef44-2c3c-5a3c-85e9-c33f094c2f86",
+  "website": "https://pkcrs.wordpress.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://pkcrs.wordpress.com/",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "No 2,2A & 4, Jalan Wangsa3/4, Taman Wangsa Permai"
+   }
+  ]
+ },
+ {
+  "id": "3ffaeca3-0993-52db-a301-526f3cb5c9e0",
+  "website": "https://pkcrs.wordpress.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://pkcrs.wordpress.com/",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "No 194, Jalan Desa Aman 2, Kampung Desa Aman"
+   }
+  ]
+ },
+ {
+  "id": "b49afa73-8bb3-5b5a-8767-935572ee935c",
+  "website": "https://pkcrs.wordpress.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://pkcrs.wordpress.com/",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "No 194, Jalan Desa Aman 2, Kampung Desa Aman"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "Same charity and phone, but its site does not list the Taman Desa Jaya home",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "No 194, Jalan Desa Aman 2, Kampung Desa Aman"
+   }
+  ]
+ },
+ {
+  "id": "bb358112-d145-5f98-a6fd-191db68c3714",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f5d46e46-a584-51df-98d6-eb87229f82d2",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "rumahcharis.org.my is the same name but lists no Shah Alam home, so not linked",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "fff509ce-8d30-56aa-ad97-cb97e9049b5f",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a hati.my charity listing found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "4392ef6a-6fe3-5900-978a-a9d568005672",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

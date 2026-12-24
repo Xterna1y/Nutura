@@ -1,0 +1,111 @@
+[
+ {
+  "id": "573b7309-883f-52b1-ac23-507be28f2a07",
+  "reject": "Duplicate register entry. Same name and lot 2375 Lebuh Enggang, but this entry has phone 016-6010705 as 5ef6fc31, which is kept"
+ },
+ {
+  "id": "dd15cc7f-25d7-5e71-9f80-4c0d98bdf6b5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a donor visit report found, with no address",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f2e44a1d-d229-5506-8fc6-e365c51dfdd7",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "pkyms.org is listed as its site but no longer exists",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/ThePalaceofGod/"
+  }
+ },
+ {
+  "id": "f2d8064d-991f-590b-a849-7ab545f71972",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "a72081ae-f156-59a5-80b1-aa305780e3e4",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "fd90fea4-7857-5240-a8de-19ac4d59e9e5",
+  "website": "https://www.woodrose.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.woodrose.com.my/",
+    "source_url": "https://www.woodrose.com.my/homes/residence-2-jalan-gamelan/",
+    "quote": "Jalan Gamelan, Seksyen 11, 40100 Shah Alam"
+   }
+  ]
+ },
+ {
+  "id": "3d23146e-3077-5704-bae3-2064b9c021cb",
+  "website": "https://www.woodrose.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.woodrose.com.my/",
+    "source_url": "https://www.woodrose.com.my/homes/residence-1-jalan-silat/",
+    "quote": "Jalan Silat, Seksyen 11, 40100 Shah Alam"
+   }
+  ]
+ },
+ {
+  "id": "ff328098-abbd-5098-bafc-0846dfd70ebb",
+  "reject": "Duplicate register entry. Same name and same address as 3d23146e, which is kept"
+ },
+ {
+  "id": "8bdb4cf0-ea59-56f3-b5a5-7cbd782b4559",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "5c206d15-d28a-5b53-a0ac-4114ac3988e3",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

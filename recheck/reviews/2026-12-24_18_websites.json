@@ -1,0 +1,114 @@
+[
+ {
+  "id": "b8bdd615-dbf5-548c-8408-9e92937768a2",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f50b6d9a-3275-5165-b9ed-cea6dad7886b",
+  "website": "http://www.sfaa-malaysia.org/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "http://www.sfaa-malaysia.org/",
+    "source_url": "http://www.sfaa-malaysia.org/",
+    "quote": "Lot 455, Jalan Besar"
+   }
+  ]
+ },
+ {
+  "id": "b280f917-3873-5641-9ccb-eb96d4b45e51",
+  "website": "https://amalmurnikajang.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://amalmurnikajang.com/",
+    "source_url": "https://amalmurnikajang.com/",
+    "quote": "58 & 59 Jalan Bukit, 43000 Kajang"
+   }
+  ]
+ },
+ {
+  "id": "98c67639-b2d6-5546-b447-d9e3050f6b5e",
+  "reject": "Duplicate register entry. Same name and same address as b280f917, which is kept"
+ },
+ {
+  "id": "7f3dd5f6-7f6d-53fe-89d4-8c67f610e0a8",
+  "reject": "Not for older people. https://wao.org.my/our-services/ says \"The WAO Refuge is the largest domestic violence shelter in Malaysia\""
+ },
+ {
+  "id": "d27a063a-e638-5f76-9c7b-ccee49c7dc95",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "e26726b0-0836-5e93-b501-758c1a9edf0e",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f01502e3-c469-58cf-816e-e954c24acd08",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a news feature found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d8a92cc8-0435-53be-a02c-c5de7ce9a50f",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/VillaAlFattahSemenyih"
+  }
+ },
+ {
+  "id": "e87fe21b-fb2a-5fcb-8fe6-f02fd364aa29",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/VillaAlFattahSemenyih"
+  }
+ }
+]

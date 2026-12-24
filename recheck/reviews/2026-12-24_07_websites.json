@@ -1,0 +1,111 @@
+[
+ {
+  "id": "e1f08bb9-6a63-58d6-845a-03a616ec334a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website found, only a social page",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/lovingelderly"
+  }
+ },
+ {
+  "id": "ba2dd9a4-2aeb-5f5c-8d45-8dcdbff78166",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "the LYC group site mentions senior living but does not show this address",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d0884a92-374a-5261-bdcf-26ab4b7ff962",
+  "website": "https://www.mycomforthomecarecentre.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.mycomforthomecarecentre.com/",
+    "source_url": "https://www.mycomforthomecarecentre.com/",
+    "quote": "No.9, Jalan Dato Abu Bakar 16/1, 46350 Petaling Jaya"
+   }
+  ]
+ },
+ {
+  "id": "193764d4-2a1b-5a56-8ad8-cecd4283c4e5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "841e8073-e9f0-52a4-9c45-f0a1b55081b4",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "1945bf55-f289-56b4-b667-e82febd9174d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f3fc70ae-d86c-5028-be6c-215bdda96bc1",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "645e1bc6-2c3c-556d-931c-d921d619dfc2",
+  "reject": "Duplicate register entry. Same name and same address as 1945bf55, which is kept"
+ },
+ {
+  "id": "158acd5f-2308-5732-af14-2355805c5b2c",
+  "reject": "Duplicate register entry. Same name and same address as f3fc70ae, which is kept"
+ },
+ {
+  "id": "d7b812a9-c122-55e7-be57-ca65e3b61799",
+  "website": "https://www.mintygreen-wellness.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.mintygreen-wellness.com/",
+    "source_url": "https://www.mintygreen-wellness.com/",
+    "quote": "B-1-2 & 3 & 3A & 5 & 6, Landmark Residences 2, Jalan Sungai Long"
+   }
+  ]
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "14ccaf8f-eb52-5a2e-9210-d01c7c14b149",
+  "reject": "Duplicate register entry. Same name and same address as e87fe21b, which is kept"
+ },
+ {
+  "id": "8efc8464-9734-5f09-8bc0-a7e17178ad4a",
+  "website": "https://daj.org.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://daj.org.my/",
+    "source_url": "http://www.daj.org.my/",
+    "quote": "Lot 340, Jalan Broga"
+   }
+  ]
+ },
+ {
+  "id": "83bb0b72-d1f3-523d-9817-37aa80591243",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f784baff-1a46-5679-82e3-93be6c044ba9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "the Calvary Church site mentions affiliates but shows no page for this home",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "ff53e69b-2682-503a-ba54-200652cb771d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing, news and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/saaimakkalillam"
+  }
+ },
+ {
+  "id": "3ad68791-2f1f-5465-bb1d-dc262f94e24b",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "df5d8a0e-f1e1-5f46-ad5e-7dc13484c5be",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a hati.my charity listing found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "386bfc18-0d2a-5242-89d9-832b64598e8c",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "8cd19046-630b-56d9-bc3a-5975e0f2ad9c",
+  "reject": "Not for older people. Its page https://fundraiser.givinghub.asia/organizations/pusat-penjagaan-kanak-kanak-cacat-taman-megah-ppkkctm (same lot 13488) says it was set up \"for the benefits of 'Special' children\""
+ },
+ {
+  "id": "61497b13-d6c6-5d33-8294-362a7ee62512",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only an old blog, a charity listing and social pages found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/RumahTitianKasehOfficial/",
+   "instagram": "https://www.instagram.com/rumahtitiankasehkl/"
+  }
+ }
+]

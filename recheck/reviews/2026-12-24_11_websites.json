@@ -1,0 +1,112 @@
+[
+ {
+  "id": "73f42742-c0ca-5319-a7ac-e03a1e71ffde",
+  "reject": "Duplicate register entry. Same name and lot 7898 Jalan Besar, but this entry has phone 016-3846456 as 6de56156, which is kept"
+ },
+ {
+  "id": "6de56156-4a3a-5669-a193-a1d9c745cc33",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "e03a22ea-9bde-51b6-9a77-917598e8953b",
+  "website": "https://klwesley.org/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://klwesley.org/",
+    "source_url": "https://klwesley.org/?p=27759",
+    "quote": "located at No 8, Jalan Meru, off Lorong Jugra"
+   }
+  ]
+ },
+ {
+  "id": "14f613b6-7cd0-5a63-9f6c-76828693b86a",
+  "website": "https://rumahvictory.org.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://rumahvictory.org.my/",
+    "source_url": "https://rumahvictory.org.my/contact/",
+    "quote": "2 & 4, Jalan 8, Taman Bukit Kuchai"
+   }
+  ]
+ },
+ {
+  "id": "027ef3fd-aa69-5bb9-91cd-a31244a4f55a",
+  "reject": "Duplicate. Same name and address (No 18 and 20 Jalan 5/4C) as bf32b348, which is already in the list"
+ },
+ {
+  "id": "80c96942-148f-5598-a768-332b8faac67b",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website found. News reports and a hati.my charity listing found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "cca4976b-699d-587a-a4b9-7da6cdb6fc19",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website found. Charity listing pages and social pages found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/mesrahomeampang/",
+   "instagram": "https://www.instagram.com/mesrahome_ampang/"
+  }
+ },
+ {
+  "id": "fc16cd63-751f-5f33-adc1-ac523e0e14ef",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c25a12dc-5bfa-5a12-9179-093774e94fd4",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "23913106-a894-5c6f-90fd-1ed52f43a64b",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a news article found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

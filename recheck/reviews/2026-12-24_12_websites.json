@@ -1,0 +1,123 @@
+[
+ {
+  "id": "8faf044a-9d01-5dd0-a80f-6319f811b5f7",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "0569a88d-25c9-5515-b832-30ee9c744683",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "4beca944-d603-5a6d-a5de-ef5ccc87b791",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "027dabf4-26ed-560d-b773-4bc947da1cd6",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7f9a714c-7b68-5d2f-85d1-f9b92922448f",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "6322791a-13c2-599c-9fe0-c080c3105341",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a directory links an Oasis Facebook page but the branch is unclear",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "2942feb3-8d7d-5152-9e25-aa31e505e696",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a directory links an Oasis Facebook page but the branch is unclear",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "cc18090d-845e-5d53-a886-978dd8a77db9",
+  "website": "https://www.harmonyhillhome.com.my/en/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.harmonyhillhome.com.my/en/",
+    "source_url": "https://www.harmonyhillhome.com.my/en/",
+    "quote": "Lot 49512, Jln Rumah Harmoni, Tmn Tasik Semenyih"
+   }
+  ]
+ },
+ {
+  "id": "4abc90f8-4b5b-524e-a66b-614fdf9035f4",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "788f8dfb-e658-5f72-9062-888efb44d267",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

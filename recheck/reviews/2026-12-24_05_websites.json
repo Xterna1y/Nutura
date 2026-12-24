@@ -1,0 +1,133 @@
+[
+ {
+  "id": "2672a037-a8b7-5251-a0a7-c342ff9514da",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "dca80e9b-2982-5221-97a7-4a42807b5f71",
+  "website": "https://www.goldenrootsasia.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.goldenrootsasia.com/",
+    "source_url": "https://www.goldenrootsasia.com/contact",
+    "quote": "No 1, Jalan SS3/59, 47300, Petaling Jaya"
+   }
+  ]
+ },
+ {
+  "id": "2def94ba-6444-5ff4-bc5f-b3fc5cb76caf",
+  "website": "https://goldenyearsresidence.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://goldenyearsresidence.com/",
+    "source_url": "https://goldenyearsresidence.com/",
+    "quote": "52, Jalan BK 4/3, Bandar Kinrara"
+   }
+  ]
+ },
+ {
+  "id": "51332cae-ccf4-5f2a-9205-d547e5e52416",
+  "website": "https://goldenyearsresidence.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://goldenyearsresidence.com/",
+    "source_url": "https://goldenyearsresidence.com/contact-us/",
+    "quote": "S-1-3, Gaya Resort Home, Jalan Kemuning Damai 32/147"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "Same building name, but the site gives unit S-1-3 and the register gives S-G-8",
+    "source_url": "https://goldenyearsresidence.com/contact-us/",
+    "quote": "S-1-3, Gaya Resort Home, Jalan Kemuning Damai 32/147"
+   }
+  ]
+ },
+ {
+  "id": "fbc8f659-5ba3-5763-a02b-34d7f3cb13f3",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "Golden Years Residence site does not list No. 5 Jalan Anggerik Aranda 31/171, so not linked",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "57d7125f-305c-5188-b853-a254776ac58b",
+  "website": "https://goldenyearsresidence.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://goldenyearsresidence.com/",
+    "source_url": "https://goldenyearsresidence.com/",
+    "quote": "No 4 & 6, Jalan Anggerk Aranda 31/170F"
+   }
+  ]
+ },
+ {
+  "id": "c8f2ae32-8f1b-58f5-9010-7784958a2398",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "73915404-aa85-5030-b717-6566bd3e7c80",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d2fe4757-3ff0-58e5-803f-31136034f1a9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a magicpin listing found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f0208c3c-f766-54cd-a333-ee861775ccbb",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

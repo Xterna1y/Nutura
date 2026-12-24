@@ -1,0 +1,121 @@
+[
+ {
+  "id": "5ef6fc31-aed2-50e9-8c29-1de5d4c037e6",
+  "website": "https://pacificseniorliving.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://pacificseniorliving.com.my/",
+    "source_url": "https://www.pacificseniorliving.com.my/",
+    "quote": "18A Lebuh Enggang Off Persiaran Sultan"
+   }
+  ]
+ },
+ {
+  "id": "6ef11212-c74e-50e4-aa32-f0296357d2ab",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f59cc33b-e249-52dd-a965-22f44661ffc5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/pusatjagaan.jayaasri"
+  }
+ },
+ {
+  "id": "643e1d68-1d08-5b70-895c-1a034aaad49c",
+  "reject": "Duplicate register entry. Same name and same address as aeed36d6, which is kept"
+ },
+ {
+  "id": "aeed36d6-19d4-51f4-a7b9-c00b957b1a6d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7a5e4c89-90f1-5f5c-9a60-f9d4ef243cd7",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "a0abcc7f-f524-5ba6-9ed3-5ebe8465ba5e",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "882b139b-468a-5fdc-b071-6247de02fff6",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a charity listing and a Facebook page found",
+    "source_url": "",
+    "quote": ""
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/pusatjagaanmahmudah/"
+  }
+ },
+ {
+  "id": "8d5062cf-3efa-5242-a32d-7f2870676250",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "40caaa6e-e528-5ba6-8f7d-9b5b10e85773",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]
