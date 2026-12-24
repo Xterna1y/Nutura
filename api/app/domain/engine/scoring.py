@@ -40,6 +40,7 @@ def wc01_need_fit(s: Service, p: MatchingProfile, approved: frozenset[str], conf
 def wc02_proximity(s: Service, p: MatchingProfile, config: RankingConfig, relaxed_km: int | None) -> Score:
     if s.comes_to_home:
         return Score("WC-02", 1.0, (Reason("MATCHED_HOME_BASED"),))
+    assert s.distance_km is not None  # MC-03 has already excluded these
     near = (Reason("MATCHED_DISTANCE", {"km": round(s.distance_km, 1)}),)
     if s.transport == "yes" and p.can_escort in ("SOMETIMES", "NO"):
         return Score("WC-02", 1.0, near)
@@ -94,7 +95,8 @@ def wc05_schedule(s: Service, p: MatchingProfile, config: RankingConfig) -> Scor
 
 
 def wc06_recency(s: Service, config: RankingConfig, today: date) -> Score:
-    assert s.last_verified_at is not None  # MC-01 has already excluded these
+    if s.last_verified_at is None:
+        return Score("WC-06", 0.0)
     for months, value in config.parameters["recency_steps"]:
         if s.last_verified_at >= months_before(today, months):
             return Score("WC-06", value)

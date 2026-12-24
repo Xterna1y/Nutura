@@ -33,7 +33,7 @@ class ItemOut(BaseModel):
     display_score: int
     base_score: float
     boost: float
-    distance_km: float
+    distance_km: float | None  # None means it comes to the home and has no known address
     reasons: list[ReasonOut]
 
 

@@ -96,6 +96,14 @@
     }
   },
   {
+    "code": "UNKNOWN_VERIFICATION",
+    "kind": "unknown",
+    "text": {
+      "en": "We have not verified this service yet",
+      "ms": "Kami belum mengesahkan perkhidmatan ini"
+    }
+  },
+  {
     "code": "UNKNOWN_ACCESS",
     "kind": "unknown",
     "text": {

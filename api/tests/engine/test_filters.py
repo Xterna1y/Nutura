@@ -52,7 +52,8 @@ def test_baseline(place):
     "change",
     [
         {"status": "retired"},
-        {"verification_status": "unverified"},
+        {"status": "retired", "verification_status": "unverified"},
+        {"verification_status": "stale"},
         {"last_verified_at": None},
         {"last_verified_at": date(2026, 6, 15)},
     ],
@@ -66,6 +67,12 @@ def test_mc01_exactly_six_months_is_still_fresh(place):
     assert months_before(date(2026, 8, 31), 6) == date(2026, 2, 28)
 
 
+def test_mc01_unverified_goes_to_check(place):
+    group, reasons = place({"verification_status": "unverified", "last_verified_at": None})
+    assert group == "unconfirmed"
+    assert "UNKNOWN_VERIFICATION" in reasons and "VERIFIED_ON" not in reasons
+
+
 def test_mc02_category_must_be_approved(place):
     assert place({"categories": ("NURSING_HOME",)})[0] == "excluded"
 
@@ -77,6 +84,13 @@ def test_mc03_distance(place):
     assert place({"distance_km": 40.0, "home_based": True, "covers_area": True})[0] == "confirmed"
     group, reasons = place({"distance_km": 15.0}, relaxed=20)
     assert group == "confirmed" and "RELAXED_DISTANCE" in reasons
+
+
+def test_mc03_without_an_address_only_home_visits_match(place):
+    home = {"distance_km": None, "home_based": True}
+    assert place({**home, "covers_area": True})[0] == "confirmed"
+    assert place({**home, "covers_area": False})[0] == "excluded"
+    assert place({**home, "covers_area": False}, distance_limit_km="ANY")[0] == "excluded"
 
 
 @pytest.mark.parametrize(

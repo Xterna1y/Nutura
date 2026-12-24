@@ -38,6 +38,8 @@ def distance_limit(profile: MatchingProfile, relaxed_km: int | None) -> float | 
 
 
 def mc01_listed(s: Service, config: RankingConfig, today: date) -> Check:
+    if s.status == "active" and s.verification_status == "unverified":
+        return Check("MC-01", Outcome.UNKNOWN, (Reason("UNKNOWN_VERIFICATION"),))
     ok = (
         s.status == "active"
         and s.verification_status == "verified"
@@ -52,10 +54,14 @@ def mc02_category(s: Service, approved: frozenset[str]) -> Check:
 
 
 def mc03_distance(s: Service, p: MatchingProfile, relaxed_km: int | None) -> Check:
+    if s.comes_to_home:
+        return Check("MC-03", Outcome.PASS)
+    if s.distance_km is None:
+        return Check("MC-03", Outcome.FAIL)
     limit = distance_limit(p, relaxed_km)
-    if s.comes_to_home or limit is None or s.distance_km <= limit:
+    if limit is None or s.distance_km <= limit:
         chosen = p.distance_limit_km
-        further = chosen != "ANY" and not s.comes_to_home and s.distance_km > chosen
+        further = chosen != "ANY" and s.distance_km > chosen
         return Check("MC-03", Outcome.PASS, (Reason("RELAXED_DISTANCE", {"km": chosen}),) if further else ())
     return Check("MC-03", Outcome.FAIL)
 

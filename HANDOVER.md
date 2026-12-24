@@ -301,7 +301,7 @@ A caregiver answer of NOT_SURE or NOT_DISCLOSED means the criterion is NOT_APPLI
 
 | ID | Rule | Never relaxed? |
 |---|---|---|
-| MC-01 | Service is active, verified and not stale (verified within 6 months) | yes |
+| MC-01 | Service is active, verified and not stale (verified within 6 months). Not verified yet: goes to **To check** with UNKNOWN_VERIFICATION | yes |
 | MC-02 | Category is in the approved set | relax only with permission |
 | MC-03 | Within the distance limit (straight line from the postcode centroid), or a home service covering the area | relax only with permission |
 | MC-04 | Eligibility rules (age, citizenship, income, OKU, diagnosis or referral) | yes |
@@ -346,7 +346,7 @@ Weights are stored in a `ranking_config` table with a version number, not hard-c
 **Reason codes** (templates live in `contracts/codes/reasons.json`, EN + BM):
 - MATCHED_CATEGORY, MATCHED_DISTANCE, MATCHED_HOME_BASED, MATCHED_BUDGET, MATCHED_FREE, MATCHED_LANGUAGE, MATCHED_SCHEDULE, MATCHED_DEMENTIA_CARE
 - UNMET_BUDGET, UNMET_LANGUAGE, UNMET_SCHEDULE
-- UNKNOWN_ACCESS, UNKNOWN_ELIGIBILITY, UNKNOWN_COST, UNKNOWN_COST_UNIT, UNKNOWN_LANGUAGE
+- UNKNOWN_VERIFICATION, UNKNOWN_ACCESS, UNKNOWN_ELIGIBILITY, UNKNOWN_COST, UNKNOWN_COST_UNIT, UNKNOWN_LANGUAGE
 - ASK_INCOME (and the other ASK_ codes)
 - HOME_CONCERN (name still to confirm vs ENV_CONCERN)
 - RELAXED_DISTANCE, VERIFIED_ON
@@ -390,7 +390,7 @@ Tables:
 
 Row-level security is on for **every** table:
 - caregivers access only rows where `user_id = auth.uid()`;
-- caregivers can read services only where `status='active' and verification_status='verified'`;
+- caregivers can read services only where `status='active'` and `verification_status` is `verified` or `unverified`. Unverified ones are labelled;
 - the API queries as the caller, so RLS applies.
 
 **Seed directory.** 20–30 services across at least day care, respite, home care, rehab, memory clinic, NGO support and equipment/home modification. Include:

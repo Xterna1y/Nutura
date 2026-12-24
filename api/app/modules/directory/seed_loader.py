@@ -1,14 +1,20 @@
-"""Reads db/seed/*.csv. Used by memory mode, the tests and scripts/build_seed.py."""
+"""Reads db/seed/*.csv. Used by memory mode, the tests and scripts/build_seed.py.
+
+services.csv       made-up demo services. The tests rely on them.
+services_real.csv  real providers. Each row keeps its own source, status and verification date.
+"""
 
 import csv
 import math
 import uuid
 from datetime import date, timedelta
 from functools import lru_cache
-from typing import Any
+from typing import Any, Literal
 
 from app.core.config import REPO_ROOT
 
+Source = Literal["demo", "real"]
+SEED_FILES: dict[Source, str] = {"demo": "services.csv", "real": "services_real.csv"}
 SEED_DIR = REPO_ROOT / "db" / "seed"
 NAMESPACE = uuid.UUID("5b1d1f5e-6f0e-4c39-9d5f-5f2f6c1d7a10")
 
@@ -31,12 +37,45 @@ def postcodes() -> dict[str, dict[str, Any]]:
         }
 
 
+def _place(r: dict[str, str]) -> dict[str, Any]:
+    """Where the service is. A blank postcode is allowed only if it comes to the home."""
+    if r["postcode"]:
+        return postcodes()[r["postcode"]]
+    if r["home_based"] == "yes" and r["coverage"]:
+        return {"lat": None, "lng": None, "area_name": ""}
+    raise ValueError(f"{r['key']}: needs a postcode, or home_based=yes with coverage")
+
+
+def _provenance(r: dict[str, str], source: Source) -> dict[str, Any]:
+    if source == "demo":
+        return {
+            "verification_status": "verified",
+            # Stored as an age so the demo data never goes stale by itself.
+            "verified_days_ago": int(r["verified_days_ago"]),
+            "last_verified_at": None,
+            "source_type": "demo",
+            "source_url": None,
+            "is_demo": True,
+        }
+    verified = r["verification_status"] == "verified"
+    if verified != bool(r["last_verified_at"]):
+        raise ValueError(f"{r['key']}: last_verified_at must be set for verified rows only")
+    return {
+        "verification_status": r["verification_status"],
+        "verified_days_ago": None,
+        "last_verified_at": date.fromisoformat(r["last_verified_at"]) if verified else None,
+        "source_type": r["source_type"],
+        "source_url": r["source_url"],
+        "is_demo": False,
+    }
+
+
 @lru_cache
-def services() -> list[dict[str, Any]]:
+def services(source: Source = "demo") -> list[dict[str, Any]]:
     out = []
-    with open(SEED_DIR / "services.csv", encoding="utf-8") as f:
+    with open(SEED_DIR / SEED_FILES[source], encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            place = postcodes()[r["postcode"]]
+            place = _place(r)
             out.append(
                 {
                     "id": str(uuid.uuid5(NAMESPACE, "service:" + r["key"])),
@@ -76,22 +115,23 @@ def services() -> list[dict[str, Any]]:
                     "rules": [_rule(x) for x in r["rules"].split(";") if x],
                     "coverage": _list(r["coverage"]),
                     "status": "active",
-                    "verification_status": "verified",
-                    # Stored as an age so the demo data never goes stale by itself.
-                    "verified_days_ago": int(r["verified_days_ago"]),
-                    "source_type": "demo",
-                    "source_url": None,
-                    "is_demo": True,
+                    **_provenance(r, source),
                 }
             )
     return out
 
 
-def verified_on(row: dict[str, Any]) -> date:
-    return date.today() - timedelta(days=row["verified_days_ago"])
+def verified_on(row: dict[str, Any]) -> date | None:
+    """None means nobody has verified it."""
+    if row["verified_days_ago"] is not None:
+        return date.today() - timedelta(days=row["verified_days_ago"])
+    return row["last_verified_at"]
 
 
-def distance_km(a: dict[str, Any], b: dict[str, Any]) -> float:
+def distance_km(a: dict[str, Any], b: dict[str, Any]) -> float | None:
+    """None when the address of b is not known."""
+    if b["lat"] is None:
+        return None
     lat1, lng1, lat2, lng2 = map(math.radians, (a["lat"], a["lng"], b["lat"], b["lng"]))
     h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lng2 - lng1) / 2) ** 2
     return 6371.0 * 2 * math.asin(math.sqrt(h))

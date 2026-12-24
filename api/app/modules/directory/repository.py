@@ -2,6 +2,7 @@
 
 from typing import Any, Protocol
 
+from app.core.config import get_settings
 from app.core.db import Row, Session
 from app.modules.directory import seed_loader
 
@@ -11,7 +12,9 @@ class DirectoryRepository(Protocol):
         """Area code for a Klang Valley postcode, or None if it is outside."""
 
     def candidates(self, postcode: str) -> list[Row]:
-        """Active, verified services with distance_km and covers_area. The engine does the rest."""
+        """Active services, verified or not yet, with distance_km and covers_area.
+
+        distance_km is None when the address is not known. The engine does the rest."""
 
     def get(self, service_id: str) -> Row | None: ...
 
@@ -20,6 +23,9 @@ class MemoryDirectory:
     def area_of(self, postcode: str) -> str | None:
         place = seed_loader.postcodes().get(postcode)
         return place["area_code"] if place else None
+
+    def _services(self) -> list[Row]:
+        return seed_loader.services(get_settings().seed_services)
 
     def _row(self, s: Row) -> Row:
         return {**s, "last_verified_at": seed_loader.verified_on(s)}
@@ -32,11 +38,11 @@ class MemoryDirectory:
                 "distance_km": seed_loader.distance_km(here, s),
                 "covers_area": here["area_code"] in s["coverage"],
             }
-            for s in seed_loader.services()
+            for s in self._services()
         ]
 
     def get(self, service_id: str) -> Row | None:
-        return next((self._row(s) for s in seed_loader.services() if s["id"] == service_id), None)
+        return next((self._row(s) for s in self._services() if s["id"] == service_id), None)
 
 
 _SELECT = """
@@ -75,7 +81,7 @@ class PostgresDirectory:
                    where a.service_id = s.id and a.area_code = h.area_code) as covers_area"""
         sql = _SELECT.format(extra=extra) + (
             "cross join (select geom, area_code from postcode_centroid where postcode = %s) h "
-            "where s.status = 'active' and s.verification_status = 'verified'"
+            "where s.status = 'active' and s.verification_status in ('verified', 'unverified')"
         )
         return self.conn.execute(sql, [postcode]).fetchall()
 

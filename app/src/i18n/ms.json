@@ -111,7 +111,10 @@
     "score": "padanan",
     "scoreLabel": "Skor padanan {{score}} daripada 100",
     "distance": "Kira-kira {{km}} km",
+    "comesToYou": "Datang ke rumah anda",
     "checked": "Butiran disemak {{date}}",
+    "checkedOnline": "Disemak dalam talian {{date}}. Sila hubungi untuk pengesahan.",
+    "notVerified": "Belum disahkan. Hubungi untuk menyemak butiran.",
     "support": "Perlu bercakap dengan seseorang? {{name}}: {{phone}}"
   },
   "service": {

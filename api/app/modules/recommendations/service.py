@@ -61,7 +61,8 @@ def create_run(session: Session, body: RecommendationIn) -> RunOut:
 
     def item_out(i: Item) -> dict[str, Any]:
         summary = to_summary(rows[i.service_id]).model_dump(mode="json")
-        return {**asdict(i), "distance_km": round(i.distance_km, 1), "service": summary}
+        km = None if i.distance_km is None else round(i.distance_km, 1)
+        return {**asdict(i), "distance_km": km, "service": summary}
 
     groups = {
         "confirmed": [item_out(i) for i in result.confirmed],
