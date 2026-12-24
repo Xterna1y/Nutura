@@ -25,7 +25,7 @@ export DATABASE_URL="$(grep '^DATABASE_URL=' api/.env | cut -d= -f2-)"
 
 ## The tables
 
-There are 45. [docs/schema_vs_diagrams.md](../docs/schema_vs_diagrams.md) lists where they differ from the report's figures.
+There are 45. [docs/schema_vs_diagrams.md](../docs/schema_vs_diagrams.md) explains how they relate to the report's figures.
 
 **Account and answers**
 

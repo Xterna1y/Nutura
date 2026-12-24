@@ -364,7 +364,7 @@ The panel shows up to 3 matched reasons, all unmet reasons, then unknown and ask
 
 ## 9. Database
 
-The tables follow Figures 4.1 to 4.5 in `NUTURA_KiHurn_Figures_aligned` (migrations 0007 to 0010), so names in the report and the database match. There are 45 tables: the figures' 42, plus `service_schedule`, `service_coverage_area` and `service_fact`. `docs/schema_vs_diagrams.md` lists every column the database keeps that the figures do not show yet. `db/README.md` explains how to set up, update, back up and check the database.
+The tables follow Figures 4.1 to 4.5 in `NUTURA_KiHurn_Figures_updated` (migrations 0001 to 0015), so names in the report and the database match. There are 45 tables. `docs/schema_vs_diagrams.md` explains what was added to the earlier figures, and which other figures show parts that are not built yet. `db/README.md` explains how to set up, update, back up and check the database.
 
 - **Account and profile (4.2):** `caregiver_account`, `consent_record` (`general | home_media`), `profile_draft`, `care_recipient`, `care_profile_version` (one column per answer; never updated except `is_current`), `profile_need`, `profile_service_type`, `profile_language`. `profile_answers(version_id)` turns a version back into the matching profile the API and engine use.
 - **Directory and reference (4.4):** `provider`, `service` (`availability draft|active|retired`, `delivery_mode`, costs, `wheelchair_access` ...), `service_language`, `service_schedule`, `eligibility_rule`, `service_coverage_area`, `service_fact`, `postcode_area`, `service_category`, `language`, `need_category_map`, and the curator console's `curator`, `service_verification`, `import_batch`, `import_row_error`, `audit_change`.
