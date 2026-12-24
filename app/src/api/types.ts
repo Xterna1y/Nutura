@@ -7,6 +7,7 @@ export type Run = Schemas['RunOut'];
 export type ResultItem = Schemas['ItemOut'];
 export type Reason = Schemas['ReasonOut'];
 export type ServiceDetail = Schemas['ServiceDetail'];
+export type ServicePhoto = Schemas['ServicePhoto'];
 export type Assessment = Schemas['AssessmentOut'];
 export type Concern = Schemas['ConcernOut'];
 export type Interpretation = Schemas['InterpretOut'];

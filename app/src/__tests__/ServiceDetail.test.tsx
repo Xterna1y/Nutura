@@ -26,6 +26,7 @@ const item = {
 async function show(detail: { address: string | null; home_based: boolean }) {
   const full = { ...item.service, description_en: 'A home.', provider_name: 'Example', unknown_fields: [], ...detail };
   jest.spyOn(api, 'service').mockResolvedValue(full as never);
+  jest.spyOn(api, 'photo').mockResolvedValue(null);
   const props = { route: { params: { item } } } as unknown as Parameters<typeof ServiceDetailScreen>[0];
   await render(<ServiceDetailScreen {...props} />);
   await screen.findByText('A home.');

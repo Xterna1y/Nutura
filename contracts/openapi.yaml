@@ -346,6 +346,56 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
           description: Unprocessable Entity
+  /v1/services/{service_id}/photo:
+    get:
+      tags:
+      - directory
+      summary: Get Photo
+      operationId: get_photo_v1_services__service_id__photo_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Service Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/ServicePhoto'
+                - type: 'null'
+                title: Response Get Photo V1 Services  Service Id  Photo Get
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Not Found
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unprocessable Entity
   /v1/assessments:
     post:
       tags:
@@ -879,6 +929,19 @@ components:
       - questions
       - suggestions
       title: OnboardingSchema
+    PhotoCredit:
+      properties:
+        name:
+          type: string
+          title: Name
+        url:
+          type: string
+          title: Url
+      type: object
+      required:
+      - name
+      - url
+      title: PhotoCredit
     ProfileVersionOut:
       properties:
         profile_version_id:
@@ -1223,6 +1286,23 @@ components:
       - source_url
       - unknown_fields
       title: ServiceDetail
+    ServicePhoto:
+      properties:
+        url:
+          type: string
+          title: Url
+        credits:
+          items:
+            $ref: '#/components/schemas/PhotoCredit'
+          type: array
+          title: Credits
+      type: object
+      required:
+      - url
+      - credits
+      title: ServicePhoto
+      description: From Google Maps. The app must show the credits and the words "Google
+        Maps" with it.
     ServiceSummary:
       properties:
         id:

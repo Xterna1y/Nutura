@@ -123,6 +123,8 @@
     "call": "Telefon",
     "whatsapp": "WhatsApp",
     "maps": "Buka di Google Maps",
+    "photo": "Gambar {{name}}",
+    "photoBy": "Gambar: {{name}}",
     "by": "Dikendalikan oleh {{name}}",
     "cannotOpen": "Telefon ini tidak dapat membuka aplikasi itu."
   },
