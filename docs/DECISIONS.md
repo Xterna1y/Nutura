@@ -14,6 +14,7 @@ The report wins over the handover, and the handover wins over this code. Please 
 8. **Support contact.** `support_contact.json` uses Talian Kasih 15999. Call it to confirm before the demo.
 9. **Unknown subsidy goes to To check** (Yusri to confirm). For a caregiver who chose "free only", a service that charges and has no stated subsidy used to be excluded. Nobody had said there is no subsidy, so it now goes to To check with a reason to ask. It is excluded only when a source says no. (`filters.py`, MC-07)
 10. **Results always use the newest answers** (Wei Yi to confirm). If `POST /v1/recommendations` names an older profile version, maybe from another device, the API uses the caregiver's newest version and adds the service types it asks for. `profile_version_id` in the response says which version was used. (`recommendations/service.py`)
+11. **Places to call.** Below the results, the app lists up to 10 places from official registers that nobody has verified. They fit the approved types and the distance, need a phone number and a description, and are sorted by distance. Only the nearest place is listed for each phone number. They have no score and never count as matches, so the engine and MC-01 are unchanged. (`directory/repository.py`, 0016)
 
 ## Added to the contracts
 
@@ -27,6 +28,7 @@ The handover's contracts did not cover these, so they were added:
 | `command` in the voice response | Carries "repeat" and "back" |
 | `service.also_provides` | The worked example has one service with two types, but the table had one |
 | `UNKNOWN_CARE`, `UNKNOWN_SCHEDULE`, `UNKNOWN_SUBSIDY` | No reason code covered these unknowns |
+| `to_call` in the results | Places to call that nobody has verified. Looked up each time, not saved with the run |
 | Eligibility operator `unknown` | Marks a rule that exists but is not confirmed |
 | `suggestions.json`, `rooms.json`, `ranking_config.json`, `support_contact.json` | Keep these values in one place |
 

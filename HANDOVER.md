@@ -375,7 +375,7 @@ The repositories in `api/app/modules/*/repository.py` give columns the API's nam
 
 Row-level security is on for **every** table:
 - caregivers access only their own rows: `account_id = auth.uid()`, or through the parent row (a room through its home profile, an item through its run);
-- caregivers can read services only where `availability='active'` and `verification_status='verified'`;
+- caregivers can read services only where `availability='active'` and `verification_status='verified'`, plus drafts from an official register, which the app lists apart as places to call (0016);
 - saved answers, results and consents cannot be rewritten (migration 0013);
 - the curator tables and `service_fact` have no access from the app until the curator role exists;
 - the API queries as the caller, so RLS applies.

@@ -330,6 +330,7 @@ class OldData:
             "config_version": 2,
             "algorithm_version": "1.0",
             "approved_categories": ["DAY_CARE", "REHAB"],
+            "relaxed_distance_km": 20,
             "result": result,
         }
 

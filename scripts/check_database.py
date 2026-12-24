@@ -195,6 +195,12 @@ def check(conn: Any) -> Iterator[Line]:
         "0014": bool(
             one(column + "'service' and column_name = 'subsidy_accepted' and domain_name = 'tri_state'")
         ),
+        "0016": bool(
+            one(
+                "select count(*) from pg_policies where tablename = 'service' "
+                "and qual like '%official_register%'"
+            )
+        ),
     }
     for number, applied in done.items():
         yield "INFO", f"migration {number} {'seems applied' if applied else 'is not applied yet'}"

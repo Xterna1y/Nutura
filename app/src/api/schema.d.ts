@@ -405,6 +405,21 @@ export interface components {
                 [key: string]: unknown;
             }[];
         };
+        /**
+         * PlaceToCall
+         * @description On an official register but not verified, so it has no score. The caregiver calls to check it.
+         */
+        PlaceToCall: {
+            /** Service Id */
+            service_id: string;
+            service: components["schemas"]["ServiceSummary"];
+            /** Also Provides */
+            also_provides: string[];
+            /** Distance Km */
+            distance_km: number;
+            /** Phone */
+            phone: string;
+        };
         /** ProfileVersionOut */
         ProfileVersionOut: {
             /** Profile Version Id */
@@ -487,6 +502,8 @@ export interface components {
             suggested_categories: components["schemas"]["SuggestedCategory"][];
             /** Relaxation Options */
             relaxation_options: components["schemas"]["RelaxationOut"][];
+            /** To Call */
+            to_call: components["schemas"]["PlaceToCall"][];
         };
         /** ServiceDetail */
         ServiceDetail: {

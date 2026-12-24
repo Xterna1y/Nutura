@@ -107,6 +107,7 @@ def test_categories_and_migrations_are_information(conn):
     assert ("INFO", "migration 0012 is not applied yet") in lines
     assert ("INFO", "migration 0013 seems applied") in lines
     assert ("INFO", "migration 0014 seems applied") in lines
+    assert ("INFO", "migration 0016 seems applied") in lines
     assert "PROBLEM" not in {status for status, _ in lines}
 
 

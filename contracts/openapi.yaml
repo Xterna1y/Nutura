@@ -879,6 +879,34 @@ components:
       - questions
       - suggestions
       title: OnboardingSchema
+    PlaceToCall:
+      properties:
+        service_id:
+          type: string
+          title: Service Id
+        service:
+          $ref: '#/components/schemas/ServiceSummary'
+        also_provides:
+          items:
+            type: string
+          type: array
+          title: Also Provides
+        distance_km:
+          type: number
+          title: Distance Km
+        phone:
+          type: string
+          title: Phone
+      type: object
+      required:
+      - service_id
+      - service
+      - also_provides
+      - distance_km
+      - phone
+      title: PlaceToCall
+      description: On an official register but not verified, so it has no score. The
+        caregiver calls to check it.
     ProfileVersionOut:
       properties:
         profile_version_id:
@@ -1022,6 +1050,11 @@ components:
             $ref: '#/components/schemas/RelaxationOut'
           type: array
           title: Relaxation Options
+        to_call:
+          items:
+            $ref: '#/components/schemas/PlaceToCall'
+          type: array
+          title: To Call
       type: object
       required:
       - run_id
@@ -1034,6 +1067,7 @@ components:
       - unconfirmed
       - suggested_categories
       - relaxation_options
+      - to_call
       title: RunOut
     ServiceDetail:
       properties:

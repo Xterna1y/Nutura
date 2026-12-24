@@ -74,7 +74,7 @@ def test_a_remote_database_needs_live():
 
 
 @needs_database
-def test_drafts_are_added_once_and_hidden_from_the_app(conn, draft):
+def test_drafts_are_added_once_and_hidden_until_described(conn, draft):
     assert store.add_drafts(conn, [lead()]) == 0
     row = one(conn, draft)
     assert (row["availability"], row["category_code"], row["phone"]) == ("draft", "DAY_CARE", "+60392215155")

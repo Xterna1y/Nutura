@@ -6,6 +6,8 @@ from app.core.config import get_settings
 from app.core.db import Row, Session
 from app.modules.directory import seed_loader
 
+MAX_TO_CALL = 10
+
 
 class DirectoryRepository(Protocol):
     def area_of(self, postcode: str) -> str | None:
@@ -15,6 +17,11 @@ class DirectoryRepository(Protocol):
         """Active, verified services that have a description and a way to contact them.
 
         Adds distance_km, None when the address is not known, and covers_area. The engine does the rest."""
+
+    def to_call(self, postcode: str, categories: list[str], max_km: float | None) -> list[Row]:
+        """Places on an official register that nobody has verified yet, nearest first.
+
+        Only ones with a phone number and a description. One per phone number, because branches share one."""
 
     def get(self, service_id: str) -> Row | None: ...
 
@@ -43,6 +50,9 @@ class MemoryDirectory:
             for s in self._services()
             if s["description_en"] and (s["phone"] or s["whatsapp"] or s["website"])
         ]
+
+    def to_call(self, postcode: str, categories: list[str], max_km: float | None) -> list[Row]:
+        return []  # The seed files hold no register places. They are only in the database.
 
     def get(self, service_id: str) -> Row | None:
         return next((self._row(s) for s in self._services() if s["id"] == service_id), None)
@@ -94,6 +104,21 @@ class PostgresDirectory:
             "and coalesce(s.phone, s.whatsapp, p.phone, p.whatsapp, p.website) is not null"
         )
         return self.conn.execute(sql, [postcode]).fetchall()
+
+    def to_call(self, postcode: str, categories: list[str], max_km: float | None) -> list[Row]:
+        near = _SELECT.format(extra=", st_distance(s.location, h.centroid, false) / 1000 as distance_km") + (
+            "cross join (select centroid from postcode_area where postcode = %(postcode)s) h "
+            "where s.availability = 'draft' and s.source_type = 'official_register' "
+            "and s.description_en <> '' "
+            "and (s.category_code = any(%(categories)s) or s.also_provides && %(categories)s)"
+        )
+        sql = f"""select * from (
+              select distinct on (regexp_replace(phone, '[^0-9]', '', 'g')) * from ({near}) places
+              where phone <> '' and distance_km <= coalesce(%(max_km)s::float, 'infinity')
+              order by regexp_replace(phone, '[^0-9]', '', 'g'), distance_km, id
+            ) one_each order by distance_km, id limit {MAX_TO_CALL}"""
+        args = {"postcode": postcode, "categories": categories, "max_km": max_km}
+        return self.conn.execute(sql, args).fetchall()
 
     def get(self, service_id: str) -> Row | None:
         return self.conn.execute(_SELECT.format(extra="") + " where s.id = %s", [service_id]).fetchone()

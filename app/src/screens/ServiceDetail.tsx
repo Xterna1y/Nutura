@@ -17,6 +17,9 @@ import { useSession } from '../state/session';
 
 export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
   const { item } = route.params;
+  // A place to call has no score or reasons.
+  const match = 'display_score' in item ? item : null;
+  const reasons = match?.reasons ?? [];
   const { t, label } = useText();
   const handle = useSession((s) => s.handle);
   const [detail, setDetail] = useState<ServiceDetail | null>(null);
@@ -35,12 +38,12 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
 
   const open = (url: string) =>
     void Linking.openURL(url).catch(() => setError('service.cannotOpen'));
-  const kinds = (...wanted: string[]) => item.reasons.filter((r) => wanted.includes(reasonKind(r)));
+  const kinds = (...wanted: string[]) => reasons.filter((r) => wanted.includes(reasonKind(r)));
   const why = kinds('boost', 'matched', 'unmet');
   const toAsk = kinds('unknown', 'ask');
   // Skip what the reasons above already say. Anything else unknown is still worth asking about.
   const covered = new Set<unknown>(
-    item.reasons.flatMap((r) => [
+    reasons.flatMap((r) => [
       (r.params as { capability?: string } | undefined)?.capability,
       { UNKNOWN_LANGUAGE: 'languages', UNKNOWN_COST: 'cost', UNKNOWN_ACCESS: 'step_free', UNKNOWN_SCHEDULE: 'schedule', UNKNOWN_SUBSIDY: 'subsidy_accepted' }[r.code],
     ]),
@@ -79,7 +82,7 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
           onOpen={open}
         />
       ) : null}
-      <ScoreBadge score={item.display_score} />
+      {match ? <ScoreBadge score={match.display_score} /> : null}
       <ProvenanceTag date={item.service.last_verified_at} isDemo={item.service.is_demo} />
       {error ? (
         <>
@@ -104,10 +107,12 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
           ) : null}
         </>
       ) : null}
-      <Card>
-        <Title>{t('service.why')}</Title>
-        <ReasonList reasons={why} />
-      </Card>
+      {match ? (
+        <Card>
+          <Title>{t('service.why')}</Title>
+          <ReasonList reasons={why} />
+        </Card>
+      ) : null}
       {toAsk.length || alsoAsk.length ? (
         <Card>
           <Title>{t('service.check')}</Title>

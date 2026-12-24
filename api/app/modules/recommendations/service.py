@@ -7,6 +7,7 @@ from typing import Any
 from app.core import codes
 from app.core.db import Row, Session
 from app.core.errors import AppError, FieldError, not_found
+from app.domain.engine.filters import distance_limit
 from app.domain.engine.pipeline import ALGORITHM_VERSION, recommend
 from app.domain.engine.types import Item, Reference
 from app.domain.profile import MatchingProfile
@@ -15,7 +16,7 @@ from app.modules.directory.service import to_engine, to_summary
 from app.modules.home.repository import home_repository
 from app.modules.profile.repository import profile_repository
 from app.modules.recommendations.repository import recommendation_repository
-from app.modules.recommendations.schemas import RecommendationIn, RunOut
+from app.modules.recommendations.schemas import PlaceToCall, RecommendationIn, RunOut
 
 
 def reference() -> Reference:
@@ -25,9 +26,29 @@ def reference() -> Reference:
     )
 
 
-def to_out(run: Row) -> RunOut:
+def to_call(session: Session, run: Row) -> list[PlaceToCall]:
+    version = profile_repository(session).get_version(run["profile_version_id"])
+    assert version is not None
+    profile = MatchingProfile.model_validate(version["matching_profile"])
+    max_km = distance_limit(profile, run["relaxed_distance_km"])
+    found = directory_repository(session).to_call(profile.area.postcode, run["approved_categories"], max_km)
+    return [
+        PlaceToCall(
+            service_id=r["id"],
+            service=to_summary(r),
+            also_provides=[c for c in r["also_provides"] if c in run["approved_categories"]],
+            distance_km=round(r["distance_km"], 1),
+            phone=r["phone"],
+        )
+        for r in found
+    ]
+
+
+def to_out(session: Session, run: Row) -> RunOut:
     keys = ("status", "profile_version_id", "approved_categories", "config_version", "algorithm_version")
-    return RunOut(run_id=run["id"], **{k: run[k] for k in keys}, **run["result"])
+    return RunOut(
+        run_id=run["id"], **{k: run[k] for k in keys}, **run["result"], to_call=to_call(session, run)
+    )
 
 
 def create_run(session: Session, body: RecommendationIn) -> RunOut:
@@ -95,4 +116,4 @@ def create_run(session: Session, body: RecommendationIn) -> RunOut:
     # Read back, so this answer is exactly what GET /recommendations/current gives later.
     saved = runs.latest()
     assert saved is not None
-    return to_out(saved)
+    return to_out(session, saved)

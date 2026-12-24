@@ -1,6 +1,7 @@
 """Keeps drafts and their evidence in the database. Needs psycopg, so use the Python in api/.venv.
 
-A draft has availability = 'draft', which the app cannot read. Only approve() makes a place visible.
+A draft has availability = 'draft', which the app lists only as a place to call, once it has a description.
+Only approve() makes it a match.
 """
 
 import json

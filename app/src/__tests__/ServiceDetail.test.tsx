@@ -23,10 +23,10 @@ const item = {
   reasons: [],
 };
 
-async function show(detail: Record<string, unknown>) {
+async function show(detail: Record<string, unknown>, shown: object = item) {
   const full = { ...item.service, description_en: 'A home.', provider_name: 'Example', unknown_fields: [], photos: [], ...detail };
   jest.spyOn(api, 'service').mockResolvedValue(full as never);
-  const props = { route: { params: { item } } } as unknown as Parameters<typeof ServiceDetailScreen>[0];
+  const props = { route: { params: { item: shown } } } as unknown as Parameters<typeof ServiceDetailScreen>[0];
   await render(<ServiceDetailScreen {...props} />);
   await screen.findByText('A home.');
 }
@@ -54,4 +54,18 @@ test.each([
 ])('asks about an unconfirmed subsidy unless the service is free: %s', async (cost_unit, times) => {
   await show({ address: null, home_based: false, cost_unit, unknown_fields: ['subsidy_accepted'] });
   expect(screen.queryAllByText('? subsidy')).toHaveLength(times);
+});
+
+test('shows no score or reasons for a place nobody has verified', async () => {
+  const place = {
+    service_id: '1',
+    service: { ...item.service, last_verified_at: null },
+    also_provides: [],
+    distance_km: 4.2,
+    phone: '03-0000 0000',
+  };
+  await show({ address: null, home_based: false, unknown_fields: ['step_free'] }, place);
+  expect(screen.getByText('Not verified yet. Call to check the details.')).toBeTruthy();
+  expect(screen.queryByLabelText(/Match score/)).toBeNull();
+  expect(screen.queryByText('Why this suggestion')).toBeNull();
 });

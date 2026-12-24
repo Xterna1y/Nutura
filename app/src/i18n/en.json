@@ -111,10 +111,15 @@
     "score": "match",
     "scoreLabel": "Match score {{score}} out of 100",
     "distance": "About {{km}} km",
+    "samePostcode": "In your postcode area",
     "comesToYou": "Comes to your home",
     "checked": "Details checked {{date}}",
     "checkedOnline": "Checked online {{date}}. Please call to confirm.",
     "notVerified": "Not verified yet. Call to check the details.",
+    "toCall": "More places nearby to call",
+    "toCallHelp": "These are on an official government list, but we have not checked them. Call before you visit.",
+    "callNumber": "Call {{phone}}",
+    "details": "See details",
     "support": "Need to talk to someone? {{name}}: {{phone}}"
   },
   "service": {

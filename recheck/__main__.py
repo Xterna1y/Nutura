@@ -146,7 +146,7 @@ def main() -> None:
     n.add_argument("--data", type=Path, default=DATA)
     n.set_defaults(go=find_new)
     for name, go, text in (
-        ("drafts", add_drafts, "save places from the registers in the database as hidden drafts"),
+        ("drafts", add_drafts, "save places from the registers in the database as drafts, not verified"),
         ("collect", collect, "read the drafts' websites and save facts and social links"),
         ("todo", todo, "print the places the assistant should work on, as JSON"),
         ("review", review, "check and save the assistant's findings from a JSON file"),

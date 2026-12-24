@@ -158,6 +158,7 @@ class PostgresRuns:
         relaxation, suggested = run.pop("relaxation"), run.pop("suggested_categories")
         return {
             **run,
+            "relaxed_distance_km": relaxation["relaxed_distance_km"],
             "result": {
                 **groups,
                 "suggested_categories": suggested,

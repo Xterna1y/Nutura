@@ -9,7 +9,7 @@ import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-
 import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { ResultItem } from './api/types';
+import type { PlaceToCall, ResultItem } from './api/types';
 import { useText } from './i18n';
 import { BeforeQuestionsScreen } from './screens/BeforeQuestions';
 import { ConsentScreen } from './screens/Consent';
@@ -40,7 +40,7 @@ type StackParams = {
   Question: { id: string; fromReview?: boolean };
   Suggestions: undefined;
   Review: undefined;
-  ServiceDetail: { item: ResultItem };
+  ServiceDetail: { item: ResultItem | PlaceToCall };
 };
 export type ScreenProps<T extends keyof StackParams> = NativeStackScreenProps<StackParams, T>;
 export type TabProps<T extends keyof TabParams> = CompositeScreenProps<

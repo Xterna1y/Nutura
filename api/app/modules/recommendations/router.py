@@ -19,4 +19,4 @@ def current(session: DataSession) -> RunOut:
     run = recommendation_repository(session).latest()
     if run is None:
         raise not_found("Recommendation")
-    return service.to_out(run)
+    return service.to_out(session, run)

@@ -37,6 +37,16 @@ class ItemOut(BaseModel):
     reasons: list[ReasonOut]
 
 
+class PlaceToCall(BaseModel):
+    """On an official register but not verified, so it has no score. The caregiver calls to check it."""
+
+    service_id: str
+    service: ServiceSummary
+    also_provides: list[str]  # only the types the caregiver approved
+    distance_km: float
+    phone: str
+
+
 class SuggestedCategory(BaseModel):
     code: str
     because: str
@@ -60,3 +70,5 @@ class RunOut(BaseModel):
     unconfirmed: list[ItemOut]
     suggested_categories: list[SuggestedCategory]
     relaxation_options: list[RelaxationOut]
+    # Looked up each time, not saved with the run.
+    to_call: list[PlaceToCall]

@@ -3,7 +3,7 @@
 Two jobs. It uses rules only: no LLM and no browser.
 
 1. **Recheck** the places in `services_real.csv` and report what changed. It never edits that file.
-2. **Find** new places and keep them in the database as hidden drafts. See "New places" below.
+2. **Find** new places and keep them in the database as unverified drafts. See "New places" below.
 
 ```bash
 python -m recheck demo
@@ -30,7 +30,7 @@ database that is not on this computer unless you add `--live`.
 
 | Command | Who | What it does |
 |---|---|---|
-| `drafts` | Engine | Saves places from the registers with `availability = 'draft'`, which the app cannot read |
+| `drafts` | Engine | Saves places from the registers with `availability = 'draft'`. Once one has a description, the app lists it under "More places nearby to call" |
 | `todo --need website` | Assistant | Prints places that need a website search |
 | `collect` | Engine | Reads the websites for phones, prices, hours and social pages |
 | `todo --need description` | Assistant | Prints places that need a description, with every fact |
@@ -57,7 +57,7 @@ found on the provider's own website. The pages themselves are never read, becaus
 | Likely closed | The page says so, or 3 failed checks on different days over at least 14 days with no other sign |
 
 A check that robots.txt or the site refused counts as "not checked", never as a failure.
-The app only shows `active` and `verified` places, so `draft`, `retired`, `stale` and `unverified` ones are hidden.
+The app only matches `active` and `verified` places. A `draft` from an official register can appear under "More places nearby to call", marked not verified. `retired`, `stale` and other `unverified` ones are hidden.
 That is why "Unsure" stays in the report.
 
 ## Keeping sources.csv up to date

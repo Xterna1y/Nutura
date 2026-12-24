@@ -83,7 +83,7 @@ There are 45. [docs/schema_vs_diagrams.md](../docs/schema_vs_diagrams.md) explai
 - Every table has row-level security on. The API runs each request as the role `authenticated` with the caregiver's id, so the rules in `0010_rls.sql` and `0013_protect_history.sql` apply to it too.
 - Not signed in (role `anon`): nothing.
 - A caregiver reads and adds only their own rows. Saved answers, results and past consents cannot be rewritten.
-- A caregiver reads a service only if it has `availability = 'active'` and `verification_status = 'verified'`. They cannot change the directory.
+- A caregiver reads a service only if it has `availability = 'active'` and `verification_status = 'verified'`, or if it is a draft from an official register (0016). They cannot change the directory.
 - The curator tables and `service_fact` are closed to caregivers.
 - The `postgres` user in `DATABASE_URL`, the SQL Editor and the secret key skip all of this. Keep them private.
 
@@ -137,8 +137,10 @@ To add migrations to a live database:
 2. Stop the API.
 3. Run the missing files in number order. Each of these four is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
 4. Start the API from the new code.
-5. Run the check script. It should say that 0012, 0013 and 0014 seem applied, and show no `PROBLEM`.
+5. Run the check script. It should say that 0012, 0013, 0014 and 0016 seem applied, and show no `PROBLEM`.
 6. Sign in to the app, answer the questions and get results.
+
+`0016_places_to_call.sql` is not on live Supabase yet. It lets the app read drafts from official registers and changes no data. Code from before it still works after it, and until it is applied the app lists no places to call.
 
 Load the seed files only after 0014, never before.
 
@@ -207,7 +209,7 @@ A service gets no matches once its check is more than 6 months old (`stale_month
 
 ### Approve a draft
 
-163 places from public registers wait as drafts, which the app cannot see. `python -m recheck ready` lists the finished ones. Before approving one, find out whether people go there or it comes to them, and say so:
+163 places from public registers wait as drafts. The app never matches them. It lists the ones with a phone number and a description under "More places nearby to call", marked not verified. To hide one, set `availability = 'retired'`. `python -m recheck ready` lists the finished ones. Before approving one, find out whether people go there or it comes to them, and say so:
 
 ```bash
 python -m recheck approve <id> --delivery centre   # or home, or both
@@ -225,7 +227,7 @@ A draft with an unknown delivery mode is not approved. The `recheck` commands re
 1. Add a new file with the next number. Never change one that is live.
 2. Put it between `begin;` and `commit;`, and make it safe to run again (`if not exists`, `drop policy if exists`).
 3. A new table needs `enable row level security`, `revoke all on ... from anon, authenticated`, then only the grants and policies it needs. Supabase gives broad rights by default. Add the table to a list in `scripts/check_database.py`.
-4. Avoid running `0010_rls.sql` again. It removes every access rule and builds only its own, so run 0013 again after it, and any later migration that adds rules.
+4. Avoid running `0010_rls.sql` again. It removes every access rule and builds only its own, so run 0013 and 0016 again after it, and any later migration that adds rules.
 5. Build a new test database from all the files and run the tests. Then try the new file on a copy that has data.
 6. To run old files again: 0003 to 0006 only work before 0009, because it renames what they use. From 0010 on, each file says if it is safe to run again.
 7. Update `docs/schema_vs_diagrams.md` if tables or columns changed.
