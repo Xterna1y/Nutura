@@ -210,10 +210,19 @@ update care_profile_version v set (
 select profile_children(id, matching_profile) from care_profile_version;
 
 -- Stop here, and keep the old column, if any saved answer would come back different.
+-- These read the same in the API (api/app/domain/profile.py), so they do not count as different:
+-- a field left out and its default, an optional answer left out and null, and a service type or
+-- language listed twice.
 do $$
 declare r record; k text; a jsonb; b jsonb;
 begin
-  for r in select id, matching_profile as old, profile_answers(id) as new from care_profile_version loop
+  for r in
+    select id, profile_answers(id) as new,
+      '{"schema_version": "1.0", "schedule_slots": [], "input_modes": {}}'::jsonb || (matching_profile - array(
+        select f from unnest(array['caregiver_break', 'can_escort', 'referral_status', 'stage']) f
+        where matching_profile -> f = 'null')) as old
+    from care_profile_version
+  loop
     if (select array_agg(x order by x) from jsonb_object_keys(r.old) x)
        is distinct from (select array_agg(x order by x) from jsonb_object_keys(r.new) x) then
       raise exception 'profile %: fields would change from % to %', r.id, r.old, r.new;
@@ -224,6 +233,10 @@ begin
       if jsonb_typeof(a) = 'array' then
         a := (select coalesce(jsonb_agg(e order by e), '[]') from jsonb_array_elements(a) e);
         b := (select coalesce(jsonb_agg(e order by e), '[]') from jsonb_array_elements(b) e);
+      end if;
+      if k in ('categories_sought', 'languages') then
+        a := (select coalesce(jsonb_agg(distinct e), '[]') from jsonb_array_elements(a) e);
+        b := (select coalesce(jsonb_agg(distinct e), '[]') from jsonb_array_elements(b) e);
       end if;
       if a is distinct from b then
         raise exception 'profile %: % would change from % to %', r.id, k, r.old -> k, r.new -> k;
@@ -483,7 +496,9 @@ alter table assessment
 -- Photos are uploaded first and the assessment is submitted after (decision 1).
 alter table media_asset rename to media_upload;
 alter table media_upload rename column retention_until to expires_at;
-alter table media_upload add column room_id uuid not null references room on delete cascade;
+alter table media_upload add column room_id uuid references room on delete cascade;
+update media_upload m set room_id = a.room_id from assessment a where a.id = m.assessment_id;
+alter table media_upload alter column room_id set not null;
 alter table media_upload alter column assessment_id drop not null;
 alter table media_upload drop constraint media_asset_assessment_id_fkey;
 alter table media_upload add constraint media_upload_assessment_id_fkey
