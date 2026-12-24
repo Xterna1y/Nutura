@@ -134,6 +134,7 @@ _NOT_A_PAGE |= {
     "photo",
     "photo.php",
     "login",
+    "ancora_themes",  # makes website templates
 }
 _USEFUL = (
     "contact",
@@ -161,7 +162,9 @@ def social_page(url: str) -> tuple[str, str] | None:
     if parts[0] == "profile.php":
         number = parse_qs(u.query).get("id")
         return (SOCIAL[host], f"https://www.{host}/profile.php?id={number[0]}") if number else None
-    keep = 3 if parts[0] in ("people", "pages", "p") else 2 if parts[0] in ("company", "channel", "in") else 1
+    keep = {"people": 3, "pages": 3, "company": 2, "channel": 2, "c": 2, "user": 2}.get(parts[0], 1)
+    if len(parts) < min(keep, 2):
+        return None
     if parts[0] == "in":
         return None  # a person's own profile
     return SOCIAL[host], f"https://www.{host}/{'/'.join(parts[:keep])}"

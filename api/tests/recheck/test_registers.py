@@ -54,6 +54,9 @@ def test_registers_are_joined_without_children_or_repeats(monkeypatch):
         ("https://www.linkedin.com/in/someone", None),
         ("https://notfacebook.com/place", None),
         ("https://facebook.com/", None),
+        ("https://www.youtube.com/c/HomeName", ("youtube", "https://www.youtube.com/c/HomeName")),
+        ("https://www.youtube.com/c/", None),
+        ("https://www.instagram.com/ancora_themes", None),
     ],
 )
 def test_social_pages(url, expected):
