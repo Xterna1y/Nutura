@@ -123,10 +123,26 @@
     "call": "Telefon",
     "whatsapp": "WhatsApp",
     "maps": "Buka di Google Maps",
-    "photo": "Gambar {{name}}",
-    "photoBy": "Gambar: {{name}}",
     "by": "Dikendalikan oleh {{name}}",
     "cannotOpen": "Telefon ini tidak dapat membuka aplikasi itu."
+  },
+  "photos": {
+    "of": "Gambar {{name}}: {{shows}}",
+    "count": "{{shows}}, {{at}} daripada {{of}}",
+    "credit": "Gambar: {{site}}",
+    "none": "Lukisan sahaja. Kami belum ada gambar tempat ini.",
+    "previous": "Gambar sebelumnya",
+    "next": "Gambar seterusnya",
+    "shows": {
+      "outside": "Luar bangunan",
+      "inside": "Dalam bangunan",
+      "room": "Bilik tidur",
+      "living": "Ruang rehat",
+      "dining": "Ruang makan",
+      "garden": "Taman",
+      "therapy": "Bilik terapi",
+      "vehicle": "Kenderaan"
+    }
   },
   "unit": {
     "per_month": "sebulan",

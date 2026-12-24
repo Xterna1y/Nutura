@@ -37,7 +37,7 @@ database that is not on this computer unless you add `--live`.
 | `review answers.json` | Engine | Saves the assistant's findings, after checking each quote is really on the page |
 | `ready` | You | Lists finished drafts and anything that needs a look |
 | `approve <id>` | **You** | Shows a draft in the app, verified today |
-| `places` | Engine | Matches each place to Google by address, so the app can show a photo. Needs `GOOGLE_MAPS_API_KEY` |
+| `photos` | Engine | Saves the photos in `db/seed/service_photos.json`. The assistant or a person picks them by hand from the homes' own websites. Leave out a photo if a resident can be recognised or the branch is unclear |
 
 The assistant's instructions are in `REVIEW_TASK.md`. To start, tell a new session: "Follow recheck/REVIEW_TASK.md".
 

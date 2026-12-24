@@ -95,12 +95,13 @@ def directory_sql(services: list[dict], upsert: bool = False) -> list[str]:
         ),
         insert(
             "service",
-            ", ".join([*plain, *renamed]) + ", delivery_mode, location, last_verified_at",
+            ", ".join([*plain, *renamed]) + ", photos, delivery_mode, location, last_verified_at",
             rows(
                 lambda s: [
                     [
                         *(lit(s[k]) for k in plain),
                         *(lit(s[k]) for k in renamed.values()),
+                        lit(json.dumps(s["photos"])) + "::jsonb",
                         mode(s),
                         point(s),
                         checked(s),

@@ -4,7 +4,7 @@ import os
 from datetime import date
 
 import pytest
-from recheck import places, store
+from recheck import photos, store
 from recheck.discover import REGISTERS, Lead
 from recheck.fetch import Page
 
@@ -161,27 +161,9 @@ def test_a_changed_phone_is_a_conflict(conn):
 
 
 @needs_database
-def test_google_places_are_matched_once(conn, draft):
-    conn.execute(
-        "update service set description_en = 'A home.', address = '1 Jalan Ria, 48000 Rawang' where id = %s",
-        [draft],
-    )
-    asked = []
-
-    def search(text):
-        asked.append(text)
-        return [
-            {
-                "id": "g1",
-                "displayName": {"text": "Rawang Test"},
-                "formattedAddress": "1, Jalan Ria, 48000 Rawang",
-            }
-        ]
-
-    assert any("matched: RAWANG TEST HOME" in x for x in places.match(conn, search))
-    before = len(asked)
-    places.match(conn, search)
-    assert not any("RAWANG TEST HOME" in x for x in asked[before:])
-    assert (
-        conn.execute("select google_place_id g from service where id = %s", [draft]).fetchone()["g"] == "g1"
-    )
+def test_photos_follow_the_file(conn, draft):
+    chosen = [{"url": SITE + "a.jpg", "page_url": SITE, "shows": "room"}]
+    assert photos.save(conn, {draft: {"name": "Rawang", "photos": chosen}}) == ["1 photos: Rawang"]
+    assert one(conn, draft)["photos"] == chosen
+    photos.save(conn, {})
+    assert one(conn, draft)["photos"] == []

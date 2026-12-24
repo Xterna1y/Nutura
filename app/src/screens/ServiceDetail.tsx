@@ -3,10 +3,10 @@ import { Linking } from 'react-native';
 
 import { api } from '../api/client';
 import type { ServiceDetail } from '../api/types';
-import { PlacePhoto } from '../components/PlacePhoto';
 import { ProvenanceTag } from '../components/ProvenanceTag';
 import { ReasonList } from '../components/ReasonList';
 import { ScoreBadge } from '../components/ScoreBadge';
+import { ServicePhotos } from '../components/ServicePhotos';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel } from '../domain/codes';
 import { mapsUrl } from '../domain/maps';
@@ -70,11 +70,14 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
       <Body muted>
         {label(categoryLabel(item.service.category_code))} · {distanceText(item.distance_km, t)}
       </Body>
-      <PlacePhoto
-        serviceId={item.service_id}
-        name={label({ en: item.service.name_en, ms: item.service.name_ms })}
-        onOpen={open}
-      />
+      {detail ? (
+        <ServicePhotos
+          photos={detail.photos}
+          category={detail.category_code}
+          name={label({ en: detail.name_en, ms: detail.name_ms })}
+          onOpen={open}
+        />
+      ) : null}
       <ScoreBadge score={item.display_score} />
       <ProvenanceTag date={item.service.last_verified_at} isDemo={item.service.is_demo} />
       {error ? (

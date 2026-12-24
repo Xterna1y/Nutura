@@ -52,7 +52,7 @@ class MemoryDirectory:
 # above this layer changed.
 _SELECT = """
 select s.id::text, s.name_en, s.name_ms, s.description_en, s.category_code, s.also_provides,
-       s.area_name, s.address, s.google_place_id,
+       s.area_name, s.address, s.photos,
        s.delivery_mode in ('home', 'both') as home_based, s.wheelchair_access as step_free,
        s.transport, s.nursing_care, s.dementia_trained, s.secure_environment, s.personal_care,
        s.stages_served, s.availability as status, s.verification_status,

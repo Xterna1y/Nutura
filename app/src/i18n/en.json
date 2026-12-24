@@ -123,10 +123,26 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "maps": "Open in Google Maps",
-    "photo": "Photo of {{name}}",
-    "photoBy": "Photo: {{name}}",
     "by": "Run by {{name}}",
     "cannotOpen": "This phone cannot open that app."
+  },
+  "photos": {
+    "of": "Photo of {{name}}: {{shows}}",
+    "count": "{{shows}}, {{at}} of {{of}}",
+    "credit": "Photo: {{site}}",
+    "none": "Drawing only. We do not have a photo of this place yet.",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "shows": {
+      "outside": "Outside",
+      "inside": "Inside",
+      "room": "Bedroom",
+      "living": "Living area",
+      "dining": "Dining area",
+      "garden": "Garden",
+      "therapy": "Therapy room",
+      "vehicle": "Vehicle"
+    }
   },
   "unit": {
     "per_month": "per month",

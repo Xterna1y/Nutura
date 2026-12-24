@@ -2,9 +2,11 @@
 
 services.csv       made-up demo services. The tests rely on them.
 services_real.csv  real providers. Each row keeps its own source, status and verification date.
+service_photos.json  photos on the providers' own websites, chosen by hand, by service id.
 """
 
 import csv
+import json
 import math
 import uuid
 from datetime import date, timedelta
@@ -71,14 +73,20 @@ def _provenance(r: dict[str, str], source: Source) -> dict[str, Any]:
 
 
 @lru_cache
+def photos() -> dict[str, dict[str, Any]]:
+    return json.loads((SEED_DIR / "service_photos.json").read_text(encoding="utf-8"))
+
+
+@lru_cache
 def services(source: Source = "demo") -> list[dict[str, Any]]:
     out = []
     with open(SEED_DIR / SEED_FILES[source], encoding="utf-8") as f:
         for r in csv.DictReader(f):
             place = _place(r)
+            service_id = str(uuid.uuid5(NAMESPACE, "service:" + r["key"]))
             out.append(
                 {
-                    "id": str(uuid.uuid5(NAMESPACE, "service:" + r["key"])),
+                    "id": service_id,
                     "key": r["key"],
                     "provider_id": str(uuid.uuid5(NAMESPACE, "provider:" + r["provider"])),
                     "provider_name": r["provider"],
@@ -95,7 +103,7 @@ def services(source: Source = "demo") -> list[dict[str, Any]]:
                     "area_name": place["area_name"],
                     "address": r.get("address") or None,
                     "postcode": r["postcode"] or None,
-                    "google_place_id": None,  # matched in the database by python -m recheck places
+                    "photos": photos().get(service_id, {}).get("photos", []),
                     "home_based": r["home_based"] == "yes",
                     **{
                         k: r[k] or "unknown"

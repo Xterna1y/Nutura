@@ -23,16 +23,12 @@ class Rule(BaseModel):
     value: list[str] = []
 
 
-class PhotoCredit(BaseModel):
-    name: str
-    url: str
-
-
 class ServicePhoto(BaseModel):
-    """From Google Maps. The app must show the credits and the words "Google Maps" with it."""
+    """Stays on the provider's own website. The app must show which site it is from."""
 
     url: str
-    credits: list[PhotoCredit]
+    page_url: str
+    shows: Literal["outside", "inside", "room", "living", "dining", "garden", "therapy", "vehicle"]
 
 
 class ServiceDetail(ServiceSummary):
@@ -44,6 +40,7 @@ class ServiceDetail(ServiceSummary):
     website: str | None
     area_name: str
     address: str | None  # None means we do not know it
+    photos: list[ServicePhoto]
     home_based: bool
     step_free: TriState
     transport: TriState

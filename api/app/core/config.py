@@ -26,9 +26,6 @@ class Settings(BaseSettings):
     database_url: str = ""
     supabase_url: str = ""
     supabase_jwt_secret: str = ""
-    # Photos of places. Blank means no photos. Google gives 1,000 free a month, then charges.
-    google_maps_api_key: str = ""
-    google_photos_per_day: int = 30
     cv_backend: Literal["stub", "yolo"] = "stub"
     cors_origins: str = "http://localhost:8081"
 

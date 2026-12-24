@@ -140,23 +140,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/services/{service_id}/photo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Photo */
-        get: operations["get_photo_v1_services__service_id__photo_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/assessments": {
         parameters: {
             query?: never;
@@ -422,13 +405,6 @@ export interface components {
                 [key: string]: unknown;
             }[];
         };
-        /** PhotoCredit */
-        PhotoCredit: {
-            /** Name */
-            name: string;
-            /** Url */
-            url: string;
-        };
         /** ProfileVersionOut */
         ProfileVersionOut: {
             /** Profile Version Id */
@@ -542,6 +518,8 @@ export interface components {
             area_name: string;
             /** Address */
             address: string | null;
+            /** Photos */
+            photos: components["schemas"]["ServicePhoto"][];
             /** Home Based */
             home_based: boolean;
             /**
@@ -599,13 +577,18 @@ export interface components {
         };
         /**
          * ServicePhoto
-         * @description From Google Maps. The app must show the credits and the words "Google Maps" with it.
+         * @description Stays on the provider's own website. The app must show which site it is from.
          */
         ServicePhoto: {
             /** Url */
             url: string;
-            /** Credits */
-            credits: components["schemas"]["PhotoCredit"][];
+            /** Page Url */
+            page_url: string;
+            /**
+             * Shows
+             * @enum {string}
+             */
+            shows: "outside" | "inside" | "room" | "living" | "dining" | "garden" | "therapy" | "vehicle";
         };
         /**
          * ServiceSummary
@@ -1069,64 +1052,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ServiceDetail"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
-    get_photo_v1_services__service_id__photo_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                service_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ServicePhoto"] | null;
                 };
             };
             /** @description Unauthorized */

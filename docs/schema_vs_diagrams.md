@@ -11,6 +11,7 @@ After migrations 0007 to 0010, the tables follow Figures 4.1 to 4.5 in `NUTURA_K
 | 4.1, 4.4 | `service_fact` | Where each draft's facts came from, with a quote. The app cannot read it |
 | 4.4 service | `also_provides`, `area_name`, `transport`, `nursing_care`, `dementia_trained`, `secure_environment`, `personal_care`, `stages_served`, `subsidy_accepted`, `source_type`, `source_url`, `is_demo` | The engine scores them, or the drafts and seed files need them |
 | 4.4 service | `availability` also allows `draft` | 163 places found in registers wait as drafts. Figure 4.8 needs a Draft state before Unverified |
+| 4.4 service | `photos` | Addresses of hand-picked pictures on the provider's own website. The app shows them with a credit |
 | 4.4 provider | `whatsapp`, `social_links` | Contact details and links shown in the app |
 | 4.4 postcode_area | `area_code` | Coverage areas are matched by it |
 | 4.4 eligibility_rule | `value` is jsonb. `operator` can be `unknown` | A rule lists several values (B40, M40). `data_status` is worked out from `operator` |

@@ -118,15 +118,12 @@ def approve(args: argparse.Namespace) -> None:
         print(*store.approve(conn, args.ids, datetime.now().date()), sep="\n")
 
 
-def places(args: argparse.Namespace) -> None:
-    from recheck import places as google
+def photos(args: argparse.Namespace) -> None:
+    from recheck import photos as chosen
 
-    key = os.environ.get("GOOGLE_MAPS_API_KEY", "")
-    if not key:
-        raise ValueError("set GOOGLE_MAPS_API_KEY first")
     _, conn = _database(args)
     with conn:
-        print(*google.match(conn, google.google(key), args.again), sep="\n")
+        print(*chosen.save(conn, chosen.load()), sep="\n")
 
 
 def main() -> None:
@@ -155,7 +152,7 @@ def main() -> None:
         ("review", review, "check and save the assistant's findings from a JSON file"),
         ("ready", ready, "list the finished drafts for a person to check"),
         ("approve", approve, "show drafts in the app as verified. For a person only"),
-        ("places", places, "match places to Google, so the app can show a photo"),
+        ("photos", photos, "save the hand-picked photos of the places"),
     ):
         c = commands.add_parser(name, help=text)
         c.add_argument("--live", action="store_true", help="allow a database that is not on this computer")
@@ -167,8 +164,6 @@ def main() -> None:
             c.add_argument("--limit", type=int, default=10)
         elif name == "review":
             c.add_argument("file", type=Path)
-        elif name == "places":
-            c.add_argument("--again", action="store_true", help="also redo places already matched")
         elif name in ("collect", "approve"):
             c.add_argument("ids", nargs="+" if name == "approve" else "*")
     d = commands.add_parser("demo", help="replay made-up places, no internet needed")
