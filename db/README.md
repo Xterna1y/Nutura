@@ -120,9 +120,9 @@ It only reads, and it is safe on the live database. Without `--env-file` it uses
 
 ## Bring the live database up to date
 
-Live Supabase has every migration up to 0015, since 25 December 2026. It needs the API code from the same version or newer: the first version of the API cannot read it.
+Live Supabase has every migration up to 0016, since 25 December 2026. It needs the API code from the same version or newer: the first version of the API cannot read it.
 
-The last four, for a database that is still on 0011:
+The last five, for a database that is still on 0011:
 
 | File | What it does |
 |---|---|
@@ -130,17 +130,16 @@ The last four, for a database that is still on 0011:
 | `0013_protect_history.sql` | Stops saved answers, results and consents being rewritten, and allows one current result per caregiver |
 | `0014_unknown_stays_unknown.sql` | Changes `subsidy_accepted` from true/false to yes/no/unknown. Old API code cannot read it, so it must go together with the new API code |
 | `0015_fact_checkers.sql` | Renames who checked a fact in `service_fact`, to match the new `recheck` code |
+| `0016_places_to_call.sql` | Lets the app read described drafts from official registers, for "More places nearby to call". Changes no data |
 
 To add migrations to a live database:
 
 1. Back up (next section).
 2. Stop the API.
-3. Run the missing files in number order. Each of these four is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
+3. Run the missing files in number order. Each of these five is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
 4. Start the API from the new code.
 5. Run the check script. It should say that 0012, 0013, 0014 and 0016 seem applied, and show no `PROBLEM`.
 6. Sign in to the app, answer the questions and get results.
-
-`0016_places_to_call.sql` is not on live Supabase yet. It lets the app read drafts from official registers and changes no data. Code from before it still works after it, and until it is applied the app lists no places to call.
 
 Load the seed files only after 0014, never before.
 

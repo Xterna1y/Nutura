@@ -46,6 +46,7 @@ CAREGIVER += ["detection", "concern", "concern_event", "measurement", "fix"]
 TABLES = DIRECTORY + REFERENCE + LOCKED + CAREGIVER
 
 LISTED = "s.availability = 'active' and s.verification_status = 'verified'"
+TO_CALL = "s.availability = 'draft' and s.source_type = 'official_register' and s.description_en <> ''"
 Line = tuple[str, str]
 
 
@@ -112,7 +113,7 @@ def check(conn: Any) -> Iterator[Line]:
     should_see = {
         t: one(
             f"select count(*) from public.{t} x "
-            f"where exists (select 1 from service s where {on} and {LISTED})"
+            f"where exists (select 1 from service s where {on} and ({LISTED} or {TO_CALL}))"
         )
         for t, on in SERVICE_LINK.items()
     }
@@ -124,10 +125,11 @@ def check(conn: Any) -> Iterator[Line]:
     sees = {t: one(f"select count(*) from public.{t}") for t in readable}
     conn.execute("reset role")
     wrong = [f"{t} shows {sees[t]} rows, not {n}" for t, n in should_see.items() if sees.get(t, n) != n]
-    listed = should_see["service"]
+    listed = one(f"select count(*) from service s where {LISTED}")
+    to_call = one(f"select count(*) from service s where {TO_CALL}")
     yield verdict(
         wrong,
-        f"caregivers see only the {listed} active and verified services",
+        f"caregivers see only the {listed} active and verified services and {to_call} places to call",
         "the directory shows wrong rows",
     )
     if not listed:

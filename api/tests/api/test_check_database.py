@@ -36,6 +36,16 @@ def test_a_good_database_has_no_problems(conn):
     assert problems(conn) == []
 
 
+PLACE_TO_CALL = """update service set availability = 'draft', verification_status = 'unverified',
+    last_verified_at = null, source_type = 'official_register'
+    where name_en = (select min(name_en) from service)"""
+
+
+def test_places_to_call_are_expected(conn):
+    conn.execute(PLACE_TO_CALL)
+    assert problems(conn) == []
+
+
 @pytest.mark.parametrize(
     ("sql", "expected"),
     [
@@ -49,6 +59,11 @@ def test_a_good_database_has_no_problems(conn):
         ("revoke select on provider from authenticated", "caregivers cannot read: provider"),
         (
             "update service set availability = 'draft' where name_en = (select min(name_en) from service); "
+            "create policy x on service for select using (true)",
+            "the directory shows wrong rows: service",
+        ),
+        (
+            PLACE_TO_CALL + "; update service set description_en = '' where availability = 'draft'; "
             "create policy x on service for select using (true)",
             "the directory shows wrong rows: service",
         ),
