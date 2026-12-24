@@ -12,6 +12,8 @@ The report wins over the handover, and the handover wins over this code. Please 
 6. **The grab bar rule always fires.** The COCO model cannot recognise grab bars, so every photo with a toilet gives a possible NO_GRAB_BAR concern, even if a bar is there. The caregiver's confirmation is the real check. Be ready for this question in the demo.
 7. **Voice needs a development build.** `expo-speech-recognition` does not run in Expo Go.
 8. **Support contact.** `support_contact.json` uses Talian Kasih 15999. Call it to confirm before the demo.
+9. **Unknown subsidy goes to To check** (Yusri to confirm). For a caregiver who chose "free only", a service that charges and has no stated subsidy used to be excluded. Nobody had said there is no subsidy, so it now goes to To check with a reason to ask. It is excluded only when a source says no. (`filters.py`, MC-07)
+10. **Results always use the newest answers** (Wei Yi to confirm). If `POST /v1/recommendations` names an older profile version, maybe from another device, the API uses the caregiver's newest version and adds the service types it asks for. `profile_version_id` in the response says which version was used. (`recommendations/service.py`)
 
 ## Added to the contracts
 
@@ -24,7 +26,7 @@ The handover's contracts did not cover these, so they were added:
 | `relaxed_distance_km` in the recommendation request | Applies a wider distance only after the caregiver agrees, without changing their answer |
 | `command` in the voice response | Carries "repeat" and "back" |
 | `service.also_provides` | The worked example has one service with two types, but the table had one |
-| `UNKNOWN_CARE`, `UNKNOWN_SCHEDULE` | No reason code covered these unknowns |
+| `UNKNOWN_CARE`, `UNKNOWN_SCHEDULE`, `UNKNOWN_SUBSIDY` | No reason code covered these unknowns |
 | Eligibility operator `unknown` | Marks a rule that exists but is not confirmed |
 | `suggestions.json`, `rooms.json`, `ranking_config.json`, `support_contact.json` | Keep these values in one place |
 
@@ -34,6 +36,6 @@ The handover's contracts did not cover these, so they were added:
 - A question that was not shown is left out of the profile.
 - Scores round .5 up.
 - Dismissing a concern marks results outdated only if it had been confirmed, since nothing else changes a score.
-- Photos are checked in memory and not stored yet, so `media_asset` is empty.
-- Demo phone numbers are made up. Demo services store how many days ago they were checked, so they do not expire before the demo.
+- Photos are checked in memory and not stored yet, so `media_upload` is empty.
+- Demo phone numbers are made up. Demo services store how many days ago they were checked, so they do not expire before the demo. In a database the date is fixed when `seed.sql` is loaded.
 - Klang Valley here means Kuala Lumpur, Petaling, Klang, Gombak, Hulu Langat, Putrajaya and Cyberjaya postcodes.

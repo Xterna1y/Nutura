@@ -218,6 +218,13 @@ def test_loading_demo_services_again_keeps_saved_results(owner, conn):
         assert conn.execute(sql, ids).fetchone() == (1,), table
 
 
+def test_a_new_ranking_version_replaces_the_active_one(scratch):
+    scratch.execute("update ranking_config_version set version_no = version_no + 100")  # as if loaded before
+    load(scratch, "seed_base.sql")
+    found = scratch.execute("select version_no < 100, is_active from ranking_config_version order by 1")
+    assert found.fetchall() == [(False, False), (True, True)]
+
+
 def test_demo_services_do_not_come_back_once_removed(scratch):
     load(scratch, "seed_real.sql")
     scratch.execute("delete from recommendation_run")

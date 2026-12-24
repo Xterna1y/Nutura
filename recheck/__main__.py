@@ -115,7 +115,7 @@ def ready(args: argparse.Namespace) -> None:
 def approve(args: argparse.Namespace) -> None:
     store, conn = _database(args)
     with conn:
-        print(*store.approve(conn, args.ids, datetime.now().date()), sep="\n")
+        print(*store.approve(conn, args.ids, datetime.now().date(), args.delivery), sep="\n")
 
 
 def photos(args: argparse.Namespace) -> None:
@@ -166,6 +166,8 @@ def main() -> None:
             c.add_argument("file", type=Path)
         elif name in ("collect", "approve"):
             c.add_argument("ids", nargs="+" if name == "approve" else "*")
+        if name == "approve":
+            c.add_argument("--delivery", choices=("centre", "home", "both"), help="where the care happens")
     d = commands.add_parser("demo", help="replay made-up places, no internet needed")
     d.set_defaults(go=lambda args: demo.main())
     args = parser.parse_args()

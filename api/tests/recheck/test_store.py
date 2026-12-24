@@ -105,7 +105,12 @@ def test_whole_path_from_draft_to_approved(conn, draft):
     written["facts"] = [fact(x, "nurses on  duty") for x in ("description_en", "nursing_care", "schedule")]
     assert store.review(conn, [written], read) == ["saved RAWANG TEST HOME"]
     assert [r["id"] for r in store.ready(conn)].count(draft) == 1
-    assert store.approve(conn, [draft], date(2026, 12, 24)) == ["approved RAWANG TEST HOME"]
+    # Nobody has said yet whether people go there or it comes to them.
+    assert "--delivery" in store.approve(conn, [draft], date(2026, 12, 24))[0]
+    approved = store.approve(conn, [draft], date(2026, 12, 24), "centre")
+    assert approved == ["approved RAWANG TEST HOME"]
+    mode = conn.execute("select delivery_mode from service where id = %s", [draft]).fetchone()
+    assert mode["delivery_mode"] == "centre"
     row = one(conn, draft)
     assert (row["availability"], row["verification_status"], row["nursing_care"]) == (
         "active",

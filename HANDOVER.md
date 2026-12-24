@@ -2,7 +2,7 @@
 
 Use this file as the starting brief for building the NUTURA codebase, whether a team member or a coding assistant is doing the work. It summarises the decisions already made in the report and the team design playbook. When this file and the report disagree, the report wins. Note the difference here rather than guessing.
 
-Demo date: **[to confirm]**
+Demo date: **Monday 28 December 2026**
 Lecturer's requirement: some functional modules to show. They don't have to be complete, but must work end to end.
 
 ---
@@ -104,8 +104,9 @@ nutura/
   db/
     migrations/               # SQL, numbered
     seed/
-      services.csv
-      seed.sql
+      services.csv            # made-up demo services -> seed.sql
+      services_real.csv       # real services -> seed_real.sql
+      seed_base.sql           # postcodes and ranking config
   app/                        # Expo app
     app.json
     src/
@@ -118,6 +119,8 @@ nutura/
       state/                  # onboarding draft store
   worker/                     # Module B (demo: called synchronously by the API)
     detect.py rules.py
+  recheck/                    # finds services and rechecks the real ones
+  scripts/                    # generates seeds and the contract, checks a database
 ```
 
 Rules:
@@ -361,22 +364,25 @@ The panel shows up to 3 matched reasons, all unmet reasons, then unknown and ask
 
 ## 9. Database
 
-The tables follow Figures 4.1 to 4.5 in `NUTURA_KiHurn_Figures_aligned` (migrations 0007 to 0010), so names in the report and the database match. There are 45 tables: the figures' 42, plus `service_schedule`, `service_coverage_area` and `service_fact`. `docs/schema_vs_diagrams.md` lists every column the database keeps that the figures do not show yet.
+The tables follow Figures 4.1 to 4.5 in `NUTURA_KiHurn_Figures_aligned` (migrations 0007 to 0010), so names in the report and the database match. There are 45 tables: the figures' 42, plus `service_schedule`, `service_coverage_area` and `service_fact`. `docs/schema_vs_diagrams.md` lists every column the database keeps that the figures do not show yet. `db/README.md` explains how to set up, update, back up and check the database.
 
 - **Account and profile (4.2):** `caregiver_account`, `consent_record` (`general | home_media`), `profile_draft`, `care_recipient`, `care_profile_version` (one column per answer; never updated except `is_current`), `profile_need`, `profile_service_type`, `profile_language`. `profile_answers(version_id)` turns a version back into the matching profile the API and engine use.
 - **Directory and reference (4.4):** `provider`, `service` (`availability draft|active|retired`, `delivery_mode`, costs, `wheelchair_access` ...), `service_language`, `service_schedule`, `eligibility_rule`, `service_coverage_area`, `service_fact`, `postcode_area`, `service_category`, `language`, `need_category_map`, and the curator console's `curator`, `service_verification`, `import_batch`, `import_row_error`, `audit_change`.
 - **Recommendations (4.3):** `ranking_config_version`, `recommendation_run`, `recommendation_item` (`service_snapshot`, `score`, `home_boost`), `item_reason`, `reason_code`, `run_concern`, `shortlist_item`, `feedback`.
 - **Home (4.5):** `home_profile`, `room`, `assessment`, `media_upload`, `derived_media`, `detection`, `concern`, `concern_event`, `measurement`, `fix`, `hazard_class`, `hazard_rule`, `hazard_category_map`.
 
-The repositories in `api/app/modules/*/repository.py` give columns the API's names where the two differ (for example `availability as status`), so the API contract, the app and the engine did not change.
+The repositories in `api/app/modules/*/repository.py` give columns the API's names where the two differ (for example `availability as status`), so that move did not change the API contract, the app or the engine. Migration 0014 does: `subsidy_accepted` is now yes, no or unknown everywhere.
 
 Row-level security is on for **every** table:
 - caregivers access only their own rows: `account_id = auth.uid()`, or through the parent row (a room through its home profile, an item through its run);
 - caregivers can read services only where `availability='active'` and `verification_status='verified'`;
+- saved answers, results and consents cannot be rewritten (migration 0013);
 - the curator tables and `service_fact` have no access from the app until the curator role exists;
 - the API queries as the caller, so RLS applies.
 
-**Seed directory.** 20–30 services across at least day care, respite, home care, rehab, memory clinic, NGO support and equipment/home modification. Include:
+**Real services.** `services_real.csv` holds 20 real services. 15 are verified, checked against public pages on 24 December 2026, and 5 are on hold and hidden. `seed_real.sql` loads them into Supabase.
+
+**Demo directory** (`services.csv`, 24 made-up services for tests and memory mode). 20–30 services across at least day care, respite, home care, rehab, memory clinic, NGO support and equipment/home modification. Include:
 - some unknown values (to exercise "To check");
 - one B40-only service (to show exclusion);
 - one per-day fee (to show the non-monthly unit);

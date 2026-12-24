@@ -381,22 +381,27 @@ def ready(conn: Any) -> list[Row]:
     ).fetchall()
 
 
-def approve(conn: Any, ids: list[str], today: date) -> list[str]:
-    """Shows these drafts in the app as verified today. Only for a person to run."""
+def approve(conn: Any, ids: list[str], today: date, delivery: str | None = None) -> list[str]:
+    """Shows these drafts in the app as verified today. Only for a person to run.
+
+    delivery says whether they are a centre, come to the home, or both, if the drafts do not say yet."""
     done = conn.execute(
         """update service set availability = 'active', verification_status = 'verified',
+             delivery_mode = coalesce(%s, delivery_mode),
              last_verified_at = %s::timestamp at time zone 'Asia/Kuala_Lumpur', updated_at = now()
            where id = any(%s::uuid[]) and availability = 'draft' and description_en <> ''
+             and coalesce(%s, delivery_mode) <> 'unknown'
              and exists (select 1 from provider p where p.id = provider_id
                          and coalesce(p.phone, p.whatsapp, p.website) is not null)
              and not st_isempty(location::geometry)
            returning id::text, name_en""",
-        [today, ids],
+        [delivery, today, ids, delivery],
     ).fetchall()
     for r in done:
         _fact(conn, r["id"], "approved", "found", "person", value=today.isoformat())
     missed = set(ids) - {r["id"] for r in done}
     return [f"approved {r['name_en']}" for r in done] + [
-        f"NOT APPROVED {x}: it must be a draft with a description, a contact and a known postcode"
+        f"NOT APPROVED {x}: it must be a draft with a description, a contact, a known postcode "
+        "and a delivery mode (--delivery centre, home or both)"
         for x in sorted(missed)
     ]

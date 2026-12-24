@@ -265,10 +265,12 @@ def main() -> None:
             upsert=True,
             key="postcode",
         ),
+        # Only one version can be active. Older ones stay, because saved results point at them.
+        f"update ranking_config_version set is_active = false where version_no <> {cfg['version']};\n",
         f"insert into ranking_config_version (version_no, weights, params, is_active) values "
         f"({cfg['version']}, {lit(cfg['weights'])}, {lit(cfg['parameters'])}, true)\n"
         "  on conflict (version_no) do update "
-        "set weights = excluded.weights, params = excluded.params;\n",
+        "set weights = excluded.weights, params = excluded.params, is_active = true;\n",
         "commit;\n",
     ]
     write(seed_loader.SEED_DIR / "seed_base.sql", parts, f"{len(places)} postcodes")

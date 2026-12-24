@@ -25,23 +25,23 @@ python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_
 
 ## New places
 
-These commands need migration `0004_drafts.sql`, the Python in `api/.venv` and `RECHECK_DATABASE_URL`. They refuse a
+These commands need a database with migrations up to 0011 or later, the Python in `api/.venv` and `RECHECK_DATABASE_URL`. They refuse a
 database that is not on this computer unless you add `--live`.
 
 | Command | Who | What it does |
 |---|---|---|
-| `drafts` | Engine | Saves places from the registers with `status = 'draft'`, which the app cannot read |
+| `drafts` | Engine | Saves places from the registers with `availability = 'draft'`, which the app cannot read |
 | `todo --need website` | Assistant | Prints places that need a website search |
 | `collect` | Engine | Reads the websites for phones, prices, hours and social pages |
 | `todo --need description` | Assistant | Prints places that need a description, with every fact |
 | `review answers.json` | Engine | Saves the assistant's findings, after checking each quote is really on the page |
 | `ready` | You | Lists finished drafts and anything that needs a look |
-| `approve <id>` | **You** | Shows a draft in the app, verified today |
+| `approve <id>` | **You** | Shows a draft in the app, verified today. Add `--delivery centre`, `home` or `both` if the draft does not say where the care happens |
 | `photos` | Engine | Saves the photos in `db/seed/service_photos.json`. The assistant or a person picks them by hand from the homes' own websites. Leave out a photo if a resident can be recognised or the branch is unclear |
 
 The assistant's instructions are in `REVIEW_TASK.md`. To start, tell a new session: "Follow recheck/REVIEW_TASK.md".
 
-`reviews/` keeps the answers from the first 10 places. Draft ids never change, so the same files can be saved into
+`reviews/` keeps the saved answers, one file for each batch. Draft ids never change, so the same files can be saved into
 another database after `drafts`.
 
 `service_fact` holds the source and quote for each fact. `provider.social_links` holds one page per social site,
