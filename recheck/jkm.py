@@ -23,11 +23,13 @@ def parse(page: str) -> tuple[int, list[dict[str, str | None]]]:
     for row in re.findall(r'(?s)<tr id="pj-\d+">(.*?)</tr>', page):
         name = re.search(r"(?s)<th[^>]*>(.*?)</th>", row)
         address = re.search(r"(?s)<td>(.*?)(?:<a |</td>)", row)
+        kind = re.search(r'(?s)pj-cat__type">(.*?)</span>', row)
         tel = re.search(r'href="tel:([^"]*)', row)
         rows.append(
             {
                 "name": _clean(name.group(1)) if name else "",
                 "address": _clean(address.group(1)) if address else "",
+                "kind": _clean(kind.group(1)) if kind else "",
                 "phone": phone(tel.group(1)) if tel else None,
             }
         )

@@ -6,6 +6,7 @@ browser and no packages beyond Python itself. It never writes to the database or
 ```bash
 python -m recheck demo
 python -m recheck run
+python -m recheck discover
 python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_real_new.csv
 ```
 
@@ -13,6 +14,9 @@ python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_
 - `run` reads every page in `sources.csv`, about 3 seconds apart on each site, and the JKM register. It saves a
   snapshot and a report in `recheck/data/`, which Git ignores. Use `--list` if the list is somewhere else and
   `--only key1,key2` for a few places.
+- `discover` lists elderly care centres on the JKM register that are not in the list, with day centres and names
+  that mention dementia first. It remembers what it has shown and never adds a place. The register does not say who
+  offers dementia care, and it has no home care, clinics, transport or shops.
 - `apply` writes a new list with only the rows you marked `yes` in the `accept` column. It never touches
   `status` or `verification_status`.
 
