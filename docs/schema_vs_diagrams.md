@@ -1,6 +1,6 @@
 # Database and the figures
 
-Since 25 December 2026, Figures 4.1 to 4.5 and 4.8 in `NUTURA_KiHurn_Figures_updated.drawio` match the live database (migrations 0001 to 0015): all 45 tables, every column and type. The older `NUTURA_KiHurn_Figures_aligned.drawio` does not show the additions below, so do not use its pictures of these six figures.
+Since 25 December 2026, Figures 4.1 to 4.5 and 4.8 in `NUTURA_KiHurn_Figures_updated.drawio` match the live database (migrations 0001 to 0016): all 45 tables, every column and type. The older `NUTURA_KiHurn_Figures_aligned.drawio` does not show the additions below, so do not use its pictures of these six figures.
 
 When a migration changes a table or column, update the figure too.
 
@@ -12,7 +12,7 @@ When a migration changes a table or column, update the figure too.
 | 4.1, 4.4 | `service_coverage_area (service_id, area_code)` | The distance rule uses it for services that come to the home. `coverage_radius_km` sits next to it until Yusri picks one |
 | 4.1, 4.4 | `service_fact` | Where each draft's facts came from, with a quote. The app cannot read it |
 | 4.4 service | `also_provides`, `area_name`, `transport`, `nursing_care`, `dementia_trained`, `secure_environment`, `personal_care`, `stages_served`, `subsidy_accepted`, `source_type`, `source_url`, `is_demo` | The engine scores them, or the drafts and seed files need them. `subsidy_accepted` is yes, no or unknown since 0014 |
-| 4.4 service | `availability` also allows `draft` | 163 places found in registers wait as drafts. Figure 4.8 now has a Draft state: approving a draft makes it Verified, and rejecting it makes it Retired. Since 0016 the app also lists drafts from an official register as places to call, not verified, so the figure's "hidden from caregivers" needs changing |
+| 4.4 service | `availability` also allows `draft` | 163 places found in registers wait as drafts. Figure 4.8 now has a Draft state: approving a draft makes it Verified, and rejecting it makes it Retired. Since 0016 the app lists drafts from an official register as places to call, not verified |
 | 4.4 service | `photos` | Addresses of hand-picked pictures on the provider's own website. The app shows them with a credit |
 | 4.4 provider | `whatsapp`, `social_links` | Contact details and links shown in the app |
 | 4.4 postcode_area | `area_code` | Coverage areas are matched by it |
