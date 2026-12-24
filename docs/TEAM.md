@@ -7,7 +7,7 @@ Search the code for `TODO(` to find the marked places.
 |---|---|---|
 | Thomas (Mok Tien Yuen) | `app/src/screens`, `components`, `i18n` | Apply the Figma colours in `theme.ts`. Build `VoiceButton` (steps are in the file). Read aloud with `expo-speech`. Have the BM text checked by a fluent speaker. |
 | Yusri | `api/app/domain` | Check the engine against the report, starting with questions 1 to 5 and 9 in `DECISIONS.md`. Add more phrases for the voice mapper in `contracts/codes/options.json`. |
-| Ki Hurn | `db` (start with `db/README.md`), `api/app/modules` | Run migrations 0012 to 0015 on the live database together with the new API code. Approve more of the 163 draft services. Check the 15 verified services again before 24 June 2027. |
+| Ki Hurn | `db` (start with `db/README.md`), `api/app/modules` | Approve more of the 163 draft services. Check the 15 verified services again before 24 June 2027. |
 | Wei Yi | `contracts`, `.github/workflows/ci.yml`, `app/src/api` | Protect `main` on GitHub and confirm CI passes. Confirm question 10 in `DECISIONS.md`. Write the demo script and test plan. Choose the demo account. |
 | Reo | `worker`, `api/app/modules/home`, `app/src/screens/SafetyCheck.tsx` | Try `CV_BACKEND=yolo` on real photos. Add the blur and brightness check. Upload photos to a private bucket. Keep the product backlog. |
 

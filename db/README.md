@@ -120,7 +120,9 @@ It only reads, and it is safe on the live database. Without `--env-file` it uses
 
 ## Bring the live database up to date
 
-Live Supabase has 0001 to 0011. Waiting:
+Live Supabase has every migration up to 0015, since 25 December 2026. It needs the API code from the same version or newer: the first version of the API cannot read it.
+
+The last four, for a database that is still on 0011:
 
 | File | What it does |
 |---|---|
@@ -129,16 +131,18 @@ Live Supabase has 0001 to 0011. Waiting:
 | `0014_unknown_stays_unknown.sql` | Changes `subsidy_accepted` from true/false to yes/no/unknown. Old API code cannot read it, so it must go together with the new API code |
 | `0015_fact_checkers.sql` | Renames who checked a fact in `service_fact`, to match the new `recheck` code |
 
+To add migrations to a live database:
+
 1. Back up (next section).
 2. Stop the API.
-3. Run 0012, 0013, 0014 and 0015, in that order. Each one is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
+3. Run the missing files in number order. Each of these four is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
 4. Start the API from the new code.
 5. Run the check script. It should say that 0012, 0013 and 0014 seem applied, and show no `PROBLEM`.
 6. Sign in to the app, answer the questions and get results.
 
-If you load the seed files again, do it after 0014, never before.
+Load the seed files only after 0014, never before.
 
-After 0014, all 163 drafts have an unknown delivery mode, because no source said whether they are centres or come to the home. State it when you approve one (see "Approve a draft").
+Since 0014, all 163 drafts have an unknown delivery mode, because no source said whether they are centres or come to the home. State it when you approve one (see "Approve a draft").
 
 ## Back up and restore
 

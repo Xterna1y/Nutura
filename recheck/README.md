@@ -25,7 +25,7 @@ python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_
 
 ## New places
 
-These commands need a database with migrations up to 0011 or later, the Python in `api/.venv` and `RECHECK_DATABASE_URL`. They refuse a
+These commands need a database with migrations up to 0015, the Python in `api/.venv` and `RECHECK_DATABASE_URL`. They refuse a
 database that is not on this computer unless you add `--live`.
 
 | Command | Who | What it does |
