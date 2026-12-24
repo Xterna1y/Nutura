@@ -125,7 +125,9 @@ class PostgresRuns:
             """select r.id::text, r.status, r.profile_version_id::text, c.version_no as config_version,
                  r.algorithm_version, r.approved_categories, r.relaxation, r.suggested_categories
                from recommendation_run r join ranking_config_version c on c.id = r.config_version_id
-               where r.account_id = %s order by r.created_at desc, r.id desc limit 1""",
+               where r.account_id = %s
+               -- created_at is when the request started, so a request that waited can look older.
+               order by (r.status = 'current') desc, r.created_at desc, r.id desc limit 1""",
             [self.user_id],
         ).fetchone()
         if run is None:

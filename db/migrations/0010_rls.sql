@@ -1,6 +1,6 @@
 -- Every access rule, after 0009. Replaces the rules from 0002, 0003 and 0005, which 0009 removed.
 -- The API runs each request as the signed-in caregiver (role "authenticated"), so these apply to it too.
--- Safe to run again.
+-- Safe to run again, but then run 0013_protect_history.sql again too, because this resets its rules.
 
 begin;
 

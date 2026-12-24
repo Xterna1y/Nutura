@@ -12,7 +12,7 @@ from functools import lru_cache
 from typing import Annotated, Any
 
 import psycopg
-from fastapi import Depends
+from fastapi import Depends, Request
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
@@ -61,7 +61,7 @@ def get_pool() -> ConnectionPool:
     )
 
 
-def get_session(user: CurrentUser) -> Iterator[Session]:
+def get_session(user: CurrentUser, request: Request) -> Iterator[Session]:
     if get_settings().data_mode == "memory":
         yield Session(user.id, None, _store)
         return
@@ -70,6 +70,10 @@ def get_session(user: CurrentUser) -> Iterator[Session]:
         conn.execute("select set_config('request.jwt.claims', %s, true)", [json.dumps(user.claims)])
         conn.execute("set local role authenticated")
         conn.execute("insert into caregiver_account (id) values (%s) on conflict do nothing", [user.id])
+        if request.method != "GET":
+            # One change at a time per caregiver, so two devices cannot save over each other. The second
+            # waits here and then sees everything the first one saved.
+            conn.execute("select 1 from caregiver_account where id = %s for no key update", [user.id])
         yield Session(user.id, conn, _store)
 
 

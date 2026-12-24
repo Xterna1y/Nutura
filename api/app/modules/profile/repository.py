@@ -12,6 +12,7 @@ from app.core.db import MemoryStore, Row, Session
 class ProfileRepository(Protocol):
     def add_version(self, profile: dict[str, Any]) -> Row: ...
     def get_version(self, version_id: str) -> Row | None: ...
+    def current_version(self) -> Row | None: ...
     def set_consent(self, purpose: str, notice_version: str, granted: bool) -> Row | None: ...
     def has_consent(self, purpose: str) -> bool: ...
 
@@ -38,6 +39,10 @@ class MemoryProfiles:
         row = self.store.profiles.get(version_id)
         return row if row and row["user_id"] == self.user_id else None
 
+    def current_version(self) -> Row | None:
+        mine = (p for p in self.store.profiles.values() if p["user_id"] == self.user_id)
+        return next((p for p in mine if p["is_current"]), None)
+
     def set_consent(self, purpose: str, notice_version: str, granted: bool) -> Row | None:
         key, now = (self.user_id, purpose), datetime.now(UTC)
         if granted:
@@ -60,6 +65,11 @@ class MemoryProfiles:
 _TO_DB = {"home_photo": "home_media"}
 _CONSENT = """case consent_type when 'home_media' then 'home_photo' else consent_type end as purpose,
               policy_version as notice_version, given_at as granted_at, withdrawn_at"""
+
+
+_VERSION = """select v.id::text, v.version_no, profile_answers(v.id) as matching_profile, v.is_current
+              from care_profile_version v join care_recipient r on r.id = v.care_recipient_id
+              where r.account_id = %s """
 
 
 class PostgresProfiles:
@@ -89,18 +99,16 @@ class PostgresProfiles:
         ).fetchone()
 
     def get_version(self, version_id: str) -> Row | None:
-        return self.conn.execute(
-            """select v.id::text, v.version_no, profile_answers(v.id) as matching_profile, v.is_current
-               from care_profile_version v join care_recipient r on r.id = v.care_recipient_id
-               where v.id = %s and r.account_id = %s""",
-            [version_id, self.user_id],
-        ).fetchone()
+        return self.conn.execute(_VERSION + "and v.id = %s", [self.user_id, version_id]).fetchone()
+
+    def current_version(self) -> Row | None:
+        return self.conn.execute(_VERSION + "and v.is_current", [self.user_id]).fetchone()
 
     def set_consent(self, purpose: str, notice_version: str, granted: bool) -> Row | None:
         kind = _TO_DB.get(purpose, purpose)
         # Withdraw first, so each grant is its own row and the history is kept.
         withdrawn = self.conn.execute(
-            f"""update consent_record set withdrawn_at = now()
+            f"""update consent_record set withdrawn_at = clock_timestamp()
                 where account_id = %s and consent_type = %s and withdrawn_at is null
                 returning {_CONSENT}""",
             [self.user_id, kind],

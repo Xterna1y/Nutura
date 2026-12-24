@@ -31,9 +31,19 @@ def to_out(run: Row) -> RunOut:
 
 
 def create_run(session: Session, body: RecommendationIn) -> RunOut:
-    version = profile_repository(session).get_version(str(body.profile_version_id))
+    profiles = profile_repository(session)
+    version = profiles.get_version(str(body.profile_version_id))
     if version is None:
         raise not_found("Profile version")
+    newest = profiles.current_version()
+    if newest and newest["id"] != version["id"]:
+        # Answers were saved since, maybe on another device. Results always use the newest ones, with the
+        # service types those answers ask for.
+        version = newest
+        sought = newest["matching_profile"]["categories_sought"]
+        body = body.model_copy(
+            update={"approved_categories": list(dict.fromkeys([*body.approved_categories, *sought]))}
+        )
     profile = MatchingProfile.model_validate(version["matching_profile"])
     if missing := set(profile.categories_sought) - set(body.approved_categories):
         raise AppError(

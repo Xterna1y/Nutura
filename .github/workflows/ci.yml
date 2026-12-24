@@ -34,7 +34,7 @@ jobs:
         working-directory: api
       - name: Prepare the test database
         run: |
-          for f in db/local/supabase_shim.sql db/migrations/*.sql db/seed/seed.sql; do
+          for f in db/local/supabase_shim.sql db/migrations/*.sql db/seed/seed_base.sql db/seed/seed.sql; do
             psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$f"
           done
       - run: pytest -q
