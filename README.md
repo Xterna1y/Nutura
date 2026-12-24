@@ -67,7 +67,7 @@ Commit the files these write. CI fails if they are out of date.
 
 ## Connect Supabase
 
-1. Create a project. In the SQL Editor, run `db/migrations/0001_schema.sql`, then `0002_rls.sql`, `0003_show_unverified.sql` and `db/seed/seed.sql`. For the real services, run `db/seed/seed_real.sql` last. Never run `db/local/supabase_shim.sql` there.
+1. Create a project. In the SQL Editor, run `db/migrations/0001_schema.sql`, then `0002_rls.sql`, `0003_show_unverified.sql`, `0004_drafts.sql` and `db/seed/seed.sql`. For the real services, run `db/seed/seed_real.sql` last. Never run `db/local/supabase_shim.sql` there.
 2. In the Auth email templates, put `{{ .Token }}` in the message so the email shows a code instead of a link.
 3. In `api/.env`, set `DATA_MODE=postgres`, `AUTH_MODE=supabase`, `DATABASE_URL` and `SUPABASE_URL`.
 4. In `app/.env`, set `EXPO_PUBLIC_AUTH_MODE=supabase`, the project URL and the publishable key.

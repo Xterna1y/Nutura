@@ -1,6 +1,8 @@
-"""python -m recheck run | apply | discover | demo"""
+"""python -m recheck run | apply | discover | drafts | collect | todo | review | ready | approve | demo"""
 
 import argparse
+import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -49,12 +51,71 @@ def find_new(args: argparse.Namespace) -> None:
     )
     folder = args.data / "leads"
     seen = discover.load_seen(folder / "seen.json")
-    register = jkm.read()
+    register = discover.read()
     if register is None:
-        raise ValueError("the JKM register could not be read in full, so nothing was compared or saved")
+        raise ValueError("a register could not be read in full, so nothing was compared or saved")
     found = discover.leads(register, services, sources, seen, now.date())
     print(discover.markdown(found, len(register), not seen, now.date()))
     print("Full list:", discover.save(register, found, seen, folder, now), sep="\n  ")
+
+
+def _database(args: argparse.Namespace):
+    from recheck import store  # here, so the commands above work without psycopg
+
+    url = os.environ.get("RECHECK_DATABASE_URL", "")
+    if not url:
+        raise ValueError("set RECHECK_DATABASE_URL first")
+    return store, store.connect(url, args.live)
+
+
+def add_drafts(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    register = discover.read()
+    if register is None:
+        raise ValueError("a register could not be read in full, so nothing was saved")
+    services, sources = engine.load_services(args.list), engine.load_sources()
+    found = discover.leads(register, services, sources, {}, datetime.now().date())
+    with conn:
+        print(f"{store.add_drafts(conn, found)} new drafts, {len(found)} places on the registers")
+
+
+def collect(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    with conn:
+        print(*store.collect(conn, args.ids or None), sep="\n")
+
+
+def todo(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    with conn:
+        print(json.dumps(store.todo(conn, args.need, args.limit), indent=1, ensure_ascii=False))
+
+
+def review(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    with conn:
+        lines = store.review(conn, json.loads(args.file.read_text(encoding="utf-8")))
+    print(*lines, sep="\n")
+    if any(x.startswith("NOT") for x in lines):
+        sys.exit(1)
+
+
+def ready(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    with conn:
+        rows = store.ready(conn)
+    for r in rows:
+        print(f"\n{r['name_en']}  [{r['id']}]\n  {r['category_code']}, {r['address']}, {r['phone']}")
+        print(f"  {r['description_en']}\n  {r['website'] or 'no website'}", *r["social_links"].values())
+        for x in r["look"]:
+            print(f"  look: {x['field']} {x['outcome']}: {x['value']}")
+    print(f"\n{len(rows)} drafts are ready for you to check")
+
+
+def approve(args: argparse.Namespace) -> None:
+    store, conn = _database(args)
+    with conn:
+        print(*store.approve(conn, args.ids, datetime.now().date()), sep="\n")
 
 
 def main() -> None:
@@ -76,6 +137,26 @@ def main() -> None:
     n.add_argument("--sources", type=Path, default=engine.SOURCES)
     n.add_argument("--data", type=Path, default=DATA)
     n.set_defaults(go=find_new)
+    for name, go, text in (
+        ("drafts", add_drafts, "save places from the registers in the database as hidden drafts"),
+        ("collect", collect, "read the drafts' websites and save facts and social links"),
+        ("todo", todo, "print the places the assistant should work on, as JSON"),
+        ("review", review, "check and save the assistant's findings from a JSON file"),
+        ("ready", ready, "list the finished drafts for a person to check"),
+        ("approve", approve, "show drafts in the app as verified. For a person only"),
+    ):
+        c = commands.add_parser(name, help=text)
+        c.add_argument("--live", action="store_true", help="allow a database that is not on this computer")
+        c.set_defaults(go=go)
+        if name == "drafts":
+            c.add_argument("--list", type=Path, default=ROOT / "db/seed/services_real.csv")
+        elif name == "todo":
+            c.add_argument("--need", choices=("website", "description"), required=True)
+            c.add_argument("--limit", type=int, default=10)
+        elif name == "review":
+            c.add_argument("file", type=Path)
+        elif name in ("collect", "approve"):
+            c.add_argument("ids", nargs="+" if name == "approve" else "*")
     d = commands.add_parser("demo", help="replay made-up places, no internet needed")
     d.set_defaults(go=lambda args: demo.main())
     args = parser.parse_args()

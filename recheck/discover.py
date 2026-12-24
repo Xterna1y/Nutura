@@ -1,16 +1,24 @@
-"""Finds registered care centres that are not in the list. It reports leads and never adds a place."""
+"""Finds registered care places that are not in the list. It reports leads and never adds a place."""
 
 import csv
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 
-from recheck import extract, jkm
+from recheck import extract, jkm, moh
 from recheck.engine import Source
 
-COLUMNS = ("why_first", "new", "name", "address", "phone", "kind", "note", "first_seen")
+COLUMNS = ("why_first", "new", "name", "address", "phone", "kind", "register", "note", "first_seen")
+REGISTERS = {
+    "JKM elderly": jkm.URL,
+    "JKM mixed": jkm.URL,
+    "MOH nursing home": moh.PAGE,
+}
+# The mixed register also holds orphanages and special needs centres. Unclear names are kept.
+_CHILDREN = re.compile(r"anak yatim|kanak|kids|child|autis|orphan|asnaf|tahfiz|taska|montessori|baby", re.I)
 _DEMENTIA = re.compile(r"dementia|alzheimer|memory|memori|ingatan|nyanyuk", re.I)
 
 Row = dict[str, str | None]
@@ -23,9 +31,14 @@ class Lead:
     phone: str
     kind: str
     why_first: str
+    register: str
     note: str
     first_seen: str
     new: bool
+
+    @property
+    def id(self) -> str:
+        return _id({"name": self.name, "address": self.address})
 
 
 def _id(row: Row) -> str:
@@ -43,9 +56,28 @@ def _plot(row: Row) -> set[tuple[str, str]]:
     return {(p, n) for p in postcodes for n in re.findall(r"\b\d{4,}\b", address) if n != p}
 
 
+def read() -> list[Row] | None:
+    """Every register, or None if any of them could not be read in full."""
+    with ThreadPoolExecutor(2) as pool:
+        nursing = pool.submit(moh.read)
+        elderly, mixed = jkm.read(), jkm.read(jkm.MIXED)  # one site, so one at a time
+        homes = nursing.result()
+    if elderly is None or mixed is None or homes is None:
+        return None
+    mixed = [r for r in mixed if not _CHILDREN.search(r["name"] or "")]
+    named = {"JKM elderly": elderly, "MOH nursing home": homes, "JKM mixed": mixed}
+    return [{**row, "register": name} for name, rows in named.items() for row in rows]
+
+
+def _same_place(row: Row) -> tuple[str, str]:
+    postcodes = re.findall(r"\b\d{5}\b(?=[^\d]*$)", row["address"] or "")
+    return (row["name"] or "").casefold(), "".join(postcodes)
+
+
 def _why_first(row: Row) -> str:
     reasons = ["name mentions dementia"] if _DEMENTIA.search(row["name"] or "") else []
-    if (row["kind"] or "").casefold() == "harian":
+    # A day centre on the mixed register is usually for children.
+    if (row["kind"] or "").casefold() == "harian" and row.get("register") != "JKM mixed":
         reasons.append("day centre")
     return ", ".join(reasons)
 
@@ -64,10 +96,13 @@ def leads(
         if s.jkm_name and k in services
     ]
     known = {_id(row) for _, row in listed if row}
+    first_register: dict[tuple[str, str], str | None] = {}
     out = []
     for row in {_id(r): r for r in register}.values():
         if _id(row) in known:
             continue
+        if first_register.setdefault(_same_place(row), row.get("register")) != row.get("register"):
+            continue  # the same name and postcode on a second register
         same_phone = [s for s in services.values() if row["phone"] in _numbers(s)]
         if any(s["postcode"] and s["postcode"] in (row["address"] or "") for s in same_phone):
             continue  # same number and same postcode is the place we already have
@@ -77,6 +112,8 @@ def leads(
             note = f"same lot and postcode as {same_plot[0]}, probably the same place"
         elif same_phone:
             note = f"same phone as {same_phone[0]['name_en']}, maybe another branch"
+        if row.get("register") == "JKM mixed":
+            note = "; ".join(x for x in (note, "mixed register, so it may not be for older people") if x)
         out.append(
             Lead(
                 name=row["name"] or "",
@@ -86,6 +123,7 @@ def leads(
                     (row["kind"] or "").casefold(), "unknown"
                 ),
                 why_first=_why_first(row),
+                register=row.get("register") or "JKM elderly",
                 note=note,
                 first_seen=seen.get(_id(row), today.isoformat()),
                 new=_id(row) not in seen,
@@ -116,10 +154,10 @@ def markdown(found: list[Lead], total: int, first_run: bool, today: date) -> str
     lines = [
         f"# Places not in your list, {today}",
         "",
-        f"The JKM register has {total} elderly care centres in Selangor and Kuala Lumpur.",
+        f"The JKM and Health Ministry registers have {total} places to look at in Selangor and Kuala Lumpur.",
         f"{len(found)} are not in your list. "
         + ("This is the first run." if first_run else f"{len(new)} are new since the last run."),
-        "Nothing was added. Being registered does not mean a centre offers dementia care.",
+        "Nothing was added. Being registered does not mean a place offers dementia care.",
         "",
         "## Look at these first",
         "",
@@ -135,5 +173,5 @@ def markdown(found: list[Lead], total: int, first_run: bool, today: date) -> str
     lines += [line(x) for x in first] or ["None."]
     if not first_run:
         others = [x for x in new if not x.why_first]
-        lines += ["", "## Other new centres", ""] + ([line(x) for x in others] or ["None."])
+        lines += ["", "## Other new places", ""] + ([line(x) for x in others] or ["None."])
     return "\n".join(lines) + "\n"

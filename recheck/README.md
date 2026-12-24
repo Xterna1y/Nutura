@@ -1,7 +1,9 @@
 # Recheck
 
-Reads the public pages of the real care services again and reports what changed. It uses rules only: no LLM, no
-browser and no packages beyond Python itself. It never writes to the database or to `services_real.csv`.
+Two jobs. It uses rules only: no LLM and no browser.
+
+1. **Recheck** the places in `services_real.csv` and report what changed. It never edits that file.
+2. **Find** new places and keep them in the database as hidden drafts. See "New places" below.
 
 ```bash
 python -m recheck demo
@@ -14,11 +16,35 @@ python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_
 - `run` reads every page in `sources.csv`, about 3 seconds apart on each site, and the JKM register. It saves a
   snapshot and a report in `recheck/data/`, which Git ignores. Use `--list` if the list is somewhere else and
   `--only key1,key2` for a few places.
-- `discover` lists elderly care centres on the JKM register that are not in the list, with day centres and names
-  that mention dementia first. It remembers what it has shown and never adds a place. The register does not say who
-  offers dementia care, and it has no home care, clinics, transport or shops.
+- `discover` lists places on the registers that are not in the list, with day centres and names that mention dementia
+  first. It remembers what it has shown and never adds a place. It reads the JKM elderly and mixed care centres and
+  the Health Ministry's licensed nursing homes. They do not say who offers dementia care, and they have no home care,
+  clinics, transport or shops.
 - `apply` writes a new list with only the rows you marked `yes` in the `accept` column. It never touches
   `status` or `verification_status`.
+
+## New places
+
+These commands need migration `0004_drafts.sql`, the Python in `api/.venv` and `RECHECK_DATABASE_URL`. They refuse a
+database that is not on this computer unless you add `--live`.
+
+| Command | Who | What it does |
+|---|---|---|
+| `drafts` | Engine | Saves places from the registers with `status = 'draft'`, which the app cannot read |
+| `todo --need website` | Assistant | Prints places that need a website search |
+| `collect` | Engine | Reads the websites for phones, prices, hours and social pages |
+| `todo --need description` | Assistant | Prints places that need a description, with every fact |
+| `review answers.json` | Engine | Saves the assistant's findings, after checking each quote is really on the page |
+| `ready` | You | Lists finished drafts and anything that needs a look |
+| `approve <id>` | **You** | Shows a draft in the app, verified today |
+
+The assistant's instructions are in `REVIEW_TASK.md`. To start, tell a new session: "Follow recheck/REVIEW_TASK.md".
+
+`reviews/` keeps the answers from the first 10 places. Draft ids never change, so the same files can be saved into
+another database after `drafts`.
+
+`service_fact` holds the source and quote for each fact. `provider.social_links` holds one page per social site,
+found on the provider's own website. The pages themselves are never read, because those sites disallow it.
 
 ## What the results mean
 
@@ -30,7 +56,7 @@ python -m recheck apply recheck/data/reports/<run>_changes.csv db/seed/services_
 | Likely closed | The page says so, or 3 failed checks on different days over at least 14 days with no other sign |
 
 A check that robots.txt or the site refused counts as "not checked", never as a failure.
-The app only shows services that are `active` and `verified`, so `stale` hides a place as much as `retired` does.
+The app hides `draft`, `retired` and `stale` places. It shows `unverified` ones under "To check".
 That is why "Unsure" stays in the report.
 
 ## Keeping sources.csv up to date

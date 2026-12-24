@@ -5,6 +5,7 @@ import html
 import re
 from datetime import date
 from typing import Any
+from urllib.parse import parse_qs, urldefrag, urljoin, urlparse
 
 # Raise this when a rule below changes, so old snapshots are not mistaken for changed pages.
 RULES_VERSION = 1
@@ -108,3 +109,93 @@ def _is_date(text: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+SOCIAL = {
+    "facebook.com": "facebook",
+    "fb.com": "facebook",
+    "instagram.com": "instagram",
+    "tiktok.com": "tiktok",
+    "youtube.com": "youtube",
+    "linkedin.com": "linkedin",
+    "twitter.com": "x",
+    "x.com": "x",
+}
+# Share buttons, tracking and single posts, not somebody's page.
+_NOT_A_PAGE = {"", "sharer", "sharer.php", "share", "share.php", "dialog", "plugins", "tr", "intent", "home"}
+_NOT_A_PAGE |= {
+    "p",
+    "reel",
+    "watch",
+    "embed",
+    "sharearticle",
+    "events",
+    "hashtag",
+    "photo",
+    "photo.php",
+    "login",
+}
+_USEFUL = (
+    "contact",
+    "hubungi",
+    "price",
+    "pricing",
+    "rate",
+    "harga",
+    "dementia",
+    "service",
+    "about",
+    "tentang",
+)
+
+
+def social_page(url: str) -> tuple[str, str] | None:
+    """(site, tidy address) if this is a social media page of its own, or None."""
+    u = urlparse(html.unescape(url).strip())
+    host = u.netloc.lower()
+    for start in ("www.", "m.", "web.", "ms-my.", "en-gb."):
+        host = host.removeprefix(start)
+    parts = [x for x in u.path.split("/") if x]
+    if host not in SOCIAL or (parts[0].lower() if parts else "") in _NOT_A_PAGE:
+        return None
+    if parts[0] == "profile.php":
+        number = parse_qs(u.query).get("id")
+        return (SOCIAL[host], f"https://www.{host}/profile.php?id={number[0]}") if number else None
+    keep = 3 if parts[0] in ("people", "pages", "p") else 2 if parts[0] in ("company", "channel", "in") else 1
+    if parts[0] == "in":
+        return None  # a person's own profile
+    return SOCIAL[host], f"https://www.{host}/{'/'.join(parts[:keep])}"
+
+
+def _links(page: str) -> list[str]:
+    return [html.unescape(x) for x in re.findall(r"href=[\"']([^\"']+)", page, re.I)]
+
+
+def social(page: str) -> dict[str, list[str]]:
+    out: dict[str, set[str]] = {}
+    for found in filter(None, map(social_page, _links(page))):
+        out.setdefault(found[0], set()).add(found[1])
+    return {k: sorted(v) for k, v in sorted(out.items())}
+
+
+def useful_pages(page: str, url: str, most: int = 4) -> list[str]:
+    """Pages on the same site that are likely to hold contacts, prices or services."""
+
+    def bare(address: str) -> str:
+        u = urlparse(address)
+        return u.netloc.lower().removeprefix("www.") + u.path.rstrip("/")
+
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    links = {bare(x): x for x in reversed([urldefrag(urljoin(url, x)).url for x in _links(page)])}
+    ranked = []
+    for short, link in links.items():
+        u = urlparse(link)
+        path = u.path.lower()
+        rank = next((i for i, w in enumerate(_USEFUL) if re.search(rf"(?:^|[/_-]){w}", path)), None)
+        same_site = (
+            u.scheme in ("http", "https") and short.startswith(host) and u.netloc.lower().endswith(host)
+        )
+        if same_site and rank is not None and short != bare(url):
+            if not re.search(r"\.(?:pdf|jpe?g|png|css|js|xml|webp|svg|ico|zip)$|wp-|/feed", path):
+                ranked.append((rank, len(path), link))
+    return [link for *_, link in sorted(ranked)[:most]]

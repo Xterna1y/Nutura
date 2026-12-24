@@ -167,7 +167,7 @@ def test_row_level_security_in_the_database(sign_in, example):
             "select relname, relrowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace "
             "where nspname = 'public' and relkind = 'r' and relname <> 'spatial_ref_sys'"
         ).fetchall()
-        assert len(tables) == 21 and all(on for _, on in tables)
+        assert len(tables) == 22 and all(on for _, on in tables)
 
         def become(user):
             conn.execute("reset role")

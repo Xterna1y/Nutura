@@ -1,4 +1,4 @@
-"""Reads the public JKM register of elderly care centres for Selangor (35) and Kuala Lumpur (26)."""
+"""Reads the public JKM register of care centres for Selangor (35) and Kuala Lumpur (26)."""
 
 import html
 import re
@@ -8,6 +8,7 @@ from recheck.fetch import Site
 
 URL = "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri"
 STATES = ("35", "26")
+ELDERLY, MIXED = "Kat_2", "Kat_4"
 
 
 def _clean(fragment: str) -> str:
@@ -36,14 +37,14 @@ def parse(page: str) -> tuple[int, list[dict[str, str | None]]]:
     return int(total.group(1).replace(",", "")), rows
 
 
-def read() -> list[dict[str, str | None]] | None:
+def read(category: str = ELDERLY) -> list[dict[str, str | None]] | None:
     """Every row, or None if any part could not be read. A partial register cannot show an absence."""
     site = Site(URL)
     out: list[dict[str, str | None]] = []
     for state in STATES:
         start, total = 0, 1
         while start < total:
-            page = site.read(f"{URL}?negeri={state}&kategori=Kat_2&start={start}")
+            page = site.read(f"{URL}?negeri={state}&kategori={category}&start={start}")
             if page.outcome != "ok":
                 return None
             try:

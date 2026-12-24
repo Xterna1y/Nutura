@@ -367,8 +367,9 @@ Tables:
   - `consent_record (user_id, purpose general|home_photo, notice_version, granted_at, withdrawn_at)`
   - `profile_version (id, user_id, version_no, schema_version, matching_profile jsonb, is_current, created_at)`: never updated except `is_current`
 - **Directory:**
-  - `provider (id, name, phone, whatsapp, website)`
-  - `service (id, provider_id, category_code, name_en, name_ms, description_en, location geography(point), home_based bool, step_free yes|no|unknown, transport yes|no|unknown, nursing_care, dementia_trained, secure_environment, personal_care (yes|no|unknown), stages_served text[] or null, status active|retired, verification_status unverified|verified|stale, last_verified_at, source_type, source_url, is_demo bool)`
+  - `provider (id, name, phone, whatsapp, website, social_links jsonb)`
+  - `service (id, provider_id, category_code, name_en, name_ms, description_en, address, location geography(point), home_based bool, step_free yes|no|unknown, transport yes|no|unknown, nursing_care, dementia_trained, secure_environment, personal_care (yes|no|unknown), stages_served text[] or null, status draft|active|retired, verification_status unverified|verified|stale, last_verified_at, source_type, source_url, is_demo bool)`
+  - `service_fact (service_id, field, value, source_url, quote, outcome, checked_by, checked_at)`: where each fact came from. Internal, the app cannot read it
   - `service_language (service_id, language_code)`
   - `service_schedule (service_id, slot_code)`
   - `service_cost (service_id, amount_min, amount_max, unit per_month|per_day|per_session|per_item|free|unknown, subsidy_accepted)`
