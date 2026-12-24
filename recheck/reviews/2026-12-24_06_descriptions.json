@@ -1,0 +1,321 @@
+[
+ {
+  "id": "557a1e28-779a-5353-aa6e-7a8e3eedde59",
+  "description_en": "A care centre for older people in Taman Setapak Indah, Kuala Lumpur, set up by doctors. A news report says it covers medical care, mental care, physiotherapy and basic caregiving.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://malaysia.news.yahoo.com/doctors-team-open-full-fledge-024726812.html",
+    "quote": "medical care, mental care, physiotherapy and basic caregiving needs"
+   }
+  ]
+ },
+ {
+  "id": "6eb03d5d-2def-51ed-86f8-3f4ee48bd546",
+  "description_en": "An assisted living and recovery centre in a hotel block on Jalan Tun Razak, Kuala Lumpur. It offers care after surgery or stroke, dementia care, senior day care and short stays, with nurses on duty all day and night.",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE",
+   "REHAB"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://reuliving.com/",
+    "quote": "Dementia care is also available"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://reuliving.com/products/daycare/",
+    "quote": "Senior Daycare from RM3,000 per month"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, REHAB",
+    "source_url": "https://reuliving.com/",
+    "quote": "Short-term care offerings; staycation and daycare"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://reuliving.com/products/assisted-living/",
+    "quote": "Registered nurses and specialized caregivers providing 24/7 oversight"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://reuliving.com/products/assisted-living/",
+    "quote": "grooming, feeding, and toileting"
+   }
+  ]
+ },
+ {
+  "id": "1b433959-e6e8-537e-859a-5cfc3b7ca9ec",
+  "description_en": "A nursing care centre in USJ Sentral, Subang Jaya. It offers long stays, short respite stays and day care, with nurses on duty 24 hours and daily physiotherapy. The building has ramps, lifts and handrails.",
+  "also_provides": [
+   "RESPITE",
+   "DAY_CARE"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "step_free": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "http://www.nursingsynergy.com.my/services.php",
+    "quote": "short term (respite care) and day care"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, DAY_CARE",
+    "source_url": "http://www.nursingsynergy.com.my/services.php",
+    "quote": "short term (respite care) and day care"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "http://www.nursingsynergy.com.my/services.php",
+    "quote": "24 hours excellent nursing care is provided by trained nurses"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "http://www.nursingsynergy.com.my/services.php",
+    "quote": "dressing, feeding, personal hygiene"
+   },
+   {
+    "field": "step_free",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "http://www.nursingsynergy.com.my/services.php",
+    "quote": "ramp, lift facilities, hand railing"
+   }
+  ]
+ },
+ {
+  "id": "655fac5b-8655-5078-a643-9d6e46477ea3",
+  "description_en": "An assisted living home for up to 34 older people in SS2, Petaling Jaya. Staff help with eating, bathing, dressing and medicines day and night. It says a structured routine can suit residents with memory problems.",
+  "personal_care": "yes",
+  "step_free": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.tlcare.com.my/",
+    "quote": "especially those suffering with memory impairment"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.tlcare.com.my/",
+    "quote": "Assistance with eating, toileting, bathing, dressing"
+   },
+   {
+    "field": "step_free",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.tlcare.com.my/",
+    "quote": "Designed with easy wheelchair access"
+   }
+  ]
+ },
+ {
+  "id": "ea582d2c-c808-5003-a48b-026e28f0a1ad",
+  "description_en": "A small care home for older people in Section 12, Petaling Jaya. It offers dementia care, nursing care, respite stays, day care and physiotherapy. The company says its caregivers are skilled in supporting people with memory loss.",
+  "also_provides": [
+   "RESPITE",
+   "DAY_CARE"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "transport": "yes",
+  "secure_environment": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://theseniorcare.com.my/dementia-care-rehabilitation-petaling-jaya-selangor/",
+    "quote": "specialized support for seniors living with dementia"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, DAY_CARE",
+    "source_url": "https://theseniorcare.com.my/services/",
+    "quote": "Respite care & Rehabilitation"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://theseniorcare.com.my/services/",
+    "quote": "24-hours nursing care and weekly visits"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://theseniorcare.com.my/services/",
+    "quote": "Assistance with eating, bathing, dressing"
+   },
+   {
+    "field": "transport",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://theseniorcare.com.my/services/",
+    "quote": "Transportation available for scheduled hospital follow-ups"
+   },
+   {
+    "field": "secure_environment",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://theseniorcare.com.my/dementia-care-rehabilitation-petaling-jaya-selangor/",
+    "quote": "safety features to reduce the risk of wandering and injury"
+   }
+  ]
+ },
+ {
+  "id": "6fa9725e-a9a7-5052-9578-eea8cc0fcdb3",
+  "description_en": "An assisted living centre for older people in Pusat Bandar Puchong. It lists memory support for people with dementia, care after a stroke or surgery, and physiotherapy. Doctors, nurses and physiotherapists give support 24 hours a day.",
+  "also_provides": [
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "cost_min": 4500,
+  "cost_max": 5800,
+  "cost_unit": "per_month",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "Memory support services for patients with dementia"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "Short-Term Package RM250 Per Day"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "certified nurses who provide medical attention, 24 hours a day"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "4500",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "Standard Package RM4,500 Per Month"
+   },
+   {
+    "field": "cost_max",
+    "outcome": "supported",
+    "value": "5800",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "Private Single Package RM5,800 Per Month"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "per_month",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "Standard Package RM4,500 Per Month"
+   }
+  ]
+ },
+ {
+  "id": "809a75e6-0059-57d1-93b5-a90fc7558b0e",
+  "description_en": "A nursing home in Kajang, part of a group with five centres. The group offers nursing care, dementia and memory care, recovery after stroke or surgery, day care and respite stays. Call to ask which services this centre has.",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.genesiscare.com.my/",
+    "quote": "Specialised programmes for Alzheimer's, dementia and Parkinson's"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.genesiscare.com.my/",
+    "quote": "24/7 professional nursing"
+   }
+  ]
+ },
+ {
+  "id": "5ef6fc31-aed2-50e9-8c29-1de5d4c037e6",
+  "description_en": "An assisted living and independent living residence for older people in Klang town. It also runs a senior day care club with social activities.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.pacificseniorliving.com.my/",
+    "quote": "Assisted Living, Independent Living and senior daycare residence"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://www.pacificseniorliving.com.my/",
+    "quote": "SILVER CLUB (Senior Daycare)"
+   }
+  ]
+ },
+ {
+  "id": "f59cc33b-e249-52dd-a965-22f44661ffc5",
+  "description_en": "A charity home in Bandar Tasik Kesuma, Beranang, for older people without a home and for children. A charity directory says it shelters about 46 people. Call to ask what care it gives.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-jayaa-sri/",
+    "quote": "including the homeless elderly and children from troubled backgrounds"
+   }
+  ]
+ },
+ {
+  "id": "882b139b-468a-5fdc-b071-6247de02fff6",
+  "description_en": "A charity home in Semenyih for older people, Muslim converts, orphans and people in need. It depends on public donations. Call to ask what care it gives to older people.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pusat-jagaan-mahmudah-malaysia/",
+    "quote": "penghuni terdiri daripada warga emas, mualaf, anak yatim dan asnaf"
+   }
+  ]
+ }
+]

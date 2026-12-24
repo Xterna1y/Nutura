@@ -21,7 +21,7 @@ class User:
     claims: dict[str, Any]
 
 
-def _unauthorized() -> AppError:
+def unauthorized() -> AppError:
     return AppError(401, "UNAUTHORIZED", "Please sign in again")
 
 
@@ -59,20 +59,20 @@ def current_user(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> User:
     if credentials is None:
-        raise _unauthorized()
+        raise unauthorized()
     token = credentials.credentials
 
     if settings.auth_mode == "dev":
         prefix, _, email = token.partition(":")
         if prefix != "dev" or not email:
-            raise _unauthorized()
+            raise unauthorized()
         user_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"nutura-dev:{email.strip().lower()}"))
         return User(user_id, {"sub": user_id, "role": "authenticated"})
 
     try:
         claims = _verify_supabase(token, settings)
     except (jwt.PyJWTError, ValueError) as exc:
-        raise _unauthorized() from exc
+        raise unauthorized() from exc
     return User(claims["sub"], claims)
 
 

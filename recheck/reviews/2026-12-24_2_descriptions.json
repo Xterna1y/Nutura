@@ -1,0 +1,323 @@
+[
+ {
+  "id": "bf32b348-1359-558e-97df-8be01e483a82",
+  "name_en": "Seavoy Nursing Home (Desa Melawati)",
+  "name_ms": "Seavoy Nursing Home (Desa Melawati)",
+  "description_en": "Nursing home in Desa Melawati for long and short stays, including people with dementia. Also offers day care and physiotherapy. A medical assessment is charged on admission.",
+  "category_code": "NURSING_HOME",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "cost_min": 2000,
+  "cost_max": 5900,
+  "cost_unit": "unknown",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.seavoynursinghome.com/services/",
+    "quote": "Dementia and Alzheimer’s disease"
+   },
+   {
+    "field": "category_code",
+    "outcome": "supported",
+    "value": "NURSING_HOME",
+    "source_url": "https://www.seavoynursinghome.com/services/",
+    "quote": "Long-Term Care for Various Types of Patients"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE, RESPITE",
+    "source_url": "https://www.seavoynursinghome.com/services/",
+    "quote": "Respite / Holiday Care Wound Management short term Day Care"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.seavoynursinghome.com/services/",
+    "quote": "Tracheostomy care Ryles Tube"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.seavoynursinghome.com/services/",
+    "quote": "Assist to the toilet, changing of diapers"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "2000, 6 to 8 bed ward",
+    "source_url": "https://www.seavoynursinghome.com/pricing/",
+    "quote": "minimum supervision: RM 2,000"
+   },
+   {
+    "field": "cost_max",
+    "outcome": "supported",
+    "value": "5900, large single room",
+    "source_url": "https://www.seavoynursinghome.com/pricing/",
+    "quote": "physiotherapy: RM 5,900"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "the page does not say per month",
+    "source_url": "https://www.seavoynursinghome.com/pricing/",
+    "quote": "6-8 bedded Wards Category 1"
+   },
+   {
+    "field": "day_care_price",
+    "outcome": "supported",
+    "value": "RM150 a day",
+    "source_url": "https://www.seavoynursinghome.com/pricing/",
+    "quote": "Day Care: RM 150.00 per day"
+   }
+  ]
+ },
+ {
+  "id": "91109cd7-a7ac-52f0-9994-7eedffa41837",
+  "name_en": "Lecadia PrimaCare Centre",
+  "name_ms": "Lecadia PrimaCare Centre",
+  "description_en": "Nursing home on Jalan Pudu with long stays, short respite stays and day care with rehabilitation. Its services include care for people with mild memory loss, dementia or Alzheimer's.",
+  "category_code": "NURSING_HOME",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.lecadia.com/services/",
+    "quote": "mild memory loss, dementia, Alzheimer’s"
+   },
+   {
+    "field": "category_code",
+    "outcome": "supported",
+    "value": "NURSING_HOME",
+    "source_url": "https://www.lecadia.com/services/",
+    "quote": "trusted nursing home in Kuala Lumpur"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE, RESPITE",
+    "source_url": "https://www.lecadia.com/",
+    "quote": "Short term relief or respite to caregivers"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.lecadia.com/",
+    "quote": "nursing care provided by qualified Staff Nurses"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.lecadia.com/services/",
+    "quote": "assistance and supervision with activities of daily living"
+   },
+   {
+    "field": "cost",
+    "outcome": "not_stated",
+    "value": "the price page is a general article, not their own rates",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "94d0b16b-2e35-5537-9d7b-3e79021b9a4e",
+  "name_en": "ECON Medicare Centre and Nursing Home (Puchong)",
+  "name_ms": "ECON Medicare Centre and Nursing Home (Puchong)",
+  "description_en": "Nursing home in Puchong run by the ECON Healthcare Group, with nursing care, assisted living and rehabilitation programmes.",
+  "category_code": "NURSING_HOME",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.econhealthcare.com/our-presence/malaysia/",
+    "quote": "We provide assisted living facilities, nursing care and rehabilitation programmes"
+   },
+   {
+    "field": "category_code",
+    "outcome": "supported",
+    "value": "NURSING_HOME",
+    "source_url": "https://www.econhealthcare.com/our-presence/malaysia/",
+    "quote": "medicare centres and nursing homes located across Malaysia"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.econhealthcare.com/our-presence/malaysia/",
+    "quote": "nursing care and rehabilitation programmes"
+   },
+   {
+    "field": "phone",
+    "outcome": "not_stated",
+    "value": "no Malaysian number on the pages read",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "902e4450-5edc-5ff2-bb63-d61897638c56",
+  "name_en": "AIM Healthcare Centre (Subang Jaya)",
+  "name_ms": "AIM Healthcare Centre (Subang Jaya)",
+  "description_en": "Care centre in USJ Sentral with short and long stays, day care, a clinic and physiotherapy. It focuses on recovery after a hospital stay or surgery.",
+  "category_code": "NURSING_HOME",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE",
+   "REHAB"
+  ],
+  "personal_care": "yes",
+  "cost_min": 3800,
+  "cost_unit": "per_month",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "Our Nursing Home offers short-term and long term care"
+   },
+   {
+    "field": "category_code",
+    "outcome": "supported",
+    "value": "NURSING_HOME",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "Our Nursing Home offers short-term and long term care"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE, RESPITE, REHAB",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "Our Day Care services provide daytime support"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "assistance with activities of daily living (ADL)"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "3800 stay-in, starting price",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "starting from RM3,800 per month"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "per_month",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "starting from RM3,800 per month"
+   },
+   {
+    "field": "day_care_price",
+    "outcome": "supported",
+    "value": "from RM1800 a month",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "starting from RM1,800 per month"
+   },
+   {
+    "field": "facebook",
+    "outcome": "conflict",
+    "value": "all four social pages belong to iElder, the same company's shop",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "senior care product showroom (iElder)"
+   }
+  ]
+ },
+ {
+  "id": "8fba18f2-3c21-5ff7-bfb8-704735d38f5e",
+  "name_en": "Amazing Grace Senior Home (SS19, No. 101)",
+  "name_ms": "Amazing Grace Senior Home (SS19, No. 101)",
+  "description_en": "Residential home for older people in SS19, Subang Jaya. It is one of five Amazing Grace homes in the Klang Valley.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://amazinggracecarecentre.com/",
+    "quote": "AMAZING GRACE SENIOR HOME (SS19, SUBANG 101)"
+   },
+   {
+    "field": "address",
+    "outcome": "supported",
+    "value": "101",
+    "source_url": "https://amazinggracecarecentre.com/",
+    "quote": "AMAZING GRACE SENIOR HOME (SS19, SUBANG 101)"
+   },
+   {
+    "field": "address",
+    "outcome": "not_stated",
+    "value": "the contact page lists 99 only; the home page lists 99 and 101",
+    "source_url": "https://amazinggracecarecentre.com/contact/"
+   }
+  ]
+ },
+ {
+  "id": "b41d3e26-8432-566d-bad9-7198f0c934bf",
+  "name_en": "Goldensteps Senior Care Centre",
+  "name_ms": "Goldensteps Senior Care Centre",
+  "description_en": "Day centre for older people in Rawang, on the JKM register of care centres. It has no website we could find, so call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "GOLDENSTEPS SENIOR CARE CENTRE"
+   },
+   {
+    "field": "dementia_care",
+    "outcome": "not_stated",
+    "value": "",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c5c0376d-a81f-5cfd-ac64-1019b0019aee",
+  "name_en": "Aloha Home Care Centre",
+  "name_ms": "Aloha Home Care Centre",
+  "description_en": "Residential care centre for older people in Seapark, Petaling Jaya, on the JKM register. It has no website we could find, so call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "SEAPARK, SEKSYEN 21, 46300 PETALING JAYA"
+   },
+   {
+    "field": "dementia_care",
+    "outcome": "not_stated",
+    "value": "",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

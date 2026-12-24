@@ -111,7 +111,15 @@
     "score": "match",
     "scoreLabel": "Match score {{score}} out of 100",
     "distance": "About {{km}} km",
+    "samePostcode": "In your postcode area",
+    "comesToYou": "Comes to your home",
     "checked": "Details checked {{date}}",
+    "checkedOnline": "Checked online {{date}}. Please call to confirm.",
+    "notVerified": "Not verified yet. Call to check the details.",
+    "toCall": "More places nearby to call",
+    "toCallHelp": "These are on an official government list, but we have not checked them. Call before you visit.",
+    "callNumber": "Call {{phone}}",
+    "details": "See details",
     "support": "Need to talk to someone? {{name}}: {{phone}}"
   },
   "service": {
@@ -119,8 +127,27 @@
     "check": "Please check with the provider",
     "call": "Call",
     "whatsapp": "WhatsApp",
+    "maps": "Open in Google Maps",
     "by": "Run by {{name}}",
     "cannotOpen": "This phone cannot open that app."
+  },
+  "photos": {
+    "of": "Photo of {{name}}: {{shows}}",
+    "count": "{{shows}}, {{at}} of {{of}}",
+    "credit": "Photo: {{site}}",
+    "none": "Drawing only. We do not have a photo of this place yet.",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "shows": {
+      "outside": "Outside",
+      "inside": "Inside",
+      "room": "Bedroom",
+      "living": "Living area",
+      "dining": "Dining area",
+      "garden": "Garden",
+      "therapy": "Therapy room",
+      "vehicle": "Vehicle"
+    }
   },
   "unit": {
     "per_month": "per month",
@@ -138,7 +165,8 @@
     "languages": "languages",
     "schedule": "opening times",
     "stages_served": "dementia stages accepted",
-    "cost": "cost"
+    "cost": "cost",
+    "subsidy_accepted": "subsidy"
   },
   "attribute": {
     "age": "age",

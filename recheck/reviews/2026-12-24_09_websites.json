@@ -1,0 +1,128 @@
+[
+ {
+  "id": "3f1bc535-6506-524f-95af-4a620555ea0a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c20dbf8b-03cd-51ba-b14b-e11480cc0a05",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "3ae829a1-513d-5b82-9332-33d7e2b83885",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "2185dc68-7066-5a31-9395-fed8da362f88",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d341bfad-2938-56cc-aad1-18872728e080",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "af0b65a7-9578-5feb-8fc3-38edd2c30baf",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "4c8bb50c-54fb-5e29-9883-ab3523e8e082",
+  "website": "https://lcm.org.my/kajang/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://lcm.org.my/kajang/",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "No. 8, Jalan S7, Taman Sakap"
+   }
+  ]
+ },
+ {
+  "id": "fbdf4a4d-5fa6-5cfc-8830-f50ce04b1638",
+  "website": "https://lcm.org.my/kajang/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://lcm.org.my/kajang/",
+    "source_url": "https://lcm.org.my/kajang/",
+    "quote": "No. 1, Jalan S8, Taman Sakap"
+   }
+  ]
+ },
+ {
+  "id": "929199c9-fc3e-5b91-b95f-35d334d40dd7",
+  "website": "https://pusatjagaan-nurhasanah.blogspot.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://pusatjagaan-nurhasanah.blogspot.com/",
+    "source_url": "https://pusatjagaan-nurhasanah.blogspot.com/",
+    "quote": "RUMAH Nur Hasanah di Beranang"
+   }
+  ],
+  "social_links": {
+   "facebook": "https://www.facebook.com/pjnhasanah/"
+  }
+ },
+ {
+  "id": "9b691c46-cfa9-5b70-a741-619a8e7d2dd5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

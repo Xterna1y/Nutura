@@ -1,0 +1,175 @@
+[
+ {
+  "id": "0b8eef44-2c3c-5a3c-85e9-c33f094c2f86",
+  "description_en": "A charity home for older people in Taman Wangsa Permai, Kepong. Staff are on duty 24 hours and help with daily living and medicines. Many residents come from welfare groups and government hospitals. Day care is also offered.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "referred from Welfare groups and government hospitals"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "DAY CARE for the elderly and special children"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "assistance with activities of daily living"
+   }
+  ]
+ },
+ {
+  "id": "3ffaeca3-0993-52db-a301-526f3cb5c9e0",
+  "description_en": "A charity home for older people in Kampung Desa Aman, Sungai Buloh. Staff are on duty 24 hours and help with daily living and medicines. Many residents come from welfare groups and government hospitals. Day care is also offered.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "referred from Welfare groups and government hospitals"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "DAY CARE for the elderly and special children"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "assistance with activities of daily living"
+   }
+  ]
+ },
+ {
+  "id": "b49afa73-8bb3-5b5a-8767-935572ee935c",
+  "description_en": "A home for older people in Taman Desa Jaya, Kepong, run by a charity with other homes nearby. The charity helps residents with daily living and medicines. Call to ask if this address is open.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://pkcrs.wordpress.com/",
+    "quote": "personal care services, including assistance with activities of daily living"
+   }
+  ]
+ },
+ {
+  "id": "fff509ce-8d30-56aa-ad97-cb97e9049b5f",
+  "description_en": "A welfare home for older people in Ampang, open since 1963. A charity directory says it houses around 50 men and women who manage daily tasks such as washing clothes by themselves.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/ampang-welfare-committee-rumah-orang-tua-ampang/",
+    "quote": "The home houses around 50 men and women"
+   }
+  ]
+ },
+ {
+  "id": "e03a22ea-9bde-51b6-9a77-917598e8953b",
+  "description_en": "A church-run home for older people off Jalan Klang Lama, Kuala Lumpur. It takes people aged 60 and above who are mobile and healthy and have no family to look after them. It may not suit someone who needs dementia care.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://klwesley.org/?p=27759",
+    "quote": "They should be mobile and healthy"
+   },
+   {
+    "field": "social_links",
+    "outcome": "conflict",
+    "value": "The social pages belong to the church, not to this home",
+    "source_url": "https://klwesley.org/?p=27759",
+    "quote": "located at No 8, Jalan Meru"
+   }
+  ]
+ },
+ {
+  "id": "14f613b6-7cd0-5a63-9f6c-76828693b86a",
+  "description_en": "A charity home for older people in Taman Bukit Kuchai, Puchong, open since 2005. It shelters frail older people who have no support, including those whose families cannot care for them.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://rumahvictory.org.my/services/elderly/",
+    "quote": "shelters frail and unsupported elderly people"
+   }
+  ]
+ },
+ {
+  "id": "80c96942-148f-5598-a768-332b8faac67b",
+  "description_en": "A charity home for older women off Jalan Loke Yew, Kuala Lumpur. A charity directory says it takes women aged 65 and above who have no dependents and can take care of themselves.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/selangor-king-george-v-silver-jubilee-fund/",
+    "quote": "aged females from 65 and above"
+   }
+  ]
+ },
+ {
+  "id": "cca4976b-699d-587a-a4b9-7da6cdb6fc19",
+  "description_en": "A charity home in Ampang for older Muslim women who are unmarried and have no family to care for them. Call to ask if it has room and what care it gives.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-pusat-jagaan-sri-mesra/",
+    "quote": "is a charity home for Muslim elderly women"
+   }
+  ]
+ },
+ {
+  "id": "23913106-a894-5c6f-90fd-1ed52f43a64b",
+  "description_en": "A home for older people in Section 30, Shah Alam, run by the Selangor zakat board. A 2024 news report says about 40 people live there. Call to ask who can apply.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.kosmo.com.my/?p=582936",
+    "quote": "diuruskan Lembaga Zakat Selangor"
+   }
+  ]
+ },
+ {
+  "id": "cc18090d-845e-5d53-a886-978dd8a77db9",
+  "description_en": "A home for older people in Semenyih run by a foundation. It takes people aged 60 and above who have no children able to care for them and who can look after themselves. It may not suit someone who needs dementia care.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.harmonyhillhome.com.my/en/our-service/",
+    "quote": "Physically and mentally capable of self-care"
+   }
+  ]
+ }
+]

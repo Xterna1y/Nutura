@@ -40,6 +40,7 @@ def wc01_need_fit(s: Service, p: MatchingProfile, approved: frozenset[str], conf
 def wc02_proximity(s: Service, p: MatchingProfile, config: RankingConfig, relaxed_km: int | None) -> Score:
     if s.comes_to_home:
         return Score("WC-02", 1.0, (Reason("MATCHED_HOME_BASED"),))
+    assert s.distance_km is not None  # MC-03 has already excluded these
     near = (Reason("MATCHED_DISTANCE", {"km": round(s.distance_km, 1)}),)
     if s.transport == "yes" and p.can_escort in ("SOMETIMES", "NO"):
         return Score("WC-02", 1.0, near)
@@ -66,7 +67,7 @@ def wc03_affordability(s: Service, p: MatchingProfile) -> Score:
         over = _fee_band(fee) - BUDGET_ORDER.index(p.budget_band)
         value = 1.0 if over <= 0 else 0.4 if over == 1 else 0.0
         reasons = (Reason("MATCHED_BUDGET" if over <= 0 else "UNMET_BUDGET"),)
-    if p.income_band == "B40" and s.subsidy_accepted:
+    if p.income_band == "B40" and s.subsidy_accepted == "yes":
         value = min(1.0, value + 0.1)
     return Score("WC-03", value, reasons)
 
@@ -76,7 +77,7 @@ def wc04_language(s: Service, p: MatchingProfile) -> Score:
         return Score("WC-04", None)
     if not s.languages:
         return Score("WC-04", 0.5, (Reason("UNKNOWN_LANGUAGE"),))
-    shared = [x for x in p.languages if x in s.languages]
+    shared = sorted(set(p.languages) & set(s.languages))
     if shared:
         return Score("WC-04", 1.0, (Reason("MATCHED_LANGUAGE", {"languages": shared}),))
     return Score("WC-04", 0.0, (Reason("UNMET_LANGUAGE"),))
@@ -94,7 +95,8 @@ def wc05_schedule(s: Service, p: MatchingProfile, config: RankingConfig) -> Scor
 
 
 def wc06_recency(s: Service, config: RankingConfig, today: date) -> Score:
-    assert s.last_verified_at is not None  # MC-01 has already excluded these
+    if s.last_verified_at is None:
+        return Score("WC-06", 0.0)
     for months, value in config.parameters["recency_steps"]:
         if s.last_verified_at >= months_before(today, months):
             return Score("WC-06", value)

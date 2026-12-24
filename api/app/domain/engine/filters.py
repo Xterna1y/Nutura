@@ -52,10 +52,14 @@ def mc02_category(s: Service, approved: frozenset[str]) -> Check:
 
 
 def mc03_distance(s: Service, p: MatchingProfile, relaxed_km: int | None) -> Check:
+    if s.comes_to_home:
+        return Check("MC-03", Outcome.PASS)
+    if s.distance_km is None:
+        return Check("MC-03", Outcome.FAIL)
     limit = distance_limit(p, relaxed_km)
-    if s.comes_to_home or limit is None or s.distance_km <= limit:
+    if limit is None or s.distance_km <= limit:
         chosen = p.distance_limit_km
-        further = chosen != "ANY" and not s.comes_to_home and s.distance_km > chosen
+        further = chosen != "ANY" and s.distance_km > chosen
         return Check("MC-03", Outcome.PASS, (Reason("RELAXED_DISTANCE", {"km": chosen}),) if further else ())
     return Check("MC-03", Outcome.FAIL)
 
@@ -138,9 +142,13 @@ def mc06_care(s: Service, p: MatchingProfile, config: RankingConfig) -> list[Che
 
 
 def mc07_free(s: Service, p: MatchingProfile) -> Check:
-    if p.budget_band != "FREE_ONLY" or s.cost_unit == "free" or s.subsidy_accepted:
+    if p.budget_band != "FREE_ONLY" or s.cost_unit == "free" or s.subsidy_accepted == "yes":
         return Check("MC-07", Outcome.PASS)
-    return Check("MC-07", Outcome.UNKNOWN if s.cost_unit == "unknown" else Outcome.FAIL)
+    if s.cost_unit == "unknown":
+        return Check("MC-07", Outcome.UNKNOWN)
+    if s.subsidy_accepted == "unknown":
+        return Check("MC-07", Outcome.UNKNOWN, (Reason("UNKNOWN_SUBSIDY"),))
+    return Check("MC-07", Outcome.FAIL)
 
 
 def run_filters(

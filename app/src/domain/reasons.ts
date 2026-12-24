@@ -12,6 +12,13 @@ export function formatDate(iso: string, language: 'en' | 'ms'): string {
   });
 }
 
+/** A service with no known address is only shown when it comes to the home. */
+export function distanceText(km: number | null, t: TFunction): string {
+  if (km === null) return t('results.comesToYou');
+  // Distances run between the middles of two postcodes, so 0 means the same postcode, not next door.
+  return km === 0 ? t('results.samePostcode') : t('results.distance', { km });
+}
+
 /** For a label used mid-sentence. Keeps names such as NGO as they are. */
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 

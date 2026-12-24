@@ -39,7 +39,7 @@ def to_summary(r: Row) -> ServiceSummary:
 
 
 def to_detail(r: Row) -> ServiceDetail:
-    unknown = [k for k in CAPABILITIES if r[k] == "unknown"]
+    unknown = [k for k in (*CAPABILITIES, "subsidy_accepted") if r[k] == "unknown"]
     unknown += [k for k in ("languages", "schedule", "stages_served") if not r[k]]
     if r["cost_unit"] == "unknown":
         unknown.append("cost")

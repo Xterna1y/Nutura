@@ -1,0 +1,132 @@
+[
+ {
+  "id": "83880f7b-2ec7-5310-9619-fbed07df18fe",
+  "description_en": "A residential care centre for older people in Section 4, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "CHRISTINAS HOME CARE CENTRE, NO 95 JALAN PENCHALA, SECTION 4, 46050 SELANGOR, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "335a7a35-722e-5d56-888e-085a85643706",
+  "description_en": "A residential care centre for older people in Taman Seraya, Ampang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "CONVEE ELDERLY CARE CENTRE, NO. 2 & 4, JALAN BUNGA TANJUNG 22, TAMAN SERAYA, 68000 AMPANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "c29335f3-b5ec-5abe-9d64-8eaf9ebe425c",
+  "description_en": "A residential care centre for older people in Taman Eng Ann, Klang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "DE HOME CARE CENTRE, NO.30, JALAN MERBOK, TAMAN ENG ANN, 40150 KLANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "da2a152a-8860-5434-9f0c-662342a59306",
+  "description_en": "A residential care centre for older people in Sungai Way, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "ELDERBLOOM CARE CENTRE, 333, JALAN SS 9A/8, SUNGAI WAY, 47300 PETALING JAYA, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "3fd12090-e7f3-578a-bc2e-fd65bad5f550",
+  "description_en": "A residential care centre for older people in Bandar Sungai Long, Kajang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "ELDERLOVE CARE CENTRE, LOT 11, JALAN BUDIMAN, BUDIMAN BUSINESS PARK, BANDAR SUNGAI LONG, 43000 KAJANG, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "405858d6-fb68-57a7-892f-86da18f600fd",
+  "description_en": "A residential care centre for older people in Rawang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "EMERALD ELDERLY CARE CENTRE, KM2Â½, JALAN BATU ARANG, KG. SUNGAI DUA TAMBAHAN 48000 RAWANG, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "fa0aae8f-7ec5-5e7e-b294-c864c067b4f9",
+  "description_en": "A residential care centre for older people in Section 6, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "EVERSHINE ELDERLY HOME CARE CENTRE, NO. 59, JALAN TEMPLER, SEKSYEN 6, 46000 PETALING JAYA, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "39c878eb-f63c-5337-9fe9-106e16d3687d",
+  "description_en": "A residential care centre for older people in Kapar. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "FAMILIES CARE CENTRE SDN BHD, NO 2 & 4, JALAN RAJA NALA 20, 42200 KAPAR, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "d9e687fc-7e31-599f-ba19-f393b3c0a2a9",
+  "description_en": "A residential care centre for older people in Taman Cheras Awana, Cheras. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "FAVOURITE HOME CARE CENTRE, NO. 29, JALAN AWANA 11, TAMAN CHERAS AWANA, 43200 CHERAS, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "2672a037-a8b7-5251-a0a7-c342ff9514da",
+  "description_en": "A residential care centre for older people in Bandar Country Homes, Rawang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "FJ CARE CENTRE, NO 48 JLN DESA 6/8, BANDAR COUNTRY HOMES, 48000 RAWANG, Selangor, residential"
+   }
+  ]
+ }
+]

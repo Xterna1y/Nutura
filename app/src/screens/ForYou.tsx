@@ -2,6 +2,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { PlaceToCallCard } from '../components/PlaceToCallCard';
 import { ServiceCard } from '../components/ServiceCard';
 import { Body, Button, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel, suggestionLabel, supportContact } from '../domain/codes';
@@ -148,6 +149,19 @@ export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
           ))}
         </>
       )}
+      {run.to_call.length ? (
+        <>
+          <Title>{t('results.toCall')}</Title>
+          <Body muted>{t('results.toCallHelp')}</Body>
+        </>
+      ) : null}
+      {run.to_call.map((place) => (
+        <PlaceToCallCard
+          key={place.service_id}
+          place={place}
+          onDetails={() => navigation.navigate('ServiceDetail', { item: place })}
+        />
+      ))}
     </Screen>
   );
 }

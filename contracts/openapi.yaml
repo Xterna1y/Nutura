@@ -713,7 +713,9 @@ components:
           type: number
           title: Boost
         distance_km:
-          type: number
+          anyOf:
+          - type: number
+          - type: 'null'
           title: Distance Km
         reasons:
           items:
@@ -877,6 +879,34 @@ components:
       - questions
       - suggestions
       title: OnboardingSchema
+    PlaceToCall:
+      properties:
+        service_id:
+          type: string
+          title: Service Id
+        service:
+          $ref: '#/components/schemas/ServiceSummary'
+        also_provides:
+          items:
+            type: string
+          type: array
+          title: Also Provides
+        distance_km:
+          type: number
+          title: Distance Km
+        phone:
+          type: string
+          title: Phone
+      type: object
+      required:
+      - service_id
+      - service
+      - also_provides
+      - distance_km
+      - phone
+      title: PlaceToCall
+      description: On an official register but not verified, so it has no score. The
+        caregiver calls to check it.
     ProfileVersionOut:
       properties:
         profile_version_id:
@@ -1020,6 +1050,11 @@ components:
             $ref: '#/components/schemas/RelaxationOut'
           type: array
           title: Relaxation Options
+        to_call:
+          items:
+            $ref: '#/components/schemas/PlaceToCall'
+          type: array
+          title: To Call
       type: object
       required:
       - run_id
@@ -1032,6 +1067,7 @@ components:
       - unconfirmed
       - suggested_categories
       - relaxation_options
+      - to_call
       title: RunOut
     ServiceDetail:
       properties:
@@ -1048,8 +1084,10 @@ components:
           type: string
           title: Category Code
         last_verified_at:
-          type: string
-          format: date
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
           title: Last Verified At
         is_demo:
           type: boolean
@@ -1083,6 +1121,16 @@ components:
         area_name:
           type: string
           title: Area Name
+        address:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Address
+        photos:
+          items:
+            $ref: '#/components/schemas/ServicePhoto'
+          type: array
+          title: Photos
         home_based:
           type: boolean
           title: Home Based
@@ -1159,7 +1207,11 @@ components:
           type: string
           title: Cost Unit
         subsidy_accepted:
-          type: boolean
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
           title: Subsidy Accepted
         rules:
           items:
@@ -1194,6 +1246,8 @@ components:
       - whatsapp
       - website
       - area_name
+      - address
+      - photos
       - home_based
       - step_free
       - transport
@@ -1213,6 +1267,34 @@ components:
       - source_url
       - unknown_fields
       title: ServiceDetail
+    ServicePhoto:
+      properties:
+        url:
+          type: string
+          title: Url
+        page_url:
+          type: string
+          title: Page Url
+        shows:
+          type: string
+          enum:
+          - outside
+          - inside
+          - room
+          - living
+          - dining
+          - garden
+          - therapy
+          - vehicle
+          title: Shows
+      type: object
+      required:
+      - url
+      - page_url
+      - shows
+      title: ServicePhoto
+      description: Stays on the provider's own website. The app must show which site
+        it is from.
     ServiceSummary:
       properties:
         id:
@@ -1228,8 +1310,10 @@ components:
           type: string
           title: Category Code
         last_verified_at:
-          type: string
-          format: date
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
           title: Last Verified At
         is_demo:
           type: boolean

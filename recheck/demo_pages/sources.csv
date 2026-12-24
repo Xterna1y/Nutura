@@ -1,0 +1,5 @@
+key,own_pages,group_pages,facebook,fb_phone,fb_branch,sign_date,sign_source,sign_covers,jkm_name,jkm_branch
+demo-steady,https://demo-steady.example/,,,,,2026-11-01,Made-up post,service,,
+demo-moved-phone,https://demo-moved-phone.example/,,,,,2026-10-20,Made-up post,service,,
+demo-flaky,https://demo-flaky.example/,,,,,2026-10-15,Made-up post,service,,
+demo-vanished,https://demo-vanished.example/,,,,,2026-08-20,Made-up post,service,,

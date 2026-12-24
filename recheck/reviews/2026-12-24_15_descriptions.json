@@ -1,0 +1,132 @@
+[
+ {
+  "id": "f757bada-2465-59bc-8594-7949180dab3a",
+  "description_en": "A residential care centre for older people in Kampung Damai, Kuang. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "PUSAT JAGAAN WARGA TUA SRI TANJUNG, NO 2990-A, LORONG MELATI, KAMPUNG DAMAI, 48050 KUANG SELANGOR, SUNGAI BULOH, residential"
+   }
+  ]
+ },
+ {
+  "id": "7f31442f-147b-560c-87fa-400924952b44",
+  "description_en": "A residential care centre for older people in Hulu Langat. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "PUSAT JAGAAN WARTA TUA PERSATUAN KEBAJIKAN SAM CHING KONG, LOT 404, JALAN KENANGAN 12, KAMPUNG KENANGAN 18, OFF JALAN SUNGAI TEKALI, BATU 1 1/2, SUNGAI MAKAU 43100 HULU LANGAT, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "f09960dc-eea5-5fc4-b1d8-7f290dafd567",
+  "description_en": "A residential care centre for older people in Taman Bukit Kuchai, Puchong. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "SAGE SANCTUARY CARE CENTRE, NO 40, JALAN 8 TAMAN BUKIT KUCHAI, 47190 PUCHONG JAYA, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "e8356e92-7189-57d8-9ab2-053b67c72b3a",
+  "description_en": "A residential care centre for older people in Ulu Yam Baru. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "SIKH HOME CARE CENTER, NO 5, LORONG SC 3, KAMPUNG SUNGAI CHIK, 43000 ULU YAM BARU, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "cda76146-72d5-52ca-b865-e90f462dca4a",
+  "description_en": "A residential care centre for older people in Taman Selayang Baru, Batu Caves. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "TILA CARE CENTRE, 6991 JALAN 18 TAMAN SELAYANG BARU,BATU 8, 68100 BATU CAVES, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "d2e3fb10-68b1-52cb-b798-777dc1f9c966",
+  "description_en": "A residential care centre for older people in Saujana Akasia, Sungai Buloh. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "TREE RETIREMENT HOME CARE CENTRE, NO. 27 JALAN AKASIA 6, SAUJANA AKASIA, SUNGAI BULOH, 47000, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "7346e2de-f823-5e91-aaee-774c83d1f66e",
+  "description_en": "A residential care centre for older people in Section 6, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "TRUSTED CARE CENTRE, NO. 15, JALAN ANAK GASING 6/5, SEKSYEN 6, 46000 PETALING JAYA, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "83934ea6-c57c-5a77-af73-ad1eacb3c4d2",
+  "description_en": "A residential care centre for older people in Taman Puchong Utama, Puchong. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "UNIQUE FAMILY CARE CENTRE, NO. 2, JALAN PU 1/10A, TAMAN PUCHONG UTAMA, 47140 PUCHONG, SELANGOR, residential"
+   }
+  ]
+ },
+ {
+  "id": "be6b71ea-a00a-5227-a560-b21e914eb3ba",
+  "description_en": "A residential care centre for older people in SS2, Petaling Jaya. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "V UNIVERSAL CARE CENTRE, 37, JALAN SS 2/3, 47300 PETALING JAYA, Selangor, residential"
+   }
+  ]
+ },
+ {
+  "id": "2b9e13c1-f279-5bfa-92b2-3a9805be319a",
+  "description_en": "A residential care centre for older people in Taman Jinma, Seri Kembangan. It is on the government list of registered care centres. Call to ask what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.jkm.gov.my/bm/perkhidmatan-utama/pusat-jagaan/senarai-pusat-jagaan-berdaftar-mykendiri",
+    "quote": "WAN HING HOME CARE CENTRE, 20218, JALAN BS 3/4, TAMAN JINMA, 43300 SERI KEMBANGAN, Selangor, residential"
+   }
+  ]
+ }
+]

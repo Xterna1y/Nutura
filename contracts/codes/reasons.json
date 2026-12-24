@@ -96,6 +96,14 @@
     }
   },
   {
+    "code": "UNKNOWN_VERIFICATION",
+    "kind": "unknown",
+    "text": {
+      "en": "We have not verified this service yet",
+      "ms": "Kami belum mengesahkan perkhidmatan ini"
+    }
+  },
+  {
     "code": "UNKNOWN_ACCESS",
     "kind": "unknown",
     "text": {
@@ -133,6 +141,14 @@
     "text": {
       "en": "Charged {{unit}}, so ask about the monthly cost",
       "ms": "Caj {{unit}}, jadi tanya tentang kos bulanan"
+    }
+  },
+  {
+    "code": "UNKNOWN_SUBSIDY",
+    "kind": "unknown",
+    "text": {
+      "en": "Not free, so ask if a subsidy is available",
+      "ms": "Tidak percuma, jadi tanya sama ada subsidi disediakan"
     }
   },
   {

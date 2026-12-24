@@ -111,7 +111,15 @@
     "score": "padanan",
     "scoreLabel": "Skor padanan {{score}} daripada 100",
     "distance": "Kira-kira {{km}} km",
+    "samePostcode": "Dalam kawasan poskod anda",
+    "comesToYou": "Datang ke rumah anda",
     "checked": "Butiran disemak {{date}}",
+    "checkedOnline": "Disemak dalam talian {{date}}. Sila hubungi untuk pengesahan.",
+    "notVerified": "Belum disahkan. Hubungi untuk menyemak butiran.",
+    "toCall": "Lagi tempat berdekatan untuk dihubungi",
+    "toCallHelp": "Tempat ini ada dalam senarai rasmi kerajaan, tetapi kami belum menyemaknya. Hubungi dahulu sebelum pergi.",
+    "callNumber": "Telefon {{phone}}",
+    "details": "Lihat butiran",
     "support": "Perlu bercakap dengan seseorang? {{name}}: {{phone}}"
   },
   "service": {
@@ -119,8 +127,27 @@
     "check": "Sila semak dengan penyedia",
     "call": "Telefon",
     "whatsapp": "WhatsApp",
+    "maps": "Buka di Google Maps",
     "by": "Dikendalikan oleh {{name}}",
     "cannotOpen": "Telefon ini tidak dapat membuka aplikasi itu."
+  },
+  "photos": {
+    "of": "Gambar {{name}}: {{shows}}",
+    "count": "{{shows}}, {{at}} daripada {{of}}",
+    "credit": "Gambar: {{site}}",
+    "none": "Lukisan sahaja. Kami belum ada gambar tempat ini.",
+    "previous": "Gambar sebelumnya",
+    "next": "Gambar seterusnya",
+    "shows": {
+      "outside": "Luar bangunan",
+      "inside": "Dalam bangunan",
+      "room": "Bilik tidur",
+      "living": "Ruang rehat",
+      "dining": "Ruang makan",
+      "garden": "Taman",
+      "therapy": "Bilik terapi",
+      "vehicle": "Kenderaan"
+    }
   },
   "unit": {
     "per_month": "sebulan",
@@ -138,7 +165,8 @@
     "languages": "bahasa",
     "schedule": "waktu operasi",
     "stages_served": "tahap demensia yang diterima",
-    "cost": "kos"
+    "cost": "kos",
+    "subsidy_accepted": "subsidi"
   },
   "attribute": {
     "age": "umur",

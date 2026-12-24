@@ -1,0 +1,291 @@
+[
+ {
+  "id": "62c72985-2916-59a6-9904-014a7fdc00c9",
+  "description_en": "One of several homes run by the same family business in Section SS3, Petaling Jaya. The company says its homes look after older people, including people with dementia, and that caregivers are trained in tube feeding and wound care.",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.deluxerh.com/dementia-day-care-centre",
+    "quote": "our dementia care centre provides"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "Wound management Tube feeding (NG-Tube / PEG Tube)"
+   }
+  ]
+ },
+ {
+  "id": "81435840-d5d0-5b04-b066-e01c9104a35f",
+  "description_en": "A home for older people in Kampung Tunku, Petaling Jaya, under the same name and phone number as other homes nearby. The website does not list this address, so call to ask if it is still open and what it offers.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "37-39, Jalan SS 1/2, Kampung Tunku"
+   }
+  ]
+ },
+ {
+  "id": "7159eddd-ef08-59c9-a5a1-6c6c29a1d226",
+  "description_en": "One of several homes run by the same family business in Section SS1, Petaling Jaya. The company says its homes look after older people, including people with dementia, and that caregivers are trained in tube feeding and wound care.",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.deluxerh.com/dementia-day-care-centre",
+    "quote": "our dementia care centre provides"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "Wound management Tube feeding (NG-Tube / PEG Tube)"
+   }
+  ]
+ },
+ {
+  "id": "84c897e9-acee-5ae9-b1db-36ce68bded6f",
+  "description_en": "One of several homes run by the same family business in Section SS3, Petaling Jaya. The company says its homes look after older people, including people with dementia, and that caregivers are trained in tube feeding and wound care.",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.deluxerh.com/dementia-day-care-centre",
+    "quote": "our dementia care centre provides"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "Wound management Tube feeding (NG-Tube / PEG Tube)"
+   }
+  ]
+ },
+ {
+  "id": "dca80e9b-2982-5221-97a7-4a42807b5f71",
+  "description_en": "A residential home for older people in SS3, Petaling Jaya. It cares for people with dementia and runs a day programme with physiotherapy and activities.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "transport": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.goldenrootsasia.com/dementia-care",
+    "quote": "systemic approach towards residents with dementia or alzheimers"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://www.goldenrootsasia.com/day-therapy-care-dtc",
+    "quote": "designed for our residents who require supervised care during the day"
+   },
+   {
+    "field": "transport",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.goldenrootsasia.com/day-therapy-care-dtc",
+    "quote": "Transport to and from DTC"
+   }
+  ]
+ },
+ {
+  "id": "2def94ba-6444-5ff4-bc5f-b3fc5cb76caf",
+  "description_en": "A nursing home for older people in Bandar Kinrara, Puchong. It takes long and short stays and runs a weekday day care programme. It has an in-house physiotherapist.",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "In-house physiotherapist with regular session"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE, RESPITE",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "Elderly Day-care service"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "Beside standard nursing care"
+   }
+  ]
+ },
+ {
+  "id": "51332cae-ccf4-5f2a-9205-d547e5e52416",
+  "description_en": "A rehabilitation care centre in Bukit Rimau, Shah Alam. It helps people recovering from a stroke or surgery, with nurses on duty 24 hours, physiotherapy and occupational therapy.",
+  "also_provides": [
+   "REHAB"
+  ],
+  "nursing_care": "yes",
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://goldenyearsresidence.com/rehabilitation-care/",
+    "quote": "The care center is located at Bukit Rimau, Shah Alam"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "REHAB",
+    "source_url": "https://goldenyearsresidence.com/rehabilitation-care/",
+    "quote": "rehabilitation purpose particularly for patient suffered from stroke"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://goldenyearsresidence.com/rehabilitation-care/",
+    "quote": "Bedridden 24 hours Nursing care"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://goldenyearsresidence.com/rehabilitation-care/",
+    "quote": "including serving medicines, feeding, showering, toileting"
+   }
+  ]
+ },
+ {
+  "id": "57d7125f-305c-5188-b853-a254776ac58b",
+  "description_en": "A nursing home for older people in Kota Kemuning, Shah Alam. It takes long and short stays and runs a weekday day care programme. It has an in-house physiotherapist.",
+  "also_provides": [
+   "DAY_CARE",
+   "RESPITE"
+  ],
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "In-house physiotherapist with regular session"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE, RESPITE",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "Elderly Day-care service"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://goldenyearsresidence.com/services-fees/",
+    "quote": "Beside standard nursing care"
+   }
+  ]
+ },
+ {
+  "id": "dd75e192-0ade-518c-82ef-76bc8cbc5fe6",
+  "description_en": "A nursing home for older people in Kampung Tunku, Petaling Jaya, part of a group with other homes. The group offers dementia care, assisted living, day care, short stays for respite and rehabilitation. Staff are on duty all day and night.",
+  "also_provides": [
+   "RESPITE",
+   "REHAB",
+   "DAY_CARE"
+  ],
+  "personal_care": "yes",
+  "nursing_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://jasperlodge.com.my/services/",
+    "quote": "Professional dementia care & activities"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "RESPITE, REHAB, DAY_CARE",
+    "source_url": "https://jasperlodge.com.my/services/",
+    "quote": "Short term care for the primary caregiver to take a break"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://jasperlodge.com.my/services/",
+    "quote": "provide assistance with bathing, dressing, grooming"
+   },
+   {
+    "field": "nursing_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://jasperlodge.com.my/faq/",
+    "quote": "assisted living, skilled nursing, dementia care"
+   }
+  ]
+ },
+ {
+  "id": "1e7c0d9c-bdc7-5573-ab7c-5202616ee614",
+  "description_en": "A care centre for older people in Section 12, Petaling Jaya, run by a Christian charity. It helps with bathing, meals, moving about and medication. Day care is also offered.",
+  "also_provides": [
+   "DAY_CARE"
+  ],
+  "personal_care": "yes",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+    "quote": "Joyhaven supports elders in enjoying comfort"
+   },
+   {
+    "field": "also_provides",
+    "outcome": "supported",
+    "value": "DAY_CARE",
+    "source_url": "https://www.hati.my/the-salvation-army-joyhaven/",
+    "quote": "offers both residential and day-care services"
+   },
+   {
+    "field": "personal_care",
+    "outcome": "supported",
+    "value": "yes",
+    "source_url": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+    "quote": "Support for activities of daily living such as bathing, meals, mobility, and medication"
+   },
+   {
+    "field": "social_links",
+    "outcome": "conflict",
+    "value": "The social pages belong to the parent charity, not to this home",
+    "source_url": "https://www.salvationarmy.org.my/wwd-caring-for-the-aged/",
+    "quote": "Joyhaven Senior Care Centre in Section 12 Petaling Jaya"
+   }
+  ]
+ }
+]

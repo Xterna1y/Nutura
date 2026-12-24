@@ -33,8 +33,18 @@ class ItemOut(BaseModel):
     display_score: int
     base_score: float
     boost: float
-    distance_km: float
+    distance_km: float | None  # None means it comes to the home and has no known address
     reasons: list[ReasonOut]
+
+
+class PlaceToCall(BaseModel):
+    """On an official register but not verified, so it has no score. The caregiver calls to check it."""
+
+    service_id: str
+    service: ServiceSummary
+    also_provides: list[str]  # only the types the caregiver approved
+    distance_km: float
+    phone: str
 
 
 class SuggestedCategory(BaseModel):
@@ -60,3 +70,5 @@ class RunOut(BaseModel):
     unconfirmed: list[ItemOut]
     suggested_categories: list[SuggestedCategory]
     relaxation_options: list[RelaxationOut]
+    # Looked up each time, not saved with the run.
+    to_call: list[PlaceToCall]

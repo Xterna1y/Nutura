@@ -13,7 +13,7 @@ class ServiceSummary(BaseModel):
     name_en: str
     name_ms: str
     category_code: str
-    last_verified_at: date
+    last_verified_at: date | None  # None means not verified yet
     is_demo: bool
 
 
@@ -21,6 +21,14 @@ class Rule(BaseModel):
     attribute: str
     operator: str
     value: list[str] = []
+
+
+class ServicePhoto(BaseModel):
+    """Stays on the provider's own website. The app must show which site it is from."""
+
+    url: str
+    page_url: str
+    shows: Literal["outside", "inside", "room", "living", "dining", "garden", "therapy", "vehicle"]
 
 
 class ServiceDetail(ServiceSummary):
@@ -31,6 +39,8 @@ class ServiceDetail(ServiceSummary):
     whatsapp: str | None
     website: str | None
     area_name: str
+    address: str | None  # None means we do not know it
+    photos: list[ServicePhoto]
     home_based: bool
     step_free: TriState
     transport: TriState
@@ -44,7 +54,7 @@ class ServiceDetail(ServiceSummary):
     cost_min: float | None
     cost_max: float | None
     cost_unit: str
-    subsidy_accepted: bool
+    subsidy_accepted: TriState
     rules: list[Rule]
     source_type: str
     source_url: str | None

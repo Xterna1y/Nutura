@@ -1,0 +1,132 @@
+[
+ {
+  "id": "81435840-d5d0-5b04-b066-e01c9104a35f",
+  "website": "https://www.deluxerh.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.deluxerh.com/",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "37-39, Jalan SS 1/2, Kampung Tunku"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "Same company and phone, but the site lists SS 1/2 and SS 3/39, not No. 3 Jalan SS 1/1",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "37-39, Jalan SS 1/2, Kampung Tunku"
+   }
+  ]
+ },
+ {
+  "id": "7159eddd-ef08-59c9-a5a1-6c6c29a1d226",
+  "website": "https://www.deluxerh.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.deluxerh.com/",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "37-39, Jalan SS 1/2, Kampung Tunku"
+   }
+  ]
+ },
+ {
+  "id": "84c897e9-acee-5ae9-b1db-36ce68bded6f",
+  "website": "https://www.deluxerh.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.deluxerh.com/",
+    "source_url": "https://www.deluxerh.com/",
+    "quote": "31-35, Jalan SS 3/39, Taman Universiti"
+   }
+  ]
+ },
+ {
+  "id": "da2a152a-8860-5434-9f0c-662342a59306",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "3fd12090-e7f3-578a-bc2e-fd65bad5f550",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "elderlove.my is listed as its site but did not open (HTTP 508)",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "405858d6-fb68-57a7-892f-86da18f600fd",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "1b563754-0ea9-5fe9-9028-fbca074d28f5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a directory links a Facebook page with a different name, not used",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "fa0aae8f-7ec5-5e7e-b294-c864c067b4f9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a third-party directory listing found, with a different phone number (016-328 0731)",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "39c878eb-f63c-5337-9fe9-106e16d3687d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d9e687fc-7e31-599f-ba19-f393b3c0a2a9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

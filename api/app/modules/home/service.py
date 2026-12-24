@@ -48,7 +48,7 @@ def assess(session: Session, room_type: str, manual: list[str], photos: list[Upl
     if len(photos) > MAX_PHOTOS:
         raise _invalid("photos", "TOO_MANY", f"Add up to {MAX_PHOTOS} photos")
 
-    # TODO(Reo): upload to the private bucket by signed URL and record media_asset.
+    # TODO(Reo): upload to the private bucket by signed URL and record media_upload.
     # For now photos are checked in memory and then dropped, so none are stored.
     images = [_open(p) for p in photos]
     detector = get_detector(get_settings().cv_backend)

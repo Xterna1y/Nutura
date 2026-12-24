@@ -1,0 +1,148 @@
+[
+ {
+  "id": "f50b6d9a-3275-5165-b9ed-cea6dad7886b",
+  "description_en": "A charity home for older people and people with disabilities near Ulu Yam Bharu. It gives 24-hour residential care, with doctor visits every two weeks. A monthly fee covers meals and medical expenses.",
+  "cost_min": 600,
+  "cost_unit": "per_month",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "http://www.sfaa-malaysia.org/",
+    "quote": "Home for the Aged & Handicapped Care Centre"
+   },
+   {
+    "field": "cost_min",
+    "outcome": "supported",
+    "value": "600",
+    "source_url": "http://www.sfaa-malaysia.org/",
+    "quote": "Fees start from RM 600 per month"
+   },
+   {
+    "field": "cost_unit",
+    "outcome": "supported",
+    "value": "per_month",
+    "source_url": "http://www.sfaa-malaysia.org/",
+    "quote": "Fees start from RM 600 per month"
+   }
+  ]
+ },
+ {
+  "id": "b280f917-3873-5641-9ccb-eb96d4b45e51",
+  "description_en": "A charity home in Kajang for older people, people in need and people with special needs. It is funded by public donations. Activities include art and craft, outings and physiotherapy.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://amalmurnikajang.com/",
+    "quote": "charity home supports old folks, those in need, and individuals with special needs"
+   }
+  ]
+ },
+ {
+  "id": "f01502e3-c469-58cf-816e-e954c24acd08",
+  "description_en": "A charity home in Taman Pandan Indah, Ampang. A 2021 news report says it looks after children, disabled people and older people. Call to ask if it has room for an older person.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.freemalaysiatoday.com/category/leisure/2021/05/09/young-mother-has-40-other-children-she-calls-family",
+    "quote": "looks after children, the disabled, and the elderly"
+   }
+  ]
+ },
+ {
+  "id": "d8a92cc8-0435-53be-a02c-c5de7ce9a50f",
+  "description_en": "A charity home in Taman Tasik Semenyih for older people who have nowhere to live and need care. Call to ask if it has room and what care it gives.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-warga-emas-al-fattah/",
+    "quote": "menempatkan warga emas yang tiada tempat tinggal"
+   }
+  ]
+ },
+ {
+  "id": "e87fe21b-fb2a-5fcb-8fe6-f02fd364aa29",
+  "description_en": "A charity home in Taman Tasik Semenyih for older people who have nowhere to live and need care. Call to ask if it has room and what care it gives.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pertubuhan-kebajikan-warga-emas-al-fattah/",
+    "quote": "menempatkan warga emas yang tiada tempat tinggal"
+   }
+  ]
+ },
+ {
+  "id": "8efc8464-9734-5f09-8bc0-a7e17178ad4a",
+  "description_en": "A Christian charity in Semenyih that cares for poor children and for destitute older people in separate programmes. Call to ask if it has room for an older person and what help it can give.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "http://www.daj.org.my/",
+    "quote": "(established in 1992) for destitute senior citizens"
+   }
+  ]
+ },
+ {
+  "id": "f784baff-1a46-5679-82e3-93be6c044ba9",
+  "description_en": "A Christian charity home in Sungai Pelek, Sepang, where both children and older people live. It takes people who are poor or neglected. Call to ask what care it gives to older people.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/calvaryland/",
+    "quote": "home to the young and old residents"
+   }
+  ]
+ },
+ {
+  "id": "ff53e69b-2682-503a-ba54-200652cb771d",
+  "description_en": "A charity home in Bandar Mahkota Cheras for older, disabled and bedridden people and others in need. A 2023 news report said it was opening a second house because it was too full. Call to ask if it has room.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pusat-jagaan-saaii/",
+    "quote": "including the elderly, disabled, bedridden, mentally challenged"
+   }
+  ]
+ },
+ {
+  "id": "df5d8a0e-f1e1-5f46-ad5e-7dc13484c5be",
+  "description_en": "A welfare home in Bandar Teknologi Kajang, Semenyih, for older people and people with mental disabilities. Call to ask what care it gives and if it has room.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/pusat-jagaan-sinar-cahaya/",
+    "quote": "is a welfare home for the elderly and mentally disabled"
+   }
+  ]
+ },
+ {
+  "id": "61497b13-d6c6-5d33-8294-362a7ee62512",
+  "description_en": "A charity home near Taman Tasik Titiwangsa, Kuala Lumpur. Most residents are children, but it also houses single mothers, disabled people and older people. Call to ask if it takes older people now.",
+  "facts": [
+   {
+    "field": "description_en",
+    "outcome": "supported",
+    "value": "",
+    "source_url": "https://www.hati.my/rumah-titian-kaseh/",
+    "quote": "orang kurang upaya, dan warga emas"
+   }
+  ]
+ }
+]

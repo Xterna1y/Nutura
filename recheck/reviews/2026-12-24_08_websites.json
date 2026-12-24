@@ -1,0 +1,132 @@
+[
+ {
+  "id": "f8205e07-f99d-5441-a2d2-feb6d46f63b4",
+  "website": "https://www.myagedcare.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.myagedcare.com.my/",
+    "source_url": "https://www.myagedcare.com.my/contact/",
+    "quote": "27, Jalan Taman 7/6, 46050 Petaling Jaya"
+   }
+  ]
+ },
+ {
+  "id": "cfd17d9c-fb88-5f11-aa56-a016fad9f9df",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a volunteer listing page found (deedmob)",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7f3f52f5-c8de-58fb-919d-e169b24f3874",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "25bce874-8829-5ed4-bad4-db3c20190324",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "431d6df9-0a39-5536-86f1-aa7075f7c8e3",
+  "website": "https://myprecioushomecare.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://myprecioushomecare.com/",
+    "source_url": "https://myprecioushomecare.com/contact-us/",
+    "quote": "27, Jalan USJ 1/3b, Grandville 47600, Subang Jaya"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "Same name and housing area, but the site gives 27 Jalan USJ 1/3B and the register gives 23 Jalan USJ 1/3B2",
+    "source_url": "https://myprecioushomecare.com/contact-us/",
+    "quote": "27, Jalan USJ 1/3b, Grandville 47600, Subang Jaya"
+   }
+  ]
+ },
+ {
+  "id": "89b326a8-7288-5ffd-8df3-11dc09a76faa",
+  "website": "https://mynoblecare.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://mynoblecare.com/",
+    "source_url": "https://mynoblecare.com/nursing-homes/nursing-home-klang/",
+    "quote": "46-B Lorong Baling, off Jalan Kapar"
+   }
+  ]
+ },
+ {
+  "id": "e3c43cd8-834a-574c-8d60-94115edce5c9",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a magicpin listing found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "105c3234-75e6-5c07-837d-34b79231900d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a news round-up of PJ homes found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "eedae71b-c4a3-56d3-9942-6fb22724d7cf",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "da298348-da68-509b-9d89-f73106e630fc",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

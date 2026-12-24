@@ -7,6 +7,7 @@ import pytest
 
 from app.domain.engine.filters import months_before
 from app.domain.engine.pipeline import display_score, recommend
+from app.domain.engine.scoring import wc03_affordability, wc04_language
 from app.domain.engine.types import EligibilityRule, Service
 from app.modules.recommendations.service import reference
 
@@ -52,7 +53,8 @@ def test_baseline(place):
     "change",
     [
         {"status": "retired"},
-        {"verification_status": "unverified"},
+        {"status": "retired", "verification_status": "unverified"},
+        {"verification_status": "stale"},
         {"last_verified_at": None},
         {"last_verified_at": date(2026, 6, 15)},
     ],
@@ -66,6 +68,11 @@ def test_mc01_exactly_six_months_is_still_fresh(place):
     assert months_before(date(2026, 8, 31), 6) == date(2026, 2, 28)
 
 
+def test_mc01_unverified_is_never_shown(place):
+    group, _ = place({"verification_status": "unverified", "last_verified_at": None})
+    assert group == "excluded"
+
+
 def test_mc02_category_must_be_approved(place):
     assert place({"categories": ("NURSING_HOME",)})[0] == "excluded"
 
@@ -77,6 +84,13 @@ def test_mc03_distance(place):
     assert place({"distance_km": 40.0, "home_based": True, "covers_area": True})[0] == "confirmed"
     group, reasons = place({"distance_km": 15.0}, relaxed=20)
     assert group == "confirmed" and "RELAXED_DISTANCE" in reasons
+
+
+def test_mc03_without_an_address_only_home_visits_match(place):
+    home = {"distance_km": None, "home_based": True}
+    assert place({**home, "covers_area": True})[0] == "confirmed"
+    assert place({**home, "covers_area": False})[0] == "excluded"
+    assert place({**home, "covers_area": False}, distance_limit_km="ANY")[0] == "excluded"
 
 
 @pytest.mark.parametrize(
@@ -124,10 +138,27 @@ def test_mc06_nursing_and_secure_care(place):
 
 
 def test_mc07_free_only(place):
-    assert place(budget_band="FREE_ONLY")[0] == "excluded"
+    assert place({"subsidy_accepted": "no"}, budget_band="FREE_ONLY")[0] == "excluded"
+    group, reasons = place(budget_band="FREE_ONLY")  # nobody asked about a subsidy
+    assert group == "unconfirmed" and "UNKNOWN_SUBSIDY" in reasons
+    assert "UNKNOWN_SUBSIDY" not in place()[1]
     assert place({"cost_unit": "free", "cost_max": None}, budget_band="FREE_ONLY")[0] == "confirmed"
-    assert place({"subsidy_accepted": True}, budget_band="FREE_ONLY")[0] == "confirmed"
+    assert place({"subsidy_accepted": "yes"}, budget_band="FREE_ONLY")[0] == "confirmed"
     assert place({"cost_unit": "unknown", "cost_max": None}, budget_band="FREE_ONLY")[0] == "unconfirmed"
+
+
+def test_only_a_confirmed_subsidy_adds_to_the_score(profile):
+    b40 = profile.model_copy(update={"income_band": "B40", "budget_band": "U500"})
+    score = {
+        x: wc03_affordability(replace(OK, subsidy_accepted=x), b40).value for x in ("yes", "no", "unknown")
+    }
+    assert score == {"yes": 0.5, "no": 0.4, "unknown": 0.4}
+
+
+def test_shared_languages_are_in_one_order(profile):
+    chosen = profile.model_copy(update={"languages": ["TAMIL", "ENGLISH", "MALAY"]})
+    found = wc04_language(replace(OK, languages=("MALAY", "TAMIL", "ENGLISH")), chosen).reasons[0]
+    assert found.params == {"languages": ["ENGLISH", "MALAY", "TAMIL"]}
 
 
 def test_stage_never_filters(place):

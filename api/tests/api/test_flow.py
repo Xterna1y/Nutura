@@ -91,6 +91,17 @@ def test_sought_categories_cannot_be_left_out(client, example):
     assert client.post("/v1/recommendations", json=body).status_code == 422
 
 
+def test_refreshing_after_new_answers_uses_the_new_answers(client, example):
+    old = recommend(client, save(client, example))
+    changed = example | {"categories_sought": ["HOME_CARE"]}
+    new = client.post("/v1/profile/versions", json=changed).json()["profile_version_id"]
+    # The app refreshes with what the old result says.
+    body = {k: old[k] for k in ("profile_version_id", "approved_categories")}
+    found = client.post("/v1/recommendations", json=body).json()
+    assert (found["status"], found["profile_version_id"]) == ("current", new)
+    assert set(found["approved_categories"]) == {*old["approved_categories"], "HOME_CARE"}
+
+
 def test_saving_new_answers_marks_the_run_outdated(client, example):
     recommend(client, save(client, example))
     save(client, example)

@@ -322,7 +322,7 @@ export interface components {
             /** Boost */
             boost: number;
             /** Distance Km */
-            distance_km: number;
+            distance_km: number | null;
             /** Reasons */
             reasons: components["schemas"]["ReasonOut"][];
         };
@@ -404,6 +404,21 @@ export interface components {
             suggestions: {
                 [key: string]: unknown;
             }[];
+        };
+        /**
+         * PlaceToCall
+         * @description On an official register but not verified, so it has no score. The caregiver calls to check it.
+         */
+        PlaceToCall: {
+            /** Service Id */
+            service_id: string;
+            service: components["schemas"]["ServiceSummary"];
+            /** Also Provides */
+            also_provides: string[];
+            /** Distance Km */
+            distance_km: number;
+            /** Phone */
+            phone: string;
         };
         /** ProfileVersionOut */
         ProfileVersionOut: {
@@ -487,6 +502,8 @@ export interface components {
             suggested_categories: components["schemas"]["SuggestedCategory"][];
             /** Relaxation Options */
             relaxation_options: components["schemas"]["RelaxationOut"][];
+            /** To Call */
+            to_call: components["schemas"]["PlaceToCall"][];
         };
         /** ServiceDetail */
         ServiceDetail: {
@@ -498,11 +515,8 @@ export interface components {
             name_ms: string;
             /** Category Code */
             category_code: string;
-            /**
-             * Last Verified At
-             * Format: date
-             */
-            last_verified_at: string;
+            /** Last Verified At */
+            last_verified_at: string | null;
             /** Is Demo */
             is_demo: boolean;
             /** Also Provides */
@@ -519,6 +533,10 @@ export interface components {
             website: string | null;
             /** Area Name */
             area_name: string;
+            /** Address */
+            address: string | null;
+            /** Photos */
+            photos: components["schemas"]["ServicePhoto"][];
             /** Home Based */
             home_based: boolean;
             /**
@@ -563,8 +581,11 @@ export interface components {
             cost_max: number | null;
             /** Cost Unit */
             cost_unit: string;
-            /** Subsidy Accepted */
-            subsidy_accepted: boolean;
+            /**
+             * Subsidy Accepted
+             * @enum {string}
+             */
+            subsidy_accepted: "yes" | "no" | "unknown";
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /** Source Type */
@@ -573,6 +594,21 @@ export interface components {
             source_url: string | null;
             /** Unknown Fields */
             unknown_fields: string[];
+        };
+        /**
+         * ServicePhoto
+         * @description Stays on the provider's own website. The app must show which site it is from.
+         */
+        ServicePhoto: {
+            /** Url */
+            url: string;
+            /** Page Url */
+            page_url: string;
+            /**
+             * Shows
+             * @enum {string}
+             */
+            shows: "outside" | "inside" | "room" | "living" | "dining" | "garden" | "therapy" | "vehicle";
         };
         /**
          * ServiceSummary
@@ -587,11 +623,8 @@ export interface components {
             name_ms: string;
             /** Category Code */
             category_code: string;
-            /**
-             * Last Verified At
-             * Format: date
-             */
-            last_verified_at: string;
+            /** Last Verified At */
+            last_verified_at: string | null;
             /** Is Demo */
             is_demo: boolean;
         };

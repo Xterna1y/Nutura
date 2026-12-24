@@ -1,0 +1,126 @@
+[
+ {
+  "id": "e8356e92-7189-57d8-9ab2-053b67c72b3a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "1b433959-e6e8-537e-859a-5cfc3b7ca9ec",
+  "website": "http://www.nursingsynergy.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "http://www.nursingsynergy.com.my/",
+    "source_url": "http://www.nursingsynergy.com.my/contact.php",
+    "quote": "No. 15, Jalan USJ Sentral 3, USJ Sentral"
+   }
+  ]
+ },
+ {
+  "id": "655fac5b-8655-5078-a643-9d6e46477ea3",
+  "website": "https://www.tlcare.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.tlcare.com.my/",
+    "source_url": "https://www.tlcare.com.my/",
+    "quote": "78, Jalan SS 2/3, SS 2 47300 Petaling Jaya"
+   }
+  ]
+ },
+ {
+  "id": "ea582d2c-c808-5003-a48b-026e28f0a1ad",
+  "website": "https://theseniorcare.com.my/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://theseniorcare.com.my/",
+    "source_url": "https://theseniorcare.com.my/contact/",
+    "quote": "No 2, Jalan 12/13, Section 12"
+   }
+  ]
+ },
+ {
+  "id": "cda76146-72d5-52ca-b865-e90f462dca4a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d2e3fb10-68b1-52cb-b798-777dc1f9c966",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7346e2de-f823-5e91-aaee-774c83d1f66e",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "83934ea6-c57c-5a77-af73-ad1eacb3c4d2",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "be6b71ea-a00a-5227-a560-b21e914eb3ba",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "6fa9725e-a9a7-5052-9578-eea8cc0fcdb3",
+  "website": "https://www.vidaseniorcare.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.vidaseniorcare.com/",
+    "source_url": "https://www.vidaseniorcare.com/",
+    "quote": "59 Jalan Wawasan 3/5, Taman Wawasan 3"
+   }
+  ]
+ }
+]

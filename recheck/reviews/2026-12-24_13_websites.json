@@ -1,0 +1,115 @@
+[
+ {
+  "id": "b445a7aa-0580-547d-9962-3c268037debb",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "14a7e91e-78a8-5780-b9e9-f18f9001c330",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "2f6dcaa5-112f-5835-ae25-6828f82529b5",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "9f2c2077-ab57-51e9-9e3d-713244d2e55d",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "a magicpin listing has the same name at a different address (63 Jalan Selampit 23), not linked",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "f757bada-2465-59bc-8594-7949180dab3a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "7f31442f-147b-560c-87fa-400924952b44",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "557a1e28-779a-5353-aa6e-7a8e3eedde59",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only news articles found",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "6eb03d5d-2def-51ed-86f8-3f4ee48bd546",
+  "website": "https://reuliving.com/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://reuliving.com/",
+    "source_url": "https://www.reuliving.com/",
+    "quote": "368B, Jln Tun Razak, Taman U Thant"
+   }
+  ]
+ },
+ {
+  "id": "58dfad12-bfb7-535b-9c39-992beb9b751d",
+  "reject": "Duplicate register entry. Same name and same address as 6eb03d5d, which is kept"
+ },
+ {
+  "id": "f09960dc-eea5-5fc4-b1d8-7f290dafd567",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ }
+]

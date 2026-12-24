@@ -1,0 +1,5 @@
+key,provider,phone,whatsapp,website,name_en,name_ms,description_en,category_code,also_provides,postcode,home_based,step_free,transport,nursing_care,dementia_trained,secure_environment,personal_care,stages_served,languages,schedule,cost_min,cost_max,cost_unit,subsidy_accepted,rules,coverage,verified_days_ago,source_url,source_type,scraped_at,verification_status,last_verified_at,notes
+demo-steady,Demo Steady Day Centre,+60300000011,,https://demo-steady.example,Demo Steady Day Centre,Demo Steady Day Centre,,DAY_CARE,,47400,,,,,,,,,,,80,80,per_day,,,,,,,,unverified,,
+demo-moved-phone,Demo New Number Care,+60300000012,,https://demo-moved-phone.example,Demo New Number Care,Demo New Number Care,,DAY_CARE,,47500,,,,,,,,,,,80,80,per_day,,,,,,,,unverified,,
+demo-flaky,Demo Flaky Website Home,+60300000013,,https://demo-flaky.example,Demo Flaky Website Home,Demo Flaky Website Home,,DAY_CARE,,46000,,,,,,,,,,,80,80,per_day,,,,,,,,unverified,,
+demo-vanished,Demo Vanished Centre,+60300000014,,https://demo-vanished.example,Demo Vanished Centre,Demo Vanished Centre,,DAY_CARE,,50000,,,,,,,,,,,80,80,per_day,,,,,,,,unverified,,

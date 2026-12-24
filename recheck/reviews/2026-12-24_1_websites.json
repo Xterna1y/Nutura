@@ -1,0 +1,142 @@
+[
+ {
+  "id": "cfc0d3f2-5507-5c5a-9db6-14ebb1848a8c",
+  "reject": "Same lot and road as Genting Dementia Care Centre, which is already in the list"
+ },
+ {
+  "id": "b41d3e26-8432-566d-bad9-7198f0c934bf",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "d43a7d1a-0eab-572e-a305-b24d8cbb3b8a",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website found. A 2021 news article mentions a nursing centre in a Rawang clinic group, not confirmed as this one",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "c5c0376d-a81f-5cfd-ac64-1019b0019aee",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "no website or social page found in one search",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "8f20876c-aec4-575a-ad6d-4c449a41e166",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "not_stated",
+    "value": "only a third-party listing found (magicpin)",
+    "source_url": "",
+    "quote": ""
+   }
+  ]
+ },
+ {
+  "id": "91109cd7-a7ac-52f0-9994-7eedffa41837",
+  "website": "https://www.lecadia.com/",
+  "phone": "+60392215155",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.lecadia.com/",
+    "source_url": "https://www.lecadia.com/contact/",
+    "quote": "417-425, Jalan Pudu, 55100 Kuala Lumpur"
+   },
+   {
+    "field": "phone",
+    "outcome": "supported",
+    "value": "03-92215155",
+    "source_url": "https://www.lecadia.com/contact/",
+    "quote": "Phone 03-92215155"
+   }
+  ]
+ },
+ {
+  "id": "bf32b348-1359-558e-97df-8be01e483a82",
+  "website": "https://www.seavoynursinghome.com/",
+  "phone": "+60176772460",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.seavoynursinghome.com/",
+    "source_url": "https://www.seavoynursinghome.com/contact-us/",
+    "quote": "No. 18 & 20, Jalan 5/4C, Desa Melawati, 53100"
+   },
+   {
+    "field": "phone",
+    "outcome": "supported",
+    "value": "017-677 2460",
+    "source_url": "https://www.seavoynursinghome.com/contact-us/",
+    "quote": "Call Us +6017-677 2460"
+   }
+  ]
+ },
+ {
+  "id": "94d0b16b-2e35-5537-9d7b-3e79021b9a4e",
+  "website": "https://www.econhealthcare.com/our-presence/malaysia/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://www.econhealthcare.com/our-presence/malaysia/",
+    "source_url": "https://www.econhealthcare.com/our-presence/malaysia/",
+    "quote": "Taman Perling and Puchong"
+   }
+  ]
+ },
+ {
+  "id": "902e4450-5edc-5ff2-bb63-d61897638c56",
+  "website": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "source_url": "https://ielder.asia/pages/aim-healthcare-nursing-home-subang",
+    "quote": "32, Jalan USJ Sentral 3"
+   }
+  ]
+ },
+ {
+  "id": "8fba18f2-3c21-5ff7-bfb8-704735d38f5e",
+  "website": "https://amazinggracecarecentre.com/contact/",
+  "facts": [
+   {
+    "field": "website",
+    "outcome": "supported",
+    "value": "https://amazinggracecarecentre.com/contact/",
+    "source_url": "https://amazinggracecarecentre.com/contact/",
+    "quote": "99, Jalan SS 19/4"
+   },
+   {
+    "field": "address",
+    "outcome": "conflict",
+    "value": "register says 101 Jalan SS 19/4, the site says 99",
+    "source_url": "https://amazinggracecarecentre.com/contact/",
+    "quote": "Address: 99, Jalan SS 19/4"
+   }
+  ]
+ }
+]
