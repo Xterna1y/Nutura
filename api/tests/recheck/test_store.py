@@ -1,6 +1,8 @@
 """Drafts in a real database. Skipped unless TEST_DATABASE_URL is set, like tests/api/test_postgres.py."""
 
 import os
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 import pytest
@@ -148,6 +150,74 @@ def test_register_quotes_social_pages_and_rejects(conn, draft):
     assert "not relevant" in store.review(conn, [{"id": draft, "reject": "duplicate"}], read)[0]
     assert one(conn, draft)["availability"] == "retired"
     assert store.add_drafts(conn, [lead()]) == 0  # it does not come back
+
+
+def meanwhile(change, *values):
+    """Reads the pages while someone else changes the database. Fails if review or collect holds a lock."""
+
+    def slow_read(urls):
+        with store.connect(URL) as other:
+            other.execute("set lock_timeout = '2s'")
+            other.execute(change, values)
+        return read(urls)
+
+    return slow_read
+
+
+APPROVE = "update service set availability = 'active', description_en = 'Checked by a person' where id = %s"
+
+
+@needs_database
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"nursing_care": "yes", "facts": [fact("nursing_care", "nurses on duty")]},
+        {"reject": "duplicate"},
+        {"social_links": {"facebook": "https://fb.com/rawangtest"}},
+        {"facts": [fact("nursing_care", "nurses on duty")]},
+    ],
+)
+def test_a_place_approved_during_a_review_is_left_alone(conn, draft, change):
+    result = store.review(conn, [{"id": draft, **change}], meanwhile(APPROVE, draft))
+    assert result[0].startswith("NOT SAVED RAWANG TEST HOME") and "from draft to active" in result[0]
+    row = one(conn, draft)
+    assert (row["availability"], row["nursing_care"], row["social_links"]) == ("active", "unknown", {})
+    facts = "select 1 from service_fact where service_id = %s and checked_by = 'assistant'"
+    assert conn.execute(facts, [draft]).fetchone() is None
+
+
+@needs_database
+def test_a_review_waits_for_an_approval_that_is_being_saved(conn, draft):
+    waiting = "select 1 from pg_stat_activity where pid = %s and wait_event_type = 'Lock'"
+    with ThreadPoolExecutor(1) as pool, store.connect(URL) as person, store.connect(URL) as watch:
+        watch.autocommit = True
+        person.execute(APPROVE, [draft])
+        saved = pool.submit(store.review, conn, [{"id": draft, "reject": "duplicate"}], read)
+        deadline = time.monotonic() + 10
+        while not watch.execute(waiting, [conn.info.backend_pid]).fetchone():
+            assert time.monotonic() < deadline, "the review never waited"
+            time.sleep(0.02)
+        person.commit()
+        assert saved.result(10)[0].startswith("NOT SAVED")
+    assert one(conn, draft)["availability"] == "active"
+
+
+@needs_database
+@pytest.mark.parametrize(
+    "change",
+    [
+        "update service set availability = 'retired' where id = %s",
+        "update provider set website = 'https://other.example/' where id = %s",
+        "update provider set phone = '+60300000000' where id = %s",
+    ],
+)
+def test_a_place_changed_during_collect_is_left_alone(conn, draft, change):
+    conn.execute("update provider set website = %s where id = %s", [SITE, draft])
+    conn.commit()
+    assert "not saved" in store.collect(conn, [draft], meanwhile(change, draft))[0]
+    assert one(conn, draft)["social_links"] == {}
+    facts = "select 1 from service_fact where service_id = %s and field = 'phones'"
+    assert conn.execute(facts, [draft]).fetchone() is None
 
 
 @needs_database

@@ -118,46 +118,56 @@ def collect(conn: Any, ids: list[str] | None = None, read: Read = fetch.fetch_al
         if home.outcome != "ok":
             out.append(f"{r['name_en']}: {home.outcome.replace('_', ' ')}, {home.detail}")
             continue
-        conn.execute(
-            """delete from service_fact where service_id = %s and checked_by = 'engine'
-               and field not in ('register', 'list', 'why_first', 'note')""",
-            [r["id"]],
-        )
-        numbers: set[str] = set()
-        links: dict[str, set[str]] = {}
-        saved: set[tuple[str, str]] = set()  # headers and footers repeat on every page
-        for url in (r["website"], *more[r["website"]]):
-            if pages[url].outcome != "ok":
+        with conn.transaction():
+            now = conn.execute(
+                """select p.website, p.phone, p.whatsapp
+                   from service s join provider p on p.id = s.provider_id
+                   where s.id = %s and s.availability <> 'retired' for update""",
+                [r["id"]],
+            ).fetchone()
+            if now is None or any(now[k] != r[k] for k in now):
+                out.append(f"{r['name_en']}: not saved, it changed while its website was being read")
                 continue
-            facts = extract.facts(pages[url].html)
-            numbers |= {*facts["phones"], *facts["whatsapp"]}
-            for name in ("phones", "whatsapp", "postcodes", "prices", "hours", "closed", "paused"):
-                value = facts[name]
-                text = value if isinstance(value, str) else ", ".join(f"{v}" for v in value or ())
-                if text and (name, text) not in saved:
-                    saved.add((name, text))
-                    _fact(conn, r["id"], name, "found", "engine", value=text, source_url=url)
-            for site, found in extract.social(pages[url].html).items():
-                fresh = [x for x in found if x not in links.get(site, set())]
-                links.setdefault(site, set()).update(found)
-                if not fresh:
-                    continue
-                _fact(conn, r["id"], site, "found", "engine", value=", ".join(fresh), source_url=url)
-        ours = {extract.phone(r[k] or "") for k in ("phone", "whatsapp")} - {None}
-        if ours:
-            shown = ", ".join(sorted(numbers)) or "none"
-            outcome = "supported" if ours & numbers else "conflict" if numbers else "not_stated"
-            _fact(
-                *(conn, r["id"], "listed_phone", outcome, "engine"),
-                value=f"listed {r['phone'] or r['whatsapp']}, the site has {shown}",
-                source_url=r["website"],
+            conn.execute(
+                """delete from service_fact where service_id = %s and checked_by = 'engine'
+                   and field not in ('register', 'list', 'why_first', 'note')""",
+                [r["id"]],
             )
-        # Two different pages for one site means we cannot tell which is theirs.
-        only = {k: next(iter(v)) for k, v in links.items() if len(v) == 1}
-        conn.execute(
-            "update provider set social_links = %s::jsonb || social_links where id = %s",
-            [json.dumps(only), r["provider_id"]],
-        )
+            numbers: set[str] = set()
+            links: dict[str, set[str]] = {}
+            saved: set[tuple[str, str]] = set()  # headers and footers repeat on every page
+            for url in (r["website"], *more[r["website"]]):
+                if pages[url].outcome != "ok":
+                    continue
+                facts = extract.facts(pages[url].html)
+                numbers |= {*facts["phones"], *facts["whatsapp"]}
+                for name in ("phones", "whatsapp", "postcodes", "prices", "hours", "closed", "paused"):
+                    value = facts[name]
+                    text = value if isinstance(value, str) else ", ".join(f"{v}" for v in value or ())
+                    if text and (name, text) not in saved:
+                        saved.add((name, text))
+                        _fact(conn, r["id"], name, "found", "engine", value=text, source_url=url)
+                for site, found in extract.social(pages[url].html).items():
+                    fresh = [x for x in found if x not in links.get(site, set())]
+                    links.setdefault(site, set()).update(found)
+                    if not fresh:
+                        continue
+                    _fact(conn, r["id"], site, "found", "engine", value=", ".join(fresh), source_url=url)
+            ours = {extract.phone(r[k] or "") for k in ("phone", "whatsapp")} - {None}
+            if ours:
+                shown = ", ".join(sorted(numbers)) or "none"
+                outcome = "supported" if ours & numbers else "conflict" if numbers else "not_stated"
+                _fact(
+                    *(conn, r["id"], "listed_phone", outcome, "engine"),
+                    value=f"listed {r['phone'] or r['whatsapp']}, the site has {shown}",
+                    source_url=r["website"],
+                )
+            # Two different pages for one site means we cannot tell which is theirs.
+            only = {k: next(iter(v)) for k, v in links.items() if len(v) == 1}
+            conn.execute(
+                "update provider set social_links = %s::jsonb || social_links where id = %s",
+                [json.dumps(only), r["provider_id"]],
+            )
         out.append(f"{r['name_en']}: {len(numbers)} numbers, social: {', '.join(links) or 'none'}")
     return out
 
@@ -320,35 +330,37 @@ def _apply(conn: Any, item: Row, row: Row) -> None:
         )
 
 
-def review(conn: Any, items: list[Row], read: Read = fetch.fetch_all) -> list[str]:
-    """Saves the assistant's findings, one place at a time. A place with any problem is not saved at all."""
-    rows = {
-        r["id"]: r
-        for r in conn.execute(
-            """select s.id::text, s.name_en, s.availability as status, s.description_en, s.source_url,
+_REVIEWED = """select s.id::text, s.name_en, s.availability as status, s.description_en, s.source_url,
                       s.provider_id,
                       p.social_links, (select f.value from service_fact f where f.service_id = s.id
                        and f.field = 'register' and f.checked_by = 'engine' limit 1) as register
                from service s join provider p on p.id = s.provider_id
-               where s.id = any(%s::uuid[]) and not s.is_demo and s.availability <> 'retired'""",
-            [[x["id"] for x in items]],
-        ).fetchall()
-    }
-    conn.commit()
+               where s.id = any(%s::uuid[]) and not s.is_demo and s.availability <> 'retired'"""
+
+
+def review(conn: Any, items: list[Row], read: Read = fetch.fetch_all) -> list[str]:
+    """Saves the assistant's findings, one place at a time. A place with any problem is not saved at all."""
+    before = {r["id"]: r for r in conn.execute(_REVIEWED, [[x["id"] for x in items]]).fetchall()}
+    conn.commit()  # do not hold the database while reading websites
     registers = set(REGISTERS.values())
     urls = {f.get("source_url", "") for x in items for f in x.get("facts", [])} - {""} - registers
     pages = read(sorted(urls)) | {u: Page(u, "not_checked", "a register") for u in registers}
     codes, out = _allowed_codes(), []
     for item in items:
-        row = rows.get(item["id"])
-        problems = _check_item(item, row, pages, codes)
-        name = row["name_en"] if row else item["id"]
-        if problems or row is None:
-            out.append(f"NOT SAVED {name}: " + "; ".join(problems))
-            continue
+        old = before.get(item["id"])
         with conn.transaction():
-            _apply(conn, item, row)
-        out.append(f"saved {name}" + (" as not relevant" if item.get("reject") else ""))
+            # Look again and lock it, because a person may have approved it in the meantime.
+            row = conn.execute(_REVIEWED + " for update", [[item["id"]]]).fetchone()
+            problems = _check_item(item, row, pages, codes)
+            if old and row and old["status"] != row["status"]:
+                problems.append(f"it went from {old['status']} to {row['status']} during this review")
+            if not problems and row:
+                _apply(conn, item, row)
+        name = row["name_en"] if row else old["name_en"] if old else item["id"]
+        if problems:
+            out.append(f"NOT SAVED {name}: " + "; ".join(problems))
+        else:
+            out.append(f"saved {name}" + (" as not relevant" if item.get("reject") else ""))
     return out
 
 

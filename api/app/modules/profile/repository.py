@@ -52,7 +52,7 @@ class MemoryProfiles:
                 "granted_at": now,
                 "withdrawn_at": None,
             }
-        elif key in self.store.consents:
+        elif self.has_consent(purpose):
             self.store.consents[key]["withdrawn_at"] = now
         return self.store.consents.get(key)
 
@@ -114,7 +114,15 @@ class PostgresProfiles:
             [self.user_id, kind],
         ).fetchone()
         if not granted:
-            return withdrawn
+            # Withdrawing again changes nothing and gives back the last withdrawal.
+            return (
+                withdrawn
+                or self.conn.execute(
+                    f"""select {_CONSENT} from consent_record where account_id = %s and consent_type = %s
+                        order by given_at desc limit 1""",
+                    [self.user_id, kind],
+                ).fetchone()
+            )
         return self.conn.execute(
             f"""insert into consent_record (account_id, consent_type, policy_version) values (%s, %s, %s)
                 returning {_CONSENT}""",

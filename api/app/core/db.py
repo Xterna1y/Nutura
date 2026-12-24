@@ -16,7 +16,7 @@ from fastapi import Depends, Request
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from app.core.auth import CurrentUser
+from app.core.auth import CurrentUser, unauthorized
 from app.core.config import get_settings
 
 Row = dict[str, Any]
@@ -69,7 +69,11 @@ def get_session(user: CurrentUser, request: Request) -> Iterator[Session]:
     with get_pool().connection() as conn:
         conn.execute("select set_config('request.jwt.claims', %s, true)", [json.dumps(user.claims)])
         conn.execute("set local role authenticated")
-        conn.execute("insert into caregiver_account (id) values (%s) on conflict do nothing", [user.id])
+        try:
+            conn.execute("insert into caregiver_account (id) values (%s) on conflict do nothing", [user.id])
+        except psycopg.errors.ForeignKeyViolation as exc:
+            # The account was deleted, but its token has not expired yet.
+            raise unauthorized() from exc
         if request.method != "GET":
             # One change at a time per caregiver, so two devices cannot save over each other. The second
             # waits here and then sees everything the first one saved.
