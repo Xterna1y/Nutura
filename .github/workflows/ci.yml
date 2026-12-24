@@ -28,8 +28,8 @@ jobs:
           cache: pip
           cache-dependency-path: api/pyproject.toml
       - run: pip install -e "./api[dev]"
-      - run: ruff check api scripts worker
-      - run: ruff format --check api scripts worker
+      - run: ruff check api scripts worker recheck
+      - run: ruff format --check api scripts worker recheck
       - run: mypy app
         working-directory: api
       - name: Prepare the test database

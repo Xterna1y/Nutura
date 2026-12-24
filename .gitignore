@@ -22,3 +22,6 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Recheck engine output. Facts about real places, kept on this computer.
+recheck/data/
