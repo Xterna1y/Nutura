@@ -127,10 +127,11 @@ Live Supabase has 0001 to 0011. Waiting:
 | `0012_drop_google_place.sql` | Removes a column that only older API code reads |
 | `0013_protect_history.sql` | Stops saved answers, results and consents being rewritten, and allows one current result per caregiver |
 | `0014_unknown_stays_unknown.sql` | Changes `subsidy_accepted` from true/false to yes/no/unknown. Old API code cannot read it, so it must go together with the new API code |
+| `0015_fact_checkers.sql` | Renames who checked a fact in `service_fact`, to match the new `recheck` code |
 
 1. Back up (next section).
 2. Stop the API.
-3. Run 0012, 0013 and 0014, in that order. Each one is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
+3. Run 0012, 0013, 0014 and 0015, in that order. Each one is applied completely or not at all, so if one fails, nothing from it was saved. Fix the cause before going on.
 4. Start the API from the new code.
 5. Run the check script. It should say that 0012, 0013 and 0014 seem applied, and show no `PROBLEM`.
 6. Sign in to the app, answer the questions and get results.

@@ -184,7 +184,8 @@ def todo(conn: Any, need: str, limit: int) -> list[Row]:
         "description": """s.description_en = '' and s.availability in ('draft', 'active')
                           and coalesce(p.phone, p.whatsapp, p.website) is not null
                           and (p.website is not null or exists (select 1 from service_fact w
-                          where w.service_id = s.id and w.field = 'website' and w.checked_by = 'assistant'))""",
+                          where w.service_id = s.id and w.field = 'website'
+                            and w.checked_by = 'assistant'))""",
     }[need]
     return conn.execute(
         f"""select s.id::text, s.name_en, s.address, s.category_code, s.availability as status,
