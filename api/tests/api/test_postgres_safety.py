@@ -258,3 +258,15 @@ def test_loading_real_services_again_keeps_what_the_database_decided(scratch):
     assert found[1][:2] == ("active", "stale")
     assert found[2][2] in ("2029-12-31", "2030-01-01")
     assert found[3][:2] == ("active", "verified")  # the file has a newer check
+
+
+def test_a_service_the_file_does_not_verify_is_hidden_again(scratch):
+    load(scratch, "seed_real.sql")
+    held = "select id from service where not is_demo and verification_status = 'unverified' limit 1"
+    one = scratch.execute(held).fetchone()
+    scratch.execute(
+        "update service set verification_status = 'verified', last_verified_at = now() where id = %s", one
+    )
+    load(scratch, "seed_real.sql")
+    status = "select verification_status from service where id = %s"
+    assert scratch.execute(status, one).fetchone() == ("unverified",)

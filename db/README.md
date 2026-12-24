@@ -177,7 +177,7 @@ This was tried on a local PostgreSQL (0011, updated to 0014, then restored), not
 4. For a new service, add its pages to `recheck/sources.csv` so it gets rechecked.
 5. Run `db/seed/seed_real.sql` on the database, then the check script.
 
-Running `seed_real.sql` again is safe for saved results. It keeps a service retired if you retired it in the database, and keeps a verification that is newer than the file's. Everything else about the 20 services goes back to what the file says, so make lasting changes in the CSV. It never removes a service, so taking a row out of the CSV does not hide it. Retire it instead.
+Running `seed_real.sql` again is safe for saved results. It keeps a service retired if you retired it in the database, and between two checks of a verified service it keeps the newer one. A service the file marks `unverified` is hidden, even if you verified it in the database, so record that check in the CSV too. Everything else about the 20 services goes back to what the file says, so make lasting changes in the CSV. It never removes a service, so taking a row out of the CSV does not hide it. Retire it instead.
 
 Photos are in `service_photos.json`. After changing them, run `build_seed.py` and `python -m recheck photos` ([recheck/README.md](../recheck/README.md)).
 

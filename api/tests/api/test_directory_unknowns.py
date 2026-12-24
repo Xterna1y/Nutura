@@ -14,7 +14,7 @@ from app.core.config import REPO_ROOT
 from app.modules.directory import seed_loader
 from app.modules.directory.repository import MemoryDirectory, PostgresDirectory
 from tests.api.test_flow import recommend, save
-from tests.api.test_postgres import DATABASE_URL, pytestmark, real_directory, run, sign_in  # noqa: F401
+from tests.api.test_postgres import DATABASE_URL, pytestmark, real_directory, run, run_memory, sign_in  # noqa: F401
 
 needs_database, pytestmark = pytestmark, []  # only some tests here need it
 MIGRATION = REPO_ROOT / "db/migrations/0014_unknown_stays_unknown.sql"
@@ -93,26 +93,8 @@ def test_languages_are_named_in_the_same_order(sign_in, client, example):  # noq
         reasons = [(i["service_id"], r) for i in items for r in i["reasons"]]
         return {s: r["params"]["languages"] for s, r in reasons if r["code"] == "MATCHED_LANGUAGE"}
 
-    in_postgres, in_memory = named(run(sign_in(), example)), named(run_in_memory(example))
+    in_postgres, in_memory = named(run(sign_in(), example)), named(run_memory(example))
     assert in_postgres == in_memory and any(len(x) > 1 for x in in_memory.values())
-
-
-def run_in_memory(example):
-    from dataclasses import asdict
-    from datetime import date
-
-    from app.domain.engine.pipeline import recommend as engine
-    from app.domain.engine.types import RankingConfig
-    from app.domain.profile import MatchingProfile
-    from app.modules.directory.service import to_engine
-    from app.modules.recommendations.service import reference
-    from tests.api.test_postgres import APPROVED
-
-    services = [to_engine(r) for r in MemoryDirectory().candidates(example["area"]["postcode"])]
-    config = RankingConfig(**codes.load("ranking_config"))
-    return asdict(
-        engine(MatchingProfile(**example), services, APPROVED, [], config, reference(), date.today())
-    )
 
 
 @needs_database

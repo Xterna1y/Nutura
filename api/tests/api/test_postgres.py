@@ -12,6 +12,7 @@ import jwt
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from scripts.check_database import CAREGIVER, LOCKED
 
 from app.core import db
 from app.core.config import REPO_ROOT, Settings, get_settings
@@ -74,11 +75,12 @@ def shape(result):
 
 
 def test_same_results_as_memory_mode(sign_in, client, example):
-    in_memory = run_memory(example)
+    in_memory = shape(run_memory(example))
     assert shape(run(sign_in(), example)) == in_memory
 
 
 def run_memory(example):
+    from dataclasses import asdict
     from datetime import date
 
     from app.core import codes
@@ -89,10 +91,11 @@ def run_memory(example):
     from app.modules.directory.service import to_engine
     from app.modules.recommendations.service import reference
 
-    services = [to_engine(r) for r in MemoryDirectory().candidates("47301")]
+    services = [to_engine(r) for r in MemoryDirectory().candidates(example["area"]["postcode"])]
     config = RankingConfig(**codes.load("ranking_config"))
-    r = recommend(MatchingProfile(**example), services, APPROVED, [], config, reference(), date.today())
-    return [(g, i.service_id, i.display_score) for g in ("confirmed", "unconfirmed") for i in getattr(r, g)]
+    return asdict(
+        recommend(MatchingProfile(**example), services, APPROVED, [], config, reference(), date.today())
+    )
 
 
 @pytest.fixture
@@ -126,7 +129,7 @@ def test_real_services_match_memory_mode(real_directory, sign_in, example):
     assert real_directory.execute(counts).fetchall() == [("unverified", 5), ("verified", 15)]
     client = sign_in()
     found = run(client, example)
-    assert shape(found) == run_memory(example)
+    assert shape(found) == shape(run_memory(example))
     shown = [i for group in ("confirmed", "unconfirmed") for i in found[group]]
     assert shown and all(i["service"]["last_verified_at"] for i in shown)
     unverified = "select id::text from service where not is_demo and verification_status = 'unverified'"
@@ -195,44 +198,6 @@ def test_row_level_security_in_the_database(sign_in, example):
         conn.rollback()
 
 
-# Every table that holds a caregiver's rows, directly or through a parent (Figures 4.2, 4.3 and 4.5).
-CAREGIVER_TABLES = [
-    "caregiver_account",
-    "consent_record",
-    "profile_draft",
-    "care_recipient",
-    "care_profile_version",
-    "profile_need",
-    "profile_service_type",
-    "profile_language",
-    "recommendation_run",
-    "recommendation_item",
-    "item_reason",
-    "run_concern",
-    "shortlist_item",
-    "feedback",
-    "home_profile",
-    "room",
-    "assessment",
-    "media_upload",
-    "derived_media",
-    "concern",
-    "concern_event",
-    "measurement",
-    "fix",
-    "detection",
-]
-# The curator console's tables and the drafts' sources. Nothing in the app may read them yet.
-LOCKED_TABLES = [
-    "curator",
-    "service_verification",
-    "import_batch",
-    "import_row_error",
-    "audit_change",
-    "service_fact",
-]
-
-
 def test_no_caregiver_can_reach_another_caregivers_rows(sign_in, example):
     owner = sign_in()
     run(owner, example)
@@ -297,12 +262,12 @@ def test_no_caregiver_can_reach_another_caregivers_rows(sign_in, example):
         conn.execute("insert into fix (concern_id, advice_code) values (%s, 'FIX_RUG')", [concern])
 
         become(me)
-        for table in CAREGIVER_TABLES:
+        for table in CAREGIVER:
             assert one(f"select count(*) from {table}")[0] > 0, f"the owner sees nothing in {table}"
 
         stranger = sign_in().headers["X-Test-User"]
         become(stranger)
-        for table in CAREGIVER_TABLES:
+        for table in CAREGIVER:
             mine = {"caregiver_account": 1, "consent_record": 2}.get(table, 0)
             assert one(f"select count(*) from {table}")[0] == mine, f"a stranger can read {table}"
 
@@ -365,12 +330,12 @@ def test_no_caregiver_can_reach_another_caregivers_rows(sign_in, example):
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute(sql)
 
-        for table in LOCKED_TABLES:
+        for table in LOCKED:
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute(f"select 1 from {table}")
         conn.execute("reset role")
         conn.execute("set role anon")
-        for table in CAREGIVER_TABLES + LOCKED_TABLES + ["service", "postcode_area"]:
+        for table in CAREGIVER + LOCKED + ["service", "postcode_area"]:
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute(f"select 1 from {table}")
         conn.execute("reset role")
