@@ -96,9 +96,9 @@ def test_mc03_without_an_address_only_home_visits_match(place):
 @pytest.mark.parametrize(
     ("service", "answers", "group", "reason"),
     [
-        (rule("income", "in", "B40"), {"income_band": "M40"}, "excluded", None),
-        (rule("income", "in", "B40"), {"income_band": "B40"}, "confirmed", None),
-        (rule("income", "in", "B40"), {"income_band": "NOT_DISCLOSED"}, "confirmed", "ASK_INCOME"),
+        (rule("income", "in", "RM5000_OR_LESS"), {"income_band": "RM5001_10000"}, "excluded", None),
+        (rule("income", "in", "RM5000_OR_LESS"), {"income_band": "RM5000_OR_LESS"}, "confirmed", None),
+        (rule("income", "in", "RM5000_OR_LESS"), {"income_band": "NOT_DISCLOSED"}, "confirmed", "ASK_INCOME"),
         (rule("oku", "in", "YES"), {"oku_status": "APPLYING"}, "unconfirmed", "UNKNOWN_ELIGIBILITY"),
         (rule("age", "gte", "60"), {"age_band": "A60_64"}, "confirmed", None),
         (rule("age", "gte", "60"), {"age_band": "U60"}, "excluded", None),
@@ -148,9 +148,9 @@ def test_mc07_free_only(place):
 
 
 def test_only_a_confirmed_subsidy_adds_to_the_score(profile):
-    b40 = profile.model_copy(update={"income_band": "B40", "budget_band": "U500"})
+    low = profile.model_copy(update={"income_band": "RM5000_OR_LESS", "budget_band": "U500"})
     score = {
-        x: wc03_affordability(replace(OK, subsidy_accepted=x), b40).value for x in ("yes", "no", "unknown")
+        x: wc03_affordability(replace(OK, subsidy_accepted=x), low).value for x in ("yes", "no", "unknown")
     }
     assert score == {"yes": 0.5, "no": 0.4, "unknown": 0.4}
 
@@ -175,7 +175,7 @@ def test_no_results_offers_the_first_distance_that_helps(profile, config):
 
 
 def test_relaxing_never_offers_a_service_that_fails_another_rule(profile, config):
-    far = replace(OK, distance_km=15, **rule("income", "in", "B40"))
+    far = replace(OK, distance_km=15, **rule("income", "in", "RM5000_OR_LESS"))
     assert recommend(profile, [far], ["DAY_CARE"], [], config, reference(), TODAY).relaxation_options == ()
 
 

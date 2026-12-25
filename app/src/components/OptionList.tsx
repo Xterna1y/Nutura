@@ -20,6 +20,7 @@ export function OptionList({ options, selected, multi, onPress }: Props) {
           <Pressable
             key={o.code}
             accessibilityRole={multi ? 'checkbox' : 'radio'}
+            accessibilityLabel={[label(o.label), o.note].filter(Boolean).join('. ')}
             accessibilityState={{ checked: on }}
             aria-checked={on}
             onPress={() => onPress(o.code)}
@@ -27,7 +28,7 @@ export function OptionList({ options, selected, multi, onPress }: Props) {
           >
             {/* The mark means colour is never the only sign that an option is chosen. */}
             <View style={[styles.mark, { borderRadius: multi ? 6 : 14 }, on && styles.markOn]}>
-              <Text style={styles.tick}>{on ? '✓' : ''}</Text>
+              <Text allowFontScaling={false} style={styles.tick}>{on ? '✓' : ''}</Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.text}>{label(o.label)}</Text>

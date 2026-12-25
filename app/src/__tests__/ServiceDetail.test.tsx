@@ -1,9 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Linking } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { api } from '../api/client';
 import '../i18n';
 import { ServiceDetailScreen } from '../screens/ServiceDetail';
+
+jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => undefined), maxSpeechInputLength: 4000 }));
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useFocusEffect: (effect: () => void) => jest.requireActual('react').useEffect(effect, [effect]),
+}));
 
 const item = {
   service_id: '1',
@@ -24,10 +31,16 @@ const item = {
 };
 
 async function show(detail: Record<string, unknown>, shown: object = item) {
-  const full = { ...item.service, description_en: 'A home.', provider_name: 'Example', unknown_fields: [], photos: [], ...detail };
+  const full = { ...item.service, description_en: 'A home.', provider_name: 'Example', unknown_fields: [], photos: [], rules: [], schedule: [], languages: [], cost_min: null, cost_max: null, cost_unit: 'unknown', step_free: 'unknown', ...detail };
   jest.spyOn(api, 'service').mockResolvedValue(full as never);
   const props = { route: { params: { item: shown } } } as unknown as Parameters<typeof ServiceDetailScreen>[0];
-  await render(<ServiceDetailScreen {...props} />);
+  await render(
+    <SafeAreaProvider
+      initialMetrics={{ frame: { x: 0, y: 0, width: 360, height: 740 }, insets: { top: 24, right: 0, bottom: 48, left: 0 } }}
+    >
+      <ServiceDetailScreen {...props} />
+    </SafeAreaProvider>,
+  );
   await screen.findByText('A home.');
 }
 
@@ -67,5 +80,13 @@ test('shows no score or reasons for a place nobody has verified', async () => {
   await show({ address: null, home_based: false, unknown_fields: ['step_free'] }, place);
   expect(screen.getByText('Not verified yet. Call to check the details.')).toBeTruthy();
   expect(screen.queryByLabelText(/Match score/)).toBeNull();
-  expect(screen.queryByText('Why this suggestion')).toBeNull();
+  expect(screen.queryByText('Why we suggest this')).toBeNull();
+});
+
+test('links to the website and to the source of the details', async () => {
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await show({ website: 'https://example.org', source_url: 'https://example.org/prices' });
+  await fireEvent.press(screen.getByText('Open the website'));
+  await fireEvent.press(screen.getByText('See where these details came from'));
+  expect(openURL.mock.calls.slice(-2).flat()).toEqual(['https://example.org', 'https://example.org/prices']);
 });

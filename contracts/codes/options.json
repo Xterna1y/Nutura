@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "questions": [
     {
-      "id": "A1",
-      "part": "A",
+      "id": "Q1",
+      "step": 1,
       "field": "categories_sought",
       "type": "multi",
       "title": {
@@ -16,8 +16,8 @@
         {
           "code": "MEMORY_CLINIC",
           "label": {
-            "en": "Memory clinic",
-            "ms": "Klinik memori"
+            "en": "Memory clinic or specialist doctor",
+            "ms": "Klinik memori atau doktor pakar"
           },
           "phrases": [
             "memory clinic",
@@ -29,8 +29,8 @@
         {
           "code": "HOME_CARE",
           "label": {
-            "en": "Home care",
-            "ms": "Penjagaan di rumah"
+            "en": "A carer who comes to the home",
+            "ms": "Penjaga yang datang ke rumah"
           },
           "phrases": [
             "home care",
@@ -42,8 +42,8 @@
         {
           "code": "DAY_CARE",
           "label": {
-            "en": "Day care",
-            "ms": "Jagaan harian"
+            "en": "Day care centre",
+            "ms": "Pusat jagaan harian"
           },
           "phrases": [
             "day care",
@@ -55,8 +55,8 @@
         {
           "code": "RESPITE",
           "label": {
-            "en": "Respite care",
-            "ms": "Jagaan gantian"
+            "en": "A short break for me (respite)",
+            "ms": "Rehat untuk saya (jagaan sementara)"
           },
           "phrases": [
             "respite",
@@ -79,8 +79,8 @@
         {
           "code": "REHAB",
           "label": {
-            "en": "Rehabilitation",
-            "ms": "Pemulihan"
+            "en": "Therapy to help them move",
+            "ms": "Terapi untuk membantu pergerakan"
           },
           "phrases": [
             "rehab",
@@ -93,8 +93,8 @@
         {
           "code": "NGO_SUPPORT",
           "label": {
-            "en": "Support group or NGO",
-            "ms": "Kumpulan sokongan atau NGO"
+            "en": "Support groups and charities",
+            "ms": "Kumpulan sokongan dan badan amal"
           },
           "phrases": [
             "support group",
@@ -105,8 +105,8 @@
         {
           "code": "PATIENT_TRANSPORT",
           "label": {
-            "en": "Patient transport",
-            "ms": "Pengangkutan pesakit"
+            "en": "Transport to appointments",
+            "ms": "Pengangkutan ke janji temu"
           },
           "phrases": [
             "transport",
@@ -117,7 +117,7 @@
         {
           "code": "EQUIPMENT_HOME_MOD",
           "label": {
-            "en": "Equipment and home changes",
+            "en": "Equipment and changes to the home",
             "ms": "Peralatan dan ubah suai rumah"
           },
           "phrases": [
@@ -131,8 +131,8 @@
         {
           "code": "SUGGEST",
           "label": {
-            "en": "Suggest for me",
-            "ms": "Cadangkan untuk saya"
+            "en": "Not sure, suggest for me",
+            "ms": "Tidak pasti, cadangkan untuk saya"
           },
           "phrases": [
             "suggest",
@@ -144,66 +144,17 @@
       ]
     },
     {
-      "id": "A2",
-      "part": "A",
-      "field": "caregiver_break",
-      "type": "single",
-      "title": {
-        "en": "Do you need a break or support for yourself?",
-        "ms": "Adakah anda perlukan rehat atau sokongan untuk diri sendiri?"
-      },
-      "required": true,
-      "voice": true,
-      "options": [
-        {
-          "code": "YES",
-          "label": {
-            "en": "Yes",
-            "ms": "Ya"
-          },
-          "phrases": [
-            "yes",
-            "yeah",
-            "yup",
-            "i do"
-          ]
-        },
-        {
-          "code": "LATER",
-          "label": {
-            "en": "Maybe later",
-            "ms": "Mungkin nanti"
-          },
-          "phrases": [
-            "later",
-            "maybe",
-            "not now"
-          ]
-        },
-        {
-          "code": "NO",
-          "label": {
-            "en": "No",
-            "ms": "Tidak"
-          },
-          "phrases": [
-            "no",
-            "nope",
-            "i'm fine",
-            "i am fine"
-          ]
-        }
-      ],
-      "droppable": 2
-    },
-    {
-      "id": "A3",
-      "part": "A",
+      "id": "Q2",
+      "step": 1,
       "field": "distance_limit_km",
       "type": "single",
       "title": {
-        "en": "How far can you travel for care?",
-        "ms": "Berapa jauh anda boleh pergi untuk mendapatkan penjagaan?"
+        "en": "How far away can a service be?",
+        "ms": "Sejauh manakah perkhidmatan boleh berada?"
+      },
+      "help": {
+        "en": "This is a rough straight-line distance. The road may be longer.",
+        "ms": "Ini jarak anggaran garis lurus. Jalan sebenar mungkin lebih jauh."
       },
       "required": true,
       "voice": true,
@@ -212,7 +163,7 @@
           "code": "KM_5",
           "label": {
             "en": "Up to 5 km",
-            "ms": "Sehingga 5 km"
+            "ms": "Hingga 5 km"
           },
           "phrases": [],
           "value": 5,
@@ -225,7 +176,7 @@
           "code": "KM_10",
           "label": {
             "en": "Up to 10 km",
-            "ms": "Sehingga 10 km"
+            "ms": "Hingga 10 km"
           },
           "phrases": [],
           "value": 10,
@@ -238,7 +189,7 @@
           "code": "KM_20",
           "label": {
             "en": "Up to 20 km",
-            "ms": "Sehingga 20 km"
+            "ms": "Hingga 20 km"
           },
           "phrases": [],
           "value": 20,
@@ -250,8 +201,8 @@
         {
           "code": "ANY",
           "label": {
-            "en": "Any distance",
-            "ms": "Mana-mana jarak"
+            "en": "Anywhere in the Klang Valley",
+            "ms": "Di mana-mana di Lembah Klang"
           },
           "phrases": [
             "any distance",
@@ -264,65 +215,17 @@
       ]
     },
     {
-      "id": "A4",
-      "part": "A",
-      "field": "can_escort",
-      "type": "single",
-      "title": {
-        "en": "Can you take them to appointments yourself?",
-        "ms": "Bolehkah anda membawa mereka ke temu janji sendiri?"
-      },
-      "required": true,
-      "voice": true,
-      "options": [
-        {
-          "code": "YES",
-          "label": {
-            "en": "Yes",
-            "ms": "Ya"
-          },
-          "phrases": [
-            "yes",
-            "yeah",
-            "yup",
-            "i can"
-          ]
-        },
-        {
-          "code": "SOMETIMES",
-          "label": {
-            "en": "Sometimes",
-            "ms": "Kadang-kadang"
-          },
-          "phrases": [
-            "sometimes",
-            "depends"
-          ]
-        },
-        {
-          "code": "NO",
-          "label": {
-            "en": "No",
-            "ms": "Tidak"
-          },
-          "phrases": [
-            "no",
-            "nope",
-            "i can't",
-            "i cannot"
-          ]
-        }
-      ],
-      "droppable": 1
-    },
-    {
-      "id": "A5",
-      "part": "A",
+      "id": "Q3",
+      "step": 1,
       "field": "budget_band",
       "type": "single",
       "title": {
         "en": "What is your monthly budget for care?",
-        "ms": "Berapakah bajet bulanan anda untuk penjagaan?"
+        "ms": "Berapakah bajet bulanan anda untuk jagaan?"
+      },
+      "help": {
+        "en": "A rough amount is fine.",
+        "ms": "Anggaran pun memadai."
       },
       "required": true,
       "voice": true,
@@ -330,8 +233,8 @@
         {
           "code": "FREE_ONLY",
           "label": {
-            "en": "Free services only",
-            "ms": "Perkhidmatan percuma sahaja"
+            "en": "Free or subsidised only",
+            "ms": "Percuma atau bersubsidi sahaja"
           },
           "phrases": [
             "free",
@@ -370,8 +273,8 @@
         {
           "code": "RM1500_3000",
           "label": {
-            "en": "RM1,500 to RM3,000",
-            "ms": "RM1,500 hingga RM3,000"
+            "en": "RM1,501 to RM3,000",
+            "ms": "RM1,501 hingga RM3,000"
           },
           "phrases": [],
           "range": [
@@ -408,8 +311,8 @@
       ]
     },
     {
-      "id": "A6",
-      "part": "A",
+      "id": "Q4",
+      "step": 1,
       "field": "schedule_slots",
       "type": "multi",
       "title": {
@@ -418,12 +321,21 @@
       },
       "required": true,
       "voice": true,
+      "visible_when": [
+        {
+          "field": "categories_sought",
+          "not_subset_of": [
+            "MEMORY_CLINIC",
+            "EQUIPMENT_HOME_MOD"
+          ]
+        }
+      ],
       "options": [
         {
           "code": "WEEKDAY_DAY",
           "label": {
-            "en": "Weekdays, daytime",
-            "ms": "Hari bekerja, siang"
+            "en": "Weekday daytime",
+            "ms": "Siang hari bekerja"
           },
           "phrases": [
             "weekday",
@@ -436,7 +348,7 @@
           "code": "EVENING",
           "label": {
             "en": "Evenings",
-            "ms": "Waktu petang dan malam"
+            "ms": "Waktu malam"
           },
           "phrases": [
             "evening",
@@ -483,8 +395,8 @@
         {
           "code": "FLEXIBLE",
           "label": {
-            "en": "Flexible",
-            "ms": "Fleksibel"
+            "en": "Flexible or not sure",
+            "ms": "Fleksibel atau tidak pasti"
           },
           "phrases": [
             "flexible",
@@ -492,42 +404,37 @@
             "anytime"
           ]
         }
-      ],
-      "visible_when": [
-        {
-          "field": "categories_sought",
-          "not_subset_of": [
-            "MEMORY_CLINIC",
-            "EQUIPMENT_HOME_MOD"
-          ]
-        }
       ]
     },
     {
-      "id": "B1",
-      "part": "B",
+      "id": "Q5",
+      "step": 2,
       "field": "postcode",
       "type": "postcode",
       "title": {
-        "en": "Where do they live?",
-        "ms": "Di manakah mereka tinggal?"
+        "en": "Where does the person you care for live?",
+        "ms": "Di manakah orang yang anda jaga tinggal?"
       },
-      "required": true,
-      "voice": false,
-      "options": [],
       "help": {
         "en": "Enter their 5-digit postcode",
         "ms": "Masukkan poskod 5 digit mereka"
-      }
+      },
+      "required": true,
+      "voice": false,
+      "options": []
     },
     {
-      "id": "B2",
-      "part": "B",
+      "id": "Q6",
+      "step": 2,
       "field": "age_band",
       "type": "single",
       "title": {
-        "en": "How old are they?",
-        "ms": "Berapakah umur mereka?"
+        "en": "How old is the person you care for?",
+        "ms": "Berapakah umur orang yang anda jaga?"
+      },
+      "help": {
+        "en": "Some services have an age limit.",
+        "ms": "Sesetengah perkhidmatan ada had umur."
       },
       "required": true,
       "voice": true,
@@ -536,7 +443,7 @@
           "code": "U60",
           "label": {
             "en": "Under 60",
-            "ms": "Bawah 60"
+            "ms": "Bawah 60 tahun"
           },
           "phrases": [],
           "range": [
@@ -548,7 +455,7 @@
           "code": "A60_64",
           "label": {
             "en": "60 to 64",
-            "ms": "60 hingga 64"
+            "ms": "60 hingga 64 tahun"
           },
           "phrases": [],
           "range": [
@@ -560,7 +467,7 @@
           "code": "A65_74",
           "label": {
             "en": "65 to 74",
-            "ms": "65 hingga 74"
+            "ms": "65 hingga 74 tahun"
           },
           "phrases": [],
           "range": [
@@ -571,8 +478,8 @@
         {
           "code": "A75_PLUS",
           "label": {
-            "en": "75 or older",
-            "ms": "75 ke atas"
+            "en": "75 or over",
+            "ms": "75 tahun ke atas"
           },
           "phrases": [],
           "range": [
@@ -584,7 +491,7 @@
           "code": "NOT_DISCLOSED",
           "label": {
             "en": "Prefer not to say",
-            "ms": "Tidak mahu menyatakan"
+            "ms": "Tidak mahu nyatakan"
           },
           "phrases": [
             "prefer not to say",
@@ -595,13 +502,13 @@
       ]
     },
     {
-      "id": "B3",
-      "part": "B",
+      "id": "Q7",
+      "step": 3,
       "field": "mobility",
       "type": "single",
       "title": {
-        "en": "How do they get around?",
-        "ms": "Bagaimanakah mereka bergerak?"
+        "en": "How does the person you care for move around?",
+        "ms": "Bagaimanakah orang yang anda jaga bergerak?"
       },
       "required": true,
       "voice": true,
@@ -609,8 +516,8 @@
         {
           "code": "WALKS_ALONE",
           "label": {
-            "en": "Walks alone",
-            "ms": "Berjalan sendiri"
+            "en": "Walks without help",
+            "ms": "Berjalan tanpa bantuan"
           },
           "phrases": [
             "walks alone",
@@ -623,8 +530,8 @@
         {
           "code": "NEEDS_HELP_OR_AID",
           "label": {
-            "en": "Needs help or a walking aid",
-            "ms": "Perlukan bantuan atau alat berjalan"
+            "en": "Walks with a stick or frame",
+            "ms": "Berjalan dengan tongkat atau alat bantu"
           },
           "phrases": [
             "walking stick",
@@ -648,7 +555,7 @@
           "code": "MOSTLY_BED",
           "label": {
             "en": "Mostly in bed",
-            "ms": "Kebanyakannya di katil"
+            "ms": "Kebanyakan masa di katil"
           },
           "phrases": [
             "in bed",
@@ -673,13 +580,13 @@
       ]
     },
     {
-      "id": "B4",
-      "part": "B",
+      "id": "Q8",
+      "step": 3,
       "field": "recent_fall",
       "type": "single",
       "title": {
-        "en": "Have they fallen in the last 6 months?",
-        "ms": "Pernahkah mereka jatuh dalam 6 bulan lepas?"
+        "en": "Has the person you care for fallen in the last 6 months?",
+        "ms": "Adakah orang yang anda jaga pernah jatuh dalam 6 bulan lepas?"
       },
       "required": true,
       "voice": true,
@@ -728,13 +635,13 @@
       ]
     },
     {
-      "id": "B5",
-      "part": "B",
+      "id": "Q9",
+      "step": 3,
       "field": "wandering",
       "type": "single",
       "title": {
-        "en": "Do they wander or get lost?",
-        "ms": "Adakah mereka merayau atau sesat?"
+        "en": "Does the person you care for wander or get lost?",
+        "ms": "Adakah orang yang anda jaga merayau atau sesat?"
       },
       "required": true,
       "voice": true,
@@ -792,17 +699,30 @@
       ]
     },
     {
-      "id": "B6",
-      "part": "B",
+      "id": "Q10",
+      "step": 3,
       "field": "supervision_need",
       "type": "single",
       "title": {
-        "en": "Can they be left alone safely?",
-        "ms": "Bolehkah mereka ditinggalkan bersendirian dengan selamat?"
+        "en": "Can the person you care for be left alone safely?",
+        "ms": "Bolehkah orang yang anda jaga ditinggalkan sendirian dengan selamat?"
       },
       "required": true,
       "voice": true,
       "options": [
+        {
+          "code": "ALL_DAY",
+          "label": {
+            "en": "Yes, all day",
+            "ms": "Ya, sepanjang hari"
+          },
+          "phrases": [
+            "all day",
+            "whole day",
+            "the whole day",
+            "yes they can"
+          ]
+        },
         {
           "code": "FEW_HOURS",
           "label": {
@@ -817,8 +737,8 @@
         {
           "code": "SHORT_TIME",
           "label": {
-            "en": "Only for a short time",
-            "ms": "Untuk seketika sahaja"
+            "en": "For a short time only",
+            "ms": "Untuk masa yang singkat sahaja"
           },
           "phrases": [
             "short time",
@@ -855,13 +775,13 @@
       ]
     },
     {
-      "id": "B7",
-      "part": "B",
+      "id": "Q11",
+      "step": 3,
       "field": "personal_care",
       "type": "single",
       "title": {
-        "en": "Do they need help with bathing, dressing or the toilet?",
-        "ms": "Adakah mereka perlukan bantuan mandi, berpakaian atau ke tandas?"
+        "en": "Does the person you care for need help to bathe, dress or use the toilet?",
+        "ms": "Adakah orang yang anda jaga perlukan bantuan untuk mandi, berpakaian atau ke tandas?"
       },
       "required": true,
       "voice": true,
@@ -869,7 +789,7 @@
         {
           "code": "NONE",
           "label": {
-            "en": "No help needed",
+            "en": "No help",
             "ms": "Tidak perlu bantuan"
           },
           "phrases": [
@@ -919,13 +839,17 @@
       ]
     },
     {
-      "id": "B8",
-      "part": "B",
+      "id": "Q12",
+      "step": 3,
       "field": "nursing_need",
       "type": "single",
       "title": {
-        "en": "Do they need nursing care, such as tube feeding, wound care or injections?",
-        "ms": "Adakah mereka perlukan penjagaan jururawat, seperti susuan tiub, penjagaan luka atau suntikan?"
+        "en": "Does the person you care for need nursing care?",
+        "ms": "Adakah orang yang anda jaga perlukan jagaan kejururawatan?"
+      },
+      "help": {
+        "en": "For example tube feeding, wound care or injections.",
+        "ms": "Contohnya pemakanan melalui tiub, penjagaan luka atau suntikan."
       },
       "required": true,
       "voice": true,
@@ -973,13 +897,13 @@
       ]
     },
     {
-      "id": "B9",
-      "part": "B",
+      "id": "Q13",
+      "step": 3,
       "field": "languages",
       "type": "multi",
       "title": {
-        "en": "Which languages are they most comfortable with?",
-        "ms": "Bahasa manakah yang paling selesa bagi mereka?"
+        "en": "Which languages is the person you care for most comfortable with?",
+        "ms": "Bahasa apakah yang paling selesa bagi orang yang anda jaga?"
       },
       "required": true,
       "voice": true,
@@ -987,7 +911,7 @@
         {
           "code": "MALAY",
           "label": {
-            "en": "Malay",
+            "en": "Bahasa Melayu",
             "ms": "Bahasa Melayu"
           },
           "phrases": [
@@ -1049,7 +973,7 @@
         {
           "code": "ANY",
           "label": {
-            "en": "Any language",
+            "en": "Any language is fine",
             "ms": "Mana-mana bahasa"
           },
           "phrases": [
@@ -1060,13 +984,17 @@
       ]
     },
     {
-      "id": "B10",
-      "part": "B",
+      "id": "Q14",
+      "step": 4,
       "field": "diagnosis_status",
       "type": "single",
       "title": {
-        "en": "Has a doctor said they have dementia?",
-        "ms": "Adakah doktor mengesahkan mereka menghidap demensia?"
+        "en": "Has a doctor said the person you care for has dementia?",
+        "ms": "Adakah doktor mengesahkan orang yang anda jaga menghidap demensia?"
+      },
+      "help": {
+        "en": "Some services ask for a diagnosis.",
+        "ms": "Sesetengah perkhidmatan memerlukan diagnosis."
       },
       "required": true,
       "voice": true,
@@ -1086,8 +1014,8 @@
         {
           "code": "AWAITING",
           "label": {
-            "en": "Waiting for tests or results",
-            "ms": "Menunggu ujian atau keputusan"
+            "en": "Waiting for an assessment",
+            "ms": "Menunggu penilaian"
           },
           "phrases": [
             "waiting",
@@ -1118,26 +1046,61 @@
             "no idea",
             "unsure"
           ]
+        },
+        {
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu nyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
+          ]
         }
       ]
     },
     {
-      "id": "B11",
-      "part": "B",
+      "id": "Q15",
+      "step": 4,
       "field": "referral_status",
       "type": "single",
       "title": {
         "en": "Do you have a referral letter?",
         "ms": "Adakah anda mempunyai surat rujukan?"
       },
+      "help": {
+        "en": "Some services ask for a letter from a doctor.",
+        "ms": "Sesetengah perkhidmatan memerlukan surat daripada doktor."
+      },
       "required": true,
       "voice": true,
+      "visible_when": [
+        {
+          "any_of": [
+            {
+              "field": "diagnosis_status",
+              "in": [
+                "YES",
+                "AWAITING"
+              ]
+            },
+            {
+              "field": "categories_sought",
+              "has": [
+                "MEMORY_CLINIC"
+              ]
+            }
+          ]
+        }
+      ],
       "options": [
         {
           "code": "HAS_LETTER",
           "label": {
-            "en": "Yes, I have one",
-            "ms": "Ya, ada"
+            "en": "Yes",
+            "ms": "Ya"
           },
           "phrases": [
             "yes",
@@ -1167,35 +1130,50 @@
             "no idea",
             "unsure"
           ]
-        }
-      ],
-      "visible_when": [
+        },
         {
-          "field": "diagnosis_status",
-          "in": [
-            "YES",
-            "AWAITING"
+          "code": "NOT_DISCLOSED",
+          "label": {
+            "en": "Prefer not to say",
+            "ms": "Tidak mahu nyatakan"
+          },
+          "phrases": [
+            "prefer not to say",
+            "rather not say",
+            "skip"
           ]
         }
       ]
     },
     {
-      "id": "B12",
-      "part": "B",
+      "id": "Q16",
+      "step": 4,
       "field": "stage",
       "type": "single",
       "title": {
-        "en": "What stage did the doctor say?",
-        "ms": "Tahap manakah yang dinyatakan oleh doktor?"
+        "en": "What stage of dementia did the doctor say?",
+        "ms": "Apakah tahap demensia yang diberitahu doktor?"
+      },
+      "help": {
+        "en": "This question is optional.",
+        "ms": "Soalan ini adalah pilihan."
       },
       "required": false,
       "voice": true,
+      "visible_when": [
+        {
+          "field": "diagnosis_status",
+          "in": [
+            "YES"
+          ]
+        }
+      ],
       "options": [
         {
           "code": "EARLY",
           "label": {
-            "en": "Early",
-            "ms": "Awal"
+            "en": "Early stage",
+            "ms": "Tahap awal"
           },
           "phrases": [
             "early",
@@ -1205,8 +1183,8 @@
         {
           "code": "MIDDLE",
           "label": {
-            "en": "Middle",
-            "ms": "Pertengahan"
+            "en": "Middle stage",
+            "ms": "Tahap pertengahan"
           },
           "phrases": [
             "middle",
@@ -1216,8 +1194,8 @@
         {
           "code": "LATE",
           "label": {
-            "en": "Late",
-            "ms": "Lewat"
+            "en": "Late stage",
+            "ms": "Tahap akhir"
           },
           "phrases": [
             "late",
@@ -1239,25 +1217,20 @@
             "unsure"
           ]
         }
-      ],
-      "droppable": 3,
-      "visible_when": [
-        {
-          "field": "diagnosis_status",
-          "in": [
-            "YES"
-          ]
-        }
       ]
     },
     {
-      "id": "B13",
-      "part": "B",
+      "id": "Q17",
+      "step": 4,
       "field": "citizenship",
       "type": "single",
       "title": {
-        "en": "Is the person a Malaysian citizen?",
-        "ms": "Adakah mereka warganegara Malaysia?"
+        "en": "Is the person you care for a Malaysian citizen?",
+        "ms": "Adakah orang yang anda jaga warganegara Malaysia?"
+      },
+      "help": {
+        "en": "Some services only accept citizens or residents.",
+        "ms": "Sesetengah perkhidmatan hanya menerima warganegara atau pemastautin."
       },
       "required": true,
       "voice": true,
@@ -1265,8 +1238,8 @@
         {
           "code": "MALAYSIAN",
           "label": {
-            "en": "Yes, Malaysian",
-            "ms": "Ya, warganegara Malaysia"
+            "en": "Citizen",
+            "ms": "Warganegara"
           },
           "phrases": [
             "yes",
@@ -1288,8 +1261,8 @@
         {
           "code": "OTHER",
           "label": {
-            "en": "Other",
-            "ms": "Lain-lain"
+            "en": "Neither",
+            "ms": "Bukan kedua-duanya"
           },
           "phrases": [
             "other",
@@ -1315,7 +1288,7 @@
           "code": "NOT_DISCLOSED",
           "label": {
             "en": "Prefer not to say",
-            "ms": "Tidak mahu menyatakan"
+            "ms": "Tidak mahu nyatakan"
           },
           "phrases": [
             "prefer not to say",
@@ -1326,13 +1299,17 @@
       ]
     },
     {
-      "id": "B14",
-      "part": "B",
+      "id": "Q18",
+      "step": 4,
       "field": "oku_status",
       "type": "single",
       "title": {
-        "en": "Do they have an OKU card?",
-        "ms": "Adakah mereka mempunyai kad OKU?"
+        "en": "Does the person you care for have an OKU card?",
+        "ms": "Adakah orang yang anda jaga mempunyai kad OKU?"
+      },
+      "help": {
+        "en": "Some services are only for card holders.",
+        "ms": "Sesetengah perkhidmatan hanya untuk pemegang kad."
       },
       "required": true,
       "voice": true,
@@ -1352,7 +1329,7 @@
         {
           "code": "APPLYING",
           "label": {
-            "en": "Applying",
+            "en": "Applying for one",
             "ms": "Sedang memohon"
           },
           "phrases": [
@@ -1389,7 +1366,7 @@
           "code": "NOT_DISCLOSED",
           "label": {
             "en": "Prefer not to say",
-            "ms": "Tidak mahu menyatakan"
+            "ms": "Tidak mahu nyatakan"
           },
           "phrases": [
             "prefer not to say",
@@ -1400,48 +1377,73 @@
       ]
     },
     {
-      "id": "B15",
-      "part": "B",
+      "id": "Q19",
+      "step": 4,
       "field": "income_band",
       "type": "single",
       "title": {
-        "en": "Which income group is their household in?",
-        "ms": "Isi rumah mereka dalam kumpulan pendapatan mana?"
+        "en": "What is their household income each month?",
+        "ms": "Berapakah pendapatan isi rumah mereka setiap bulan?"
+      },
+      "help": {
+        "en": "Some services and aid have an income limit.",
+        "ms": "Sesetengah perkhidmatan dan bantuan ada had pendapatan."
       },
       "required": true,
       "voice": true,
       "options": [
         {
-          "code": "B40",
+          "code": "RM5000_OR_LESS",
           "label": {
-            "en": "B40",
-            "ms": "B40"
+            "en": "RM5,000 or less",
+            "ms": "RM5,000 atau kurang"
           },
           "phrases": [
-            "b forty",
-            "b 40"
+            "five thousand or less",
+            "less than five thousand",
+            "below five thousand",
+            "under five thousand",
+            "5000 or less"
+          ],
+          "range": [
+            0,
+            5000
           ]
         },
         {
-          "code": "M40",
+          "code": "RM5001_10000",
           "label": {
-            "en": "M40",
-            "ms": "M40"
+            "en": "RM5,001 to RM10,000",
+            "ms": "RM5,001 hingga RM10,000"
           },
           "phrases": [
-            "m forty",
-            "m 40"
+            "five to ten thousand",
+            "between five and ten thousand",
+            "5000 to 10000",
+            "about eight thousand"
+          ],
+          "range": [
+            5000.01,
+            10000
           ]
         },
         {
-          "code": "T20",
+          "code": "OVER_RM10000",
           "label": {
-            "en": "T20",
-            "ms": "T20"
+            "en": "More than RM10,000",
+            "ms": "Lebih RM10,000"
           },
           "phrases": [
-            "t twenty",
-            "t 20"
+            "more than ten thousand",
+            "over ten thousand",
+            "above ten thousand",
+            "more than 10000",
+            "more than ten thousand a month",
+            "over ten thousand a month"
+          ],
+          "range": [
+            10000.01,
+            1000000
           ]
         },
         {
@@ -1462,12 +1464,115 @@
           "code": "NOT_DISCLOSED",
           "label": {
             "en": "Prefer not to say",
-            "ms": "Tidak mahu menyatakan"
+            "ms": "Tidak mahu nyatakan"
           },
           "phrases": [
             "prefer not to say",
             "rather not say",
             "skip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "step": 5,
+      "field": "caregiver_break",
+      "type": "single",
+      "title": {
+        "en": "Do you need a break or support for yourself?",
+        "ms": "Adakah anda perlukan rehat atau sokongan untuk diri sendiri?"
+      },
+      "required": false,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "i do"
+          ]
+        },
+        {
+          "code": "LATER",
+          "label": {
+            "en": "Maybe later",
+            "ms": "Mungkin nanti"
+          },
+          "phrases": [
+            "later",
+            "maybe",
+            "not now"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope",
+            "i'm fine",
+            "i am fine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "step": 5,
+      "field": "can_escort",
+      "type": "single",
+      "title": {
+        "en": "Can you take the person you care for to appointments yourself?",
+        "ms": "Bolehkah anda membawa sendiri orang yang anda jaga ke janji temu?"
+      },
+      "required": false,
+      "voice": true,
+      "options": [
+        {
+          "code": "YES",
+          "label": {
+            "en": "Yes",
+            "ms": "Ya"
+          },
+          "phrases": [
+            "yes",
+            "yeah",
+            "yup",
+            "i can"
+          ]
+        },
+        {
+          "code": "SOMETIMES",
+          "label": {
+            "en": "Sometimes",
+            "ms": "Kadang-kadang"
+          },
+          "phrases": [
+            "sometimes",
+            "depends"
+          ]
+        },
+        {
+          "code": "NO",
+          "label": {
+            "en": "No",
+            "ms": "Tidak"
+          },
+          "phrases": [
+            "no",
+            "nope",
+            "i can't",
+            "i cannot"
           ]
         }
       ]

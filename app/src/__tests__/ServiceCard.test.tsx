@@ -35,6 +35,20 @@ test('shows everything the handover asks for on a card', async () => {
   expect(screen.getByText(/Speaks Mandarin/)).toBeTruthy();
   expect(screen.getByText(/Details checked 1 Dec 2026 · Demo data/)).toBeTruthy();
   expect(screen.queryByText(/%/)).toBeNull();
+  expect(screen.getByText(/See details/)).toBeTruthy();
+  expect(screen.getAllByRole('button')).toHaveLength(1);
+});
+
+test('a match shows one reason that fits and one that does not', async () => {
+  const reasons = [
+    { code: 'MATCHED_BUDGET', params: {} },
+    { code: 'MATCHED_LANGUAGE', params: { languages: ['MANDARIN'] } },
+    { code: 'UNMET_SCHEDULE', params: {} },
+  ];
+  await render(<ServiceCard item={{ ...item, reasons }} toCheck={false} onPress={() => undefined} />);
+  expect(screen.getByText(/Within your monthly budget/)).toBeTruthy();
+  expect(screen.getByText(/^– Does not cover all the times/)).toBeTruthy();
+  expect(screen.queryByText(/Speaks Mandarin/)).toBeNull();
 });
 
 test('labels a service nobody has verified, and makes up no date or distance', async () => {

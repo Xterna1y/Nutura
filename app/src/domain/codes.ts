@@ -13,7 +13,8 @@ import type { Condition, SuggestionRule } from './rules';
 export type Option = { code: string; label: Label; value?: string | number };
 export type Question = {
   id: string;
-  part: 'A' | 'B';
+  /** 1 to 4 are the four steps; 5 is the optional questions offered at the end. */
+  step: 1 | 2 | 3 | 4 | 5;
   field: string;
   type: 'single' | 'multi' | 'postcode';
   title: Label;
@@ -38,5 +39,10 @@ const finder = (list: Coded[]) => {
 };
 export const categoryLabel = finder(categories);
 export const concernLabel = finder(concerns);
-export const suggestionLabel = finder(suggestions);
+/** Today's name, and the name the team agreed on 21 December. The contracts and the API may use either. */
+export const isHomeConcern = (code: string) => code === 'HOME_CONCERN' || code === 'BOOST_HOME_CONCERN';
+const homeSuggestion = suggestions.find((s) => isHomeConcern(s.code))!;
+const bySuggestion = finder(suggestions);
+export const suggestionLabel = (code: string) =>
+  isHomeConcern(code) ? homeSuggestion.label : bySuggestion(code);
 export const languageLabel = finder(questions.find((q) => q.field === 'languages')?.options ?? []);

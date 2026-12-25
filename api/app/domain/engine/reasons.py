@@ -1,4 +1,4 @@
-"""Orders the reasons shown in "Why this suggestion". The text lives in contracts/codes/reasons.json."""
+"""Orders the reasons shown in "Why this suggestion". The text lives in the app (app/src/i18n)."""
 
 from app.domain.engine.types import Check, Reason, Score, Service
 

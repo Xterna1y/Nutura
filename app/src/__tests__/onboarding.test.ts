@@ -20,9 +20,11 @@ test('the answers build the handover example profile', () => {
 
 test('questions appear only when they apply', () => {
   expect(ids(answers)).toHaveLength(questions.length);
-  expect(ids({ ...answers, categories_sought: ['MEMORY_CLINIC'] })).not.toContain('A6');
+  expect(ids({ ...answers, categories_sought: ['MEMORY_CLINIC'] })).not.toContain('Q4');
   const worried: Answers = { ...answers, diagnosis_status: 'WORRIED' };
-  expect(ids(worried)).not.toEqual(expect.arrayContaining(['B11']));
+  expect(ids(worried)).not.toEqual(expect.arrayContaining(['Q15', 'Q16']));
+  // A memory clinic needs a referral letter, so Q15 is asked even without a diagnosis.
+  expect(ids({ ...worried, categories_sought: ['MEMORY_CLINIC'] })).toContain('Q15');
   expect(buildProfile(worried, {})).not.toHaveProperty('referral_status');
 });
 

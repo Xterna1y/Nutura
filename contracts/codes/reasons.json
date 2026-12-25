@@ -1,266 +1,134 @@
 [
   {
     "code": "HOME_CONCERN",
-    "kind": "boost",
-    "text": {
-      "en": "Suggested because of your home check (+{{points}} points)",
-      "ms": "Dicadangkan kerana semakan rumah anda (+{{points}} mata)"
-    }
+    "kind": "boost"
   },
   {
     "code": "MATCHED_CATEGORY",
-    "kind": "matched",
-    "text": {
-      "en": "Offers {{category}}",
-      "ms": "Menawarkan {{category}}"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_HOME_BASED",
-    "kind": "matched",
-    "text": {
-      "en": "Comes to your home",
-      "ms": "Datang ke rumah anda"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_DISTANCE",
-    "kind": "matched",
-    "text": {
-      "en": "About {{km}} km away",
-      "ms": "Kira-kira {{km}} km"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_FREE",
-    "kind": "matched",
-    "text": {
-      "en": "Free service",
-      "ms": "Perkhidmatan percuma"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_BUDGET",
-    "kind": "matched",
-    "text": {
-      "en": "Within your monthly budget",
-      "ms": "Dalam bajet bulanan anda"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_LANGUAGE",
-    "kind": "matched",
-    "text": {
-      "en": "Speaks {{languages}}",
-      "ms": "Bertutur {{languages}}"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_SCHEDULE",
-    "kind": "matched",
-    "text": {
-      "en": "Open when you need help",
-      "ms": "Dibuka pada waktu yang anda perlukan"
-    }
+    "kind": "matched"
   },
   {
     "code": "MATCHED_DEMENTIA_CARE",
-    "kind": "matched",
-    "text": {
-      "en": "Staff trained in dementia care",
-      "ms": "Kakitangan terlatih dalam penjagaan demensia"
-    }
+    "kind": "matched"
   },
   {
     "code": "UNMET_BUDGET",
-    "kind": "unmet",
-    "text": {
-      "en": "Costs more than your budget",
-      "ms": "Kos melebihi bajet anda"
-    }
+    "kind": "unmet"
   },
   {
     "code": "UNMET_LANGUAGE",
-    "kind": "unmet",
-    "text": {
-      "en": "Does not list a language you chose",
-      "ms": "Bahasa pilihan anda tidak disenaraikan"
-    }
+    "kind": "unmet"
   },
   {
     "code": "UNMET_SCHEDULE",
-    "kind": "unmet",
-    "text": {
-      "en": "Does not cover all the times you need",
-      "ms": "Tidak meliputi semua waktu yang anda perlukan"
-    }
+    "kind": "unmet"
   },
   {
     "code": "UNKNOWN_VERIFICATION",
-    "kind": "unknown",
-    "text": {
-      "en": "We have not verified this service yet",
-      "ms": "Kami belum mengesahkan perkhidmatan ini"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_ACCESS",
-    "kind": "unknown",
-    "text": {
-      "en": "Wheelchair access not confirmed",
-      "ms": "Akses kerusi roda belum disahkan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_ELIGIBILITY",
-    "kind": "unknown",
-    "text": {
-      "en": "Eligibility not confirmed: {{attribute}}",
-      "ms": "Kelayakan belum disahkan: {{attribute}}"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_CARE",
-    "kind": "unknown",
-    "text": {
-      "en": "Not confirmed: {{capability}}",
-      "ms": "Belum disahkan: {{capability}}"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_COST",
-    "kind": "unknown",
-    "text": {
-      "en": "Cost not listed",
-      "ms": "Kos tidak disenaraikan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_COST_UNIT",
-    "kind": "unknown",
-    "text": {
-      "en": "Charged {{unit}}, so ask about the monthly cost",
-      "ms": "Caj {{unit}}, jadi tanya tentang kos bulanan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_SUBSIDY",
-    "kind": "unknown",
-    "text": {
-      "en": "Not free, so ask if a subsidy is available",
-      "ms": "Tidak percuma, jadi tanya sama ada subsidi disediakan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_LANGUAGE",
-    "kind": "unknown",
-    "text": {
-      "en": "Languages not listed",
-      "ms": "Bahasa tidak disenaraikan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "UNKNOWN_SCHEDULE",
-    "kind": "unknown",
-    "text": {
-      "en": "Opening times not listed",
-      "ms": "Waktu operasi tidak disenaraikan"
-    }
+    "kind": "unknown"
   },
   {
     "code": "ASK_AGE",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about the age requirement",
-      "ms": "Tanya tentang syarat umur"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_CITIZENSHIP",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about the citizenship requirement",
-      "ms": "Tanya tentang syarat kewarganegaraan"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_INCOME",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about the income requirement",
-      "ms": "Tanya tentang syarat pendapatan"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_OKU",
-    "kind": "ask",
-    "text": {
-      "en": "Ask if an OKU card is needed",
-      "ms": "Tanya sama ada kad OKU diperlukan"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_DIAGNOSIS",
-    "kind": "ask",
-    "text": {
-      "en": "Ask if a diagnosis is needed",
-      "ms": "Tanya sama ada diagnosis diperlukan"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_REFERRAL",
-    "kind": "ask",
-    "text": {
-      "en": "Ask if a referral letter is needed",
-      "ms": "Tanya sama ada surat rujukan diperlukan"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_MOBILITY",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about step-free access if they need it",
-      "ms": "Tanya tentang akses tanpa tangga jika perlu"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_NURSING",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about nursing care if they need it",
-      "ms": "Tanya tentang penjagaan jururawat jika perlu"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_WANDERING",
-    "kind": "ask",
-    "text": {
-      "en": "Ask how they keep people who wander safe",
-      "ms": "Tanya cara mereka menjaga orang yang merayau"
-    }
+    "kind": "ask"
   },
   {
     "code": "ASK_BUDGET",
-    "kind": "ask",
-    "text": {
-      "en": "Ask about the monthly cost",
-      "ms": "Tanya tentang kos bulanan"
-    }
+    "kind": "ask"
   },
   {
     "code": "RELAXED_DISTANCE",
-    "kind": "info",
-    "text": {
-      "en": "Further than the {{km}} km you chose",
-      "ms": "Lebih jauh daripada {{km}} km yang anda pilih"
-    }
+    "kind": "relaxed"
   },
   {
     "code": "VERIFIED_ON",
-    "kind": "info",
-    "text": {
-      "en": "Details checked {{date}}",
-      "ms": "Butiran disemak {{date}}"
-    }
+    "kind": "info"
   }
 ]

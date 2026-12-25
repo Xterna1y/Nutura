@@ -67,7 +67,8 @@ def wc03_affordability(s: Service, p: MatchingProfile) -> Score:
         over = _fee_band(fee) - BUDGET_ORDER.index(p.budget_band)
         value = 1.0 if over <= 0 else 0.4 if over == 1 else 0.0
         reasons = (Reason("MATCHED_BUDGET" if over <= 0 else "UNMET_BUDGET"),)
-    if p.income_band == "B40" and s.subsidy_accepted == "yes":
+    # RM5,000 a month is the JKM allowance limit the report cites (decision 44).
+    if p.income_band == "RM5000_OR_LESS" and s.subsidy_accepted == "yes":
         value = min(1.0, value + 0.1)
     return Score("WC-03", value, reasons)
 

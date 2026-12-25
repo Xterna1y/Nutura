@@ -4,11 +4,13 @@
  */
 import type { Interpretation } from '../api/types';
 
-export const TIMING = { noSpeechMs: 8000, silenceMs: 2250, maxMs: 10000 } as const;
+/** Report decision 36: 5 s with no speech is a failed try; stop 2 s after the last word. */
+export const TIMING = { noSpeechMs: 5000, silenceMs: 2000, maxMs: 10000 } as const;
 export const MAX_FAILED = 2;
+const MAX_CHOICES = 3;
 
 export type VoiceState = {
-  step: 'idle' | 'listening' | 'confirm' | 'choose' | 'retry' | 'tapOnly';
+  step: 'idle' | 'listening' | 'recognising' | 'confirm' | 'choose' | 'retry' | 'tapOnly';
   failed: number;
   /** Codes to read back (confirm) or to offer (choose). */
   codes: string[];
@@ -18,6 +20,7 @@ export type VoiceState = {
 
 export type VoiceEvent =
   | { type: 'start' }
+  | { type: 'stopped' }
   | { type: 'heard'; result: Interpretation }
   | { type: 'noSpeech' }
   | { type: 'error' }
@@ -38,12 +41,16 @@ export function voiceReducer(state: VoiceState, event: VoiceEvent): VoiceState {
   switch (event.type) {
     case 'start':
       return { ...state, step: 'listening', codes: [] };
+    case 'stopped':
+      return { ...state, step: 'recognising' };
     case 'heard': {
       const { confidence, option_codes, alternatives, command } = event.result;
       // "Repeat" and "back" are handled by the screen and are not failed attempts.
       if (command) return { ...state, step: 'idle', codes: [] };
       if (confidence < 0.6 || option_codes.length === 0) return fail(state);
-      if (confidence < 0.85) return { ...state, step: 'choose', codes: [...option_codes, ...alternatives] };
+      const closest = [...option_codes, ...alternatives].slice(0, MAX_CHOICES);
+      // One unsure answer has nothing to choose between, so it is read back like a sure one.
+      if (confidence < 0.85 && closest.length > 1) return { ...state, step: 'choose', codes: closest };
       return { ...state, step: 'confirm', codes: option_codes };
     }
     case 'noSpeech':

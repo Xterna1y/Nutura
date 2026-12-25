@@ -55,10 +55,19 @@ def test_profile_errors_name_each_field(client, example):
 
 
 def test_hidden_questions(client, example):
-    # A6 is skipped for clinic-only requests. B11 and B12 are skipped without a diagnosis.
-    example.update(categories_sought=["MEMORY_CLINIC"], schedule_slots=[], diagnosis_status="WORRIED")
+    # Q4 is skipped for equipment-only requests. Q15 and Q16 are skipped without a diagnosis.
+    example.update(categories_sought=["EQUIPMENT_HOME_MOD"], schedule_slots=[], diagnosis_status="WORRIED")
     example.pop("referral_status")
     save(client, example)
+
+
+def test_memory_clinic_asks_for_referral(client, example):
+    # A memory clinic needs a referral letter, so Q15 is asked even without a diagnosis.
+    example.update(categories_sought=["MEMORY_CLINIC"], schedule_slots=[], diagnosis_status="WORRIED")
+    example.pop("referral_status")
+    r = client.post("/v1/profile/versions", json=example)
+    assert r.status_code == 422
+    assert {(f["field"], f["code"]) for f in r.json()["error"]["fields"]} == {("referral_status", "REQUIRED")}
 
 
 def test_recommendations(client, example):
@@ -66,7 +75,7 @@ def test_recommendations(client, example):
     assert run["status"] == "current"
     assert run["confirmed"] and run["unconfirmed"]
     shown = names(run["confirmed"]) + names(run["unconfirmed"])
-    assert not any("Harapan" in n for n in shown)  # B40 only, and this profile is M40
+    assert not any("Harapan" in n for n in shown)  # RM5,000 or less only, and this profile is above that
     assert [i["rank"] for i in run["confirmed"]] == list(range(1, len(run["confirmed"]) + 1))
     assert all(i["service"]["is_demo"] for i in run["confirmed"])
     assert client.get("/v1/recommendations/current").json() == run
@@ -75,8 +84,8 @@ def test_recommendations(client, example):
     assert detail["unknown_fields"]
 
 
-def test_b40_service_appears_for_b40(client, example):
-    run = recommend(client, save(client, {**example, "income_band": "B40"}))
+def test_low_income_service_appears_for_low_income(client, example):
+    run = recommend(client, save(client, {**example, "income_band": "RM5000_OR_LESS"}))
     assert any("Harapan" in n for n in names(run["confirmed"]))
 
 

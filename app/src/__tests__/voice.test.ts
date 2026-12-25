@@ -19,6 +19,12 @@ test('a less certain answer offers a choice', () => {
   });
 });
 
+test('an unsure answer offers 3 choices at most, and a single one is read back', () => {
+  const many = heard(0.7, ['A'], { alternatives: ['B', 'C', 'D'] });
+  expect(after(start, many)).toMatchObject({ step: 'choose', codes: ['A', 'B', 'C'] });
+  expect(after(start, heard(0.7, ['A']))).toMatchObject({ step: 'confirm', codes: ['A'] });
+});
+
 test('two failed tries of any kind switch the question to tap', () => {
   expect(after(start, { type: 'noSpeech' })).toMatchObject({ step: 'retry', failed: 1 });
   expect(after(start, heard(0.9), { type: 'saidNo' }, start, heard(0.3))).toMatchObject({ step: 'tapOnly' });

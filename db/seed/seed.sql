@@ -168,7 +168,7 @@ insert into service_schedule (service_id, slot_code) values
   ('b9241cd7-8b01-545a-9b65-1d4f4a58683b', 'WEEKEND');
 
 insert into eligibility_rule (service_id, attribute, operator, value) values
-  ('356e40f7-3331-5017-9745-a750644ebf59', 'income', 'in', '["B40"]'),
+  ('356e40f7-3331-5017-9745-a750644ebf59', 'income', 'in', '["RM5000_OR_LESS"]'),
   ('6343e907-3384-521a-8760-1466634621f8', 'citizenship', 'unknown', '[]'),
   ('2b3b6fce-43c9-5f49-ac20-55cb75860374', 'age', 'gte', '["60"]'),
   ('472e3a70-762b-51ef-a3ba-9d43a533e37f', 'referral', 'in', '["HAS_LETTER"]'),
