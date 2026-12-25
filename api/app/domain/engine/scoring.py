@@ -40,7 +40,10 @@ def wc01_need_fit(s: Service, p: MatchingProfile, approved: frozenset[str], conf
 def wc02_proximity(s: Service, p: MatchingProfile, config: RankingConfig, relaxed_km: int | None) -> Score:
     if s.comes_to_home:
         return Score("WC-02", 1.0, (Reason("MATCHED_HOME_BASED"),))
-    near = (Reason("MATCHED_DISTANCE", {"km": round(s.distance_km, 1)}),)
+    # Past the distance they chose, MC-03 adds RELAXED_DISTANCE instead (decision 11).
+    chosen = p.distance_limit_km
+    fits = chosen == "ANY" or s.distance_km <= chosen
+    near = (Reason("MATCHED_DISTANCE", {"km": round(s.distance_km, 1)}),) if fits else ()
     if s.transport == "yes" and p.can_escort in ("SOMETIMES", "NO"):
         return Score("WC-02", 1.0, near)
     limit = distance_limit(p, relaxed_km) or config.parameters["any_distance_km"]

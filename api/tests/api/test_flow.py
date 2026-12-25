@@ -133,8 +133,8 @@ def test_home_check_boosts_after_refresh(client, example):
     assert old.keys() == new.keys()
     assert all(new[k]["display_score"] >= v for k, v in old.items())
     boosted = [i for i in new.values() if i["boost"] > 0]
-    assert boosted and all(i["reasons"][0]["code"] == "HOME_CONCERN" for i in boosted)
-    assert {"code": "EQUIPMENT_HOME_MOD", "because": "HOME_CONCERN"} in after["suggested_categories"]
+    assert boosted and all(i["reasons"][0]["code"] == "BOOST_HOME_CONCERN" for i in boosted)
+    assert {"code": "EQUIPMENT_HOME_MOD", "because": "BOOST_HOME_CONCERN"} in after["suggested_categories"]
 
 
 def test_manual_report_starts_confirmed(client):

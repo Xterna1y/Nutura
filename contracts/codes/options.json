@@ -23,7 +23,12 @@
             "memory clinic",
             "clinic",
             "doctor",
-            "specialist"
+            "specialist",
+            "klinik",
+            "klinik ingatan",
+            "doktor",
+            "doktor pakar",
+            "pakar"
           ]
         },
         {
@@ -36,7 +41,12 @@
             "home care",
             "carer at home",
             "come to the house",
-            "helper at home"
+            "helper at home",
+            "jaga di rumah",
+            "jaga kat rumah",
+            "penjaga di rumah",
+            "penjaga datang rumah",
+            "datang ke rumah"
           ]
         },
         {
@@ -49,7 +59,11 @@
             "day care",
             "daycare",
             "day centre",
-            "day center"
+            "day center",
+            "jagaan siang",
+            "pusat jagaan harian",
+            "pusat harian",
+            "taska warga emas"
           ]
         },
         {
@@ -61,7 +75,11 @@
           "phrases": [
             "respite",
             "short stay",
-            "short break"
+            "short break",
+            "respite care",
+            "jagaan sementara",
+            "jaga sementara",
+            "rehat sekejap"
           ]
         },
         {
@@ -73,7 +91,10 @@
           "phrases": [
             "nursing home",
             "care home",
-            "residential"
+            "residential",
+            "pusat jagaan",
+            "rumah orang tua",
+            "rumah warga emas"
           ]
         },
         {
@@ -87,7 +108,10 @@
             "rehabilitation",
             "physiotherapy",
             "physio",
-            "therapy"
+            "therapy",
+            "fisioterapi",
+            "fisio",
+            "terapi"
           ]
         },
         {
@@ -99,7 +123,10 @@
           "phrases": [
             "support group",
             "ngo",
-            "charity"
+            "charity",
+            "kumpulan sokongan",
+            "badan amal",
+            "persatuan"
           ]
         },
         {
@@ -111,7 +138,10 @@
           "phrases": [
             "transport",
             "ambulance",
-            "ride"
+            "ride",
+            "pengangkutan",
+            "ambulans",
+            "kenderaan"
           ]
         },
         {
@@ -125,7 +155,11 @@
             "grab bar",
             "wheelchair rental",
             "home modification",
-            "home changes"
+            "home changes",
+            "peralatan",
+            "palang pemegang",
+            "sewa kerusi roda",
+            "ubah suai rumah"
           ]
         },
         {
@@ -138,7 +172,13 @@
             "suggest",
             "suggest for me",
             "not sure",
-            "don't know"
+            "don't know",
+            "cadangkan",
+            "tolong cadangkan",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -165,7 +205,14 @@
             "yes",
             "yeah",
             "yup",
-            "i do"
+            "i do",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "boleh",
+            "nak",
+            "mahu"
           ]
         },
         {
@@ -177,7 +224,10 @@
           "phrases": [
             "later",
             "maybe",
-            "not now"
+            "not now",
+            "nanti",
+            "lain kali",
+            "mungkin"
           ]
         },
         {
@@ -190,7 +240,11 @@
             "no",
             "nope",
             "i'm fine",
-            "i am fine"
+            "i am fine",
+            "tidak",
+            "tidak nak",
+            "tidak mahu",
+            "tidak apa"
           ]
         }
       ],
@@ -257,7 +311,11 @@
             "any distance",
             "anywhere",
             "doesn't matter",
-            "any"
+            "any",
+            "mana mana",
+            "tidak kisah",
+            "jauh pun boleh",
+            "tiada had"
           ],
           "value": "ANY"
         }
@@ -285,7 +343,12 @@
             "yes",
             "yeah",
             "yup",
-            "i can"
+            "i can",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "boleh"
           ]
         },
         {
@@ -296,7 +359,11 @@
           },
           "phrases": [
             "sometimes",
-            "depends"
+            "depends",
+            "kadang",
+            "kadang kadang boleh",
+            "tengok keadaan",
+            "bergantung"
           ]
         },
         {
@@ -309,7 +376,10 @@
             "no",
             "nope",
             "i can't",
-            "i cannot"
+            "i cannot",
+            "tidak",
+            "tidak boleh",
+            "tidak dapat"
           ]
         }
       ],
@@ -336,7 +406,11 @@
           "phrases": [
             "free",
             "free only",
-            "no budget"
+            "no budget",
+            "percuma",
+            "yang percuma",
+            "tiada bajet",
+            "tiada duit"
           ],
           "range": [
             0,
@@ -402,7 +476,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -429,7 +507,15 @@
             "weekday",
             "weekdays",
             "daytime",
-            "office hours"
+            "office hours",
+            "hari bekerja",
+            "hari biasa",
+            "waktu siang",
+            "siang",
+            "waktu pejabat",
+            "isnin sampai jumaat",
+            "isnin hingga jumaat",
+            "monday to friday"
           ]
         },
         {
@@ -440,7 +526,9 @@
           },
           "phrases": [
             "evening",
-            "evenings"
+            "evenings",
+            "petang",
+            "waktu petang"
           ]
         },
         {
@@ -453,7 +541,9 @@
             "weekend",
             "weekends",
             "saturday",
-            "sunday"
+            "sunday",
+            "sabtu",
+            "ahad"
           ]
         },
         {
@@ -464,7 +554,10 @@
           },
           "phrases": [
             "overnight",
-            "at night"
+            "at night",
+            "waktu malam",
+            "bermalam",
+            "tidur sana"
           ]
         },
         {
@@ -477,7 +570,10 @@
             "24 hours",
             "twenty four hours",
             "all day and night",
-            "round the clock"
+            "round the clock",
+            "dua puluh empat jam",
+            "siang malam",
+            "sepanjang masa"
           ]
         },
         {
@@ -489,7 +585,10 @@
           "phrases": [
             "flexible",
             "any time",
-            "anytime"
+            "anytime",
+            "bila bila",
+            "bila bila masa",
+            "tidak kisah"
           ]
         }
       ],
@@ -589,7 +688,11 @@
           "phrases": [
             "prefer not to say",
             "rather not say",
-            "skip"
+            "skip",
+            "tidak mahu cakap",
+            "tidak mahu beritahu",
+            "rahsia",
+            "langkau"
           ]
         }
       ]
@@ -617,7 +720,10 @@
             "walk alone",
             "walks by himself",
             "walks by herself",
-            "no help"
+            "no help",
+            "jalan sendiri",
+            "boleh jalan sendiri",
+            "tidak perlu bantuan"
           ]
         },
         {
@@ -631,7 +737,12 @@
             "walker",
             "walking frame",
             "needs help",
-            "cane"
+            "cane",
+            "tongkat",
+            "perlu bantuan",
+            "kena papah",
+            "kena pimpin",
+            "alat berjalan"
           ]
         },
         {
@@ -641,7 +752,8 @@
             "ms": "Menggunakan kerusi roda"
           },
           "phrases": [
-            "wheelchair"
+            "wheelchair",
+            "kerusi roda"
           ]
         },
         {
@@ -653,7 +765,11 @@
           "phrases": [
             "in bed",
             "bedridden",
-            "mostly in bed"
+            "mostly in bed",
+            "atas katil",
+            "di katil",
+            "terlantar",
+            "baring saja"
           ]
         },
         {
@@ -667,7 +783,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -695,7 +815,16 @@
             "yeah",
             "yup",
             "fell",
-            "has fallen"
+            "has fallen",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "ada",
+            "jatuh",
+            "ada jatuh",
+            "pernah jatuh",
+            "baru jatuh"
           ]
         },
         {
@@ -708,7 +837,14 @@
             "no",
             "nope",
             "has not",
-            "hasn't"
+            "hasn't",
+            "tidak",
+            "tiada",
+            "tidak jatuh",
+            "tidak pernah",
+            "tidak pernah jatuh",
+            "tiada jatuh",
+            "belum pernah"
           ]
         },
         {
@@ -722,7 +858,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -747,7 +887,10 @@
           },
           "phrases": [
             "never",
-            "no"
+            "no",
+            "tidak",
+            "tiada",
+            "tidak pernah merayau"
           ]
         },
         {
@@ -759,7 +902,12 @@
           "phrases": [
             "sometimes",
             "once in a while",
-            "yes"
+            "yes",
+            "kadang",
+            "sekali sekala",
+            "jarang",
+            "ya",
+            "ada"
           ]
         },
         {
@@ -772,7 +920,11 @@
             "often",
             "a lot",
             "all the time",
-            "every day"
+            "every day",
+            "selalu",
+            "banyak kali",
+            "setiap hari",
+            "hari hari"
           ]
         },
         {
@@ -786,7 +938,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -811,7 +967,9 @@
           },
           "phrases": [
             "few hours",
-            "a few hours"
+            "a few hours",
+            "beberapa jam",
+            "dua tiga jam"
           ]
         },
         {
@@ -823,7 +981,11 @@
           "phrases": [
             "short time",
             "short while",
-            "a few minutes"
+            "a few minutes",
+            "sekejap",
+            "sekejap saja",
+            "kejap",
+            "beberapa minit"
           ]
         },
         {
@@ -835,7 +997,11 @@
           "phrases": [
             "not at all",
             "never",
-            "no"
+            "no",
+            "tidak",
+            "tidak boleh",
+            "langsung tidak",
+            "tidak boleh tinggal"
           ]
         },
         {
@@ -849,7 +1015,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -875,7 +1045,11 @@
           "phrases": [
             "no help",
             "none",
-            "no"
+            "no",
+            "tidak",
+            "tidak perlu",
+            "boleh buat sendiri",
+            "buat sendiri"
           ]
         },
         {
@@ -887,7 +1061,11 @@
           "phrases": [
             "some",
             "some help",
-            "a little"
+            "a little",
+            "sikit",
+            "sedikit",
+            "bantuan sikit",
+            "sikit sikit"
           ]
         },
         {
@@ -899,7 +1077,11 @@
           "phrases": [
             "full",
             "full help",
-            "everything"
+            "everything",
+            "penuh",
+            "semua",
+            "semua benda",
+            "sepenuhnya"
           ]
         },
         {
@@ -913,7 +1095,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -942,7 +1128,16 @@
             "yup",
             "tube feeding",
             "injections",
-            "wound"
+            "wound",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "ada",
+            "perlu",
+            "tiub",
+            "suntikan",
+            "luka"
           ]
         },
         {
@@ -953,7 +1148,10 @@
           },
           "phrases": [
             "no",
-            "nope"
+            "nope",
+            "tidak",
+            "tiada",
+            "tidak perlu"
           ]
         },
         {
@@ -967,7 +1165,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -992,7 +1194,9 @@
           },
           "phrases": [
             "malay",
-            "bahasa"
+            "bahasa",
+            "melayu",
+            "bahasa malaysia"
           ]
         },
         {
@@ -1002,7 +1206,8 @@
             "ms": "Bahasa Inggeris"
           },
           "phrases": [
-            "english"
+            "english",
+            "inggeris"
           ]
         },
         {
@@ -1013,7 +1218,9 @@
           },
           "phrases": [
             "mandarin",
-            "chinese"
+            "chinese",
+            "cina",
+            "bahasa cina"
           ]
         },
         {
@@ -1033,7 +1240,8 @@
             "ms": "Kantonis"
           },
           "phrases": [
-            "cantonese"
+            "cantonese",
+            "kantonis"
           ]
         },
         {
@@ -1054,7 +1262,10 @@
           },
           "phrases": [
             "any",
-            "any language"
+            "any language",
+            "mana mana",
+            "apa apa bahasa",
+            "tidak kisah"
           ]
         }
       ]
@@ -1080,7 +1291,15 @@
           "phrases": [
             "yes",
             "yeah",
-            "yup"
+            "yup",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "ada",
+            "sudah",
+            "sudah disahkan",
+            "sudah sahkan"
           ]
         },
         {
@@ -1091,7 +1310,10 @@
           },
           "phrases": [
             "waiting",
-            "awaiting"
+            "awaiting",
+            "menunggu",
+            "tunggu",
+            "tunggu keputusan"
           ]
         },
         {
@@ -1102,7 +1324,11 @@
           },
           "phrases": [
             "worried",
-            "no"
+            "no",
+            "risau",
+            "bimbang",
+            "tidak",
+            "belum"
           ]
         },
         {
@@ -1116,7 +1342,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ]
@@ -1141,7 +1371,10 @@
           },
           "phrases": [
             "yes",
-            "i have one"
+            "i have one",
+            "ya",
+            "ada",
+            "ada surat"
           ]
         },
         {
@@ -1151,7 +1384,11 @@
             "ms": "Tidak"
           },
           "phrases": [
-            "no"
+            "no",
+            "tidak",
+            "tiada",
+            "tiada surat",
+            "belum ada"
           ]
         },
         {
@@ -1165,7 +1402,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ],
@@ -1199,7 +1440,10 @@
           },
           "phrases": [
             "early",
-            "mild"
+            "mild",
+            "tahap awal",
+            "peringkat awal",
+            "ringan"
           ]
         },
         {
@@ -1210,7 +1454,10 @@
           },
           "phrases": [
             "middle",
-            "moderate"
+            "moderate",
+            "tengah",
+            "sederhana",
+            "tahap pertengahan"
           ]
         },
         {
@@ -1222,7 +1469,10 @@
           "phrases": [
             "late",
             "severe",
-            "advanced"
+            "advanced",
+            "teruk",
+            "tahap akhir",
+            "peringkat akhir"
           ]
         },
         {
@@ -1236,7 +1486,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         }
       ],
@@ -1271,7 +1525,11 @@
           "phrases": [
             "yes",
             "malaysian",
-            "citizen"
+            "citizen",
+            "ya",
+            "warganegara",
+            "rakyat malaysia",
+            "orang malaysia"
           ]
         },
         {
@@ -1282,7 +1540,8 @@
           },
           "phrases": [
             "permanent resident",
-            "p r"
+            "p r",
+            "penduduk tetap"
           ]
         },
         {
@@ -1294,7 +1553,11 @@
           "phrases": [
             "other",
             "no",
-            "foreigner"
+            "foreigner",
+            "tidak",
+            "bukan",
+            "warga asing",
+            "orang luar"
           ]
         },
         {
@@ -1308,7 +1571,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         },
         {
@@ -1320,7 +1587,11 @@
           "phrases": [
             "prefer not to say",
             "rather not say",
-            "skip"
+            "skip",
+            "tidak mahu cakap",
+            "tidak mahu beritahu",
+            "rahsia",
+            "langkau"
           ]
         }
       ]
@@ -1346,7 +1617,13 @@
           "phrases": [
             "yes",
             "yeah",
-            "yup"
+            "yup",
+            "ya",
+            "ye",
+            "ha ah",
+            "betul",
+            "ada",
+            "ada kad"
           ]
         },
         {
@@ -1357,7 +1634,10 @@
           },
           "phrases": [
             "applying",
-            "applied"
+            "applied",
+            "tengah mohon",
+            "sedang mohon",
+            "dalam proses"
           ]
         },
         {
@@ -1368,7 +1648,10 @@
           },
           "phrases": [
             "no",
-            "nope"
+            "nope",
+            "tidak",
+            "tiada",
+            "belum ada"
           ]
         },
         {
@@ -1382,7 +1665,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         },
         {
@@ -1394,7 +1681,11 @@
           "phrases": [
             "prefer not to say",
             "rather not say",
-            "skip"
+            "skip",
+            "tidak mahu cakap",
+            "tidak mahu beritahu",
+            "rahsia",
+            "langkau"
           ]
         }
       ]
@@ -1419,7 +1710,8 @@
           },
           "phrases": [
             "b forty",
-            "b 40"
+            "b 40",
+            "b empat puluh"
           ]
         },
         {
@@ -1430,7 +1722,8 @@
           },
           "phrases": [
             "m forty",
-            "m 40"
+            "m 40",
+            "m empat puluh"
           ]
         },
         {
@@ -1441,7 +1734,8 @@
           },
           "phrases": [
             "t twenty",
-            "t 20"
+            "t 20",
+            "t dua puluh"
           ]
         },
         {
@@ -1455,7 +1749,11 @@
             "don't know",
             "do not know",
             "no idea",
-            "unsure"
+            "unsure",
+            "tidak pasti",
+            "tidak tahu",
+            "kurang pasti",
+            "entah"
           ]
         },
         {
@@ -1467,7 +1765,11 @@
           "phrases": [
             "prefer not to say",
             "rather not say",
-            "skip"
+            "skip",
+            "tidak mahu cakap",
+            "tidak mahu beritahu",
+            "rahsia",
+            "langkau"
           ]
         }
       ]

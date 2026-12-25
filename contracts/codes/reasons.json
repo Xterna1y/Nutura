@@ -1,6 +1,6 @@
 [
   {
-    "code": "HOME_CONCERN",
+    "code": "BOOST_HOME_CONCERN",
     "kind": "boost",
     "text": {
       "en": "Suggested because of your home check (+{{points}} points)",

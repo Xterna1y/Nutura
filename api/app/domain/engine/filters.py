@@ -14,8 +14,8 @@ from app.domain.profile import MatchingProfile
 
 NOT_STATED = {None, "NOT_SURE", "NOT_DISCLOSED"}
 AGE_RANGES = {"U60": (0, 59), "A60_64": (60, 64), "A65_74": (65, 74), "A75_PLUS": (75, 200)}
-# Still in progress, so a rule asking for the finished status is undecided rather than failed.
-PENDING = {"APPLYING", "AWAITING"}
+# Something they can still get, so a rule asking for it is undecided rather than failed.
+PENDING = {"APPLYING", "AWAITING", "NO_LETTER"}
 
 
 def months_before(today: date, months: int) -> date:

@@ -74,7 +74,7 @@ def recommend(
     suggested: dict[str, str] = {}
     for code in sorted(codes):
         for category in reference.concern_categories.get(code, ()):
-            suggested.setdefault(category, "HOME_CONCERN")
+            suggested.setdefault(category, "BOOST_HOME_CONCERN")
     for category, because in suggest(profile.model_dump(), reference.suggestion_rules):
         suggested.setdefault(category, because)
     suggested = {c: why for c, why in suggested.items() if c not in approved}
