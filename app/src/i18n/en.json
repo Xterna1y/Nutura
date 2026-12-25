@@ -262,7 +262,6 @@
     "room": "Which room?",
     "photos": "Add up to 3 photos",
     "choose": "Choose photos",
-    "chosen": "{{n}} photos chosen",
     "manual": "Or tell us what you see",
     "run": "Check this room",
     "disclaimer": "These are possible concerns found in your photos. This is not a professional home inspection and does not mean your home is safe.",
@@ -274,6 +273,17 @@
     "confirmed": "Confirmed",
     "dismissed": "Dismissed",
     "another": "Check another room",
-    "see": "See services"
+    "see": "See services",
+    "photo": "Photo {{n}}",
+    "remove": "Remove photo {{n}}",
+    "tips": "Turn on the lights, hold the phone still and include the floor.",
+    "fixPhotos": "None of the photos is clear enough to check. Change the photos marked below, or tell us what you see.",
+    "leftOut": "Some photos were left out. The others were checked.",
+    "problem_TOO_DARK": "Too dark. Turn on the lights and take it again.",
+    "problem_TOO_BRIGHT": "Too bright. Avoid pointing at a window or a lamp.",
+    "problem_BLURRY": "Too blurry. Hold the phone still and take it again.",
+    "problem_TOO_SMALL": "Too small. Use a photo taken with the phone's camera.",
+    "note_SOFT": "A little blurry. A sharper photo helps.",
+    "note_PERSON": "Shows a person. Next time, take photos without people."
   }
 }

@@ -126,9 +126,11 @@ def test_people_cannot_see_each_other(client, example):
     assert other.post("/v1/recommendations", json=body).status_code == 404
 
 
-def photo() -> tuple[str, bytes, str]:
+def photo(brightness: float = 1.0) -> tuple[str, bytes, str]:
+    """A detailed grey photo that passes the quality check. Lower brightness makes it dim or dark."""
     out = io.BytesIO()
-    Image.new("RGB", (64, 64), "white").save(out, "JPEG")
+    noise = Image.effect_noise((400, 300), 60).point(lambda v: v * brightness)
+    noise.convert("RGB").save(out, "JPEG")
     return ("bath.jpg", out.getvalue(), "image/jpeg")
 
 
@@ -174,3 +176,31 @@ def test_rejects_a_file_that_is_not_a_photo(client):
 def test_dev_sign_in_cannot_guard_a_real_database():
     with pytest.raises(ValueError, match="AUTH_MODE=supabase"):
         Settings(_env_file=None, data_mode="postgres", auth_mode="dev", database_url="postgres://x")
+
+
+def test_photo_problems_are_reported_by_photo(client):
+    client.post("/v1/consents", json={"purpose": "home_photo", "notice_version": "1", "granted": True})
+    dark = [("photos", photo(brightness=0.1))]
+    body = client.post("/v1/assessments", data={"room_type": "BATHROOM"}, files=dark).json()["error"]
+    assert body["fields"] == [{"field": "photos.0", "code": "TOO_DARK"}]
+
+    both = [("photos", photo(brightness=0.1)), ("photos", photo())]
+    r = client.post("/v1/assessments", data={"room_type": "BATHROOM"}, files=both)
+    assert r.status_code == 201, r.text
+    result = r.json()
+    assert result["status"] == "partial"
+    assert [p["problem"] for p in result["photos"]] == ["TOO_DARK", None]
+    assert [c["concern_code"] for c in result["concerns"]] == ["NO_GRAB_BAR"]
+
+
+def test_a_dim_room_may_need_better_lighting(client):
+    client.post("/v1/consents", json={"purpose": "home_photo", "notice_version": "1", "granted": True})
+    r = client.post("/v1/assessments", data={"room_type": "KITCHEN"}, files=[("photos", photo(0.5))])
+    assert [(c["concern_code"], c["status"]) for c in r.json()["concerns"]] == [("LOW_LIGHT", "potential")]
+
+
+def test_new_hazards_can_be_reported_by_hand(client):
+    client.post("/v1/consents", json={"purpose": "home_photo", "notice_version": "1", "granted": True})
+    data = {"room_type": "KITCHEN", "manual_concerns": ["FIRE_RISK", "ITEMS_IN_REACH"]}
+    r = client.post("/v1/assessments", data=data)
+    assert [c["status"] for c in r.json()["concerns"]] == ["confirmed", "confirmed"]

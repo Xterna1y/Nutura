@@ -139,7 +139,7 @@ Change a shared name in the contracts, the API and the app in one pull request.
 | Yusri | `mapper/interpret.py`, `options.json` | English phrases, no postcodes | English and Bahasa Melayu, numbers and postcodes (YU 4.6) |
 | Yusri, Ki Hurn | `/voice/interpret` | Text only | Text, or a short clip through Whisper |
 | Reo, Ki Hurn | Home router, `worker`, `SafetyCheck.tsx` | `POST /assessments` receives the photos and answers at once | Upload links first, then `POST /assessments` returns 202 and the app checks `GET /assessments/{id}` |
-| Reo | `concerns.json` | 8 concerns, none for slippery floor, exit door, items in reach or fire risk | The 12 hazards in the realignment table |
+| Reo | `concerns.json` | 12 hazards. The 4 new codes (`SLIPPERY_FLOOR`, `UNSECURED_EXIT`, `ITEMS_IN_REACH`, `FIRE_RISK`) were named without the table to hand | Check the codes and their service types against the realignment table |
 | Ki Hurn, Thomas | `ServiceSummary` in `directory/schemas.py`, then `ServiceCard.tsx` | The result list has no cost, so the cards cannot show it. The details screen does | `cost_min`, `cost_max` and `cost_unit` in the summary. `domain/facts.ts` already turns them into words |
 
 Waiting for the team, so not in the code: the behaviour question (decision 2), the OKU card in FR-11 (decision 3), the budget unit at Q3 (decision 4) and the Discover screen (decision 6).
@@ -160,3 +160,13 @@ Waiting for wording, so not on the consent screen:
 ### Bahasa Melayu text that needs a fluent check
 
 None of this has been checked by a fluent speaker. New or changed in `ms.json`: `question.stop`, `question.first...`, `consent.person`, `home.resume`, `review.kept`, `question.step...`, `question.optional`, `common.language`, `service.website`, `service.source`, `results.details`, `results.widenNote`, `reason.MATCHED_DISTANCE_near`, the words in the new service details card, `voice`, `listen`, `home.safetyTitle`, `home.safetyBody`, `service.why`, `service.check`, `service.fits`, `service.unmet`, `service.limits`, `results.matches`, `results.toCheck`, `reason.UNKNOWN_CODE` and `safety.consent` ("kebenaran media rumah"). The Malay questions and answers in `contracts/codes/options.json` need the same check.
+
+## Home safety photo check (25 December 2026)
+
+- **The photo check runs on the server, not the phone.** The handover put the blur and brightness check in the app. Expo Go cannot read a photo's pixels without extra native code, so `worker/quality.py` checks each photo instead, and the app shows the result under each thumbnail.
+- **What is left out.** A photo under 240 pixels on its short side, too dark (average brightness under 40 of 255), too bright (over 235) or clearly blurred. If every photo is left out and nothing is reported by hand, the API returns 422 and names each photo. Otherwise the check goes ahead with the rest, and the status is `partial`.
+- **The limits were set on a few test photos only.** Plain tiled walls look less sharp than they are, so slightly soft photos are used, with a note. Try real phone photos with `python -m worker.try_photos` and change the numbers at the top of `worker/quality.py`.
+- **New rules.** A bag, suitcase, ball or toy near the bottom of the photo gives a possible `TRIP_CLUTTER`. A knife or scissors gives a possible `ITEMS_IN_REACH`. A dim photo gives a possible `LOW_LIGHT`, but phones brighten dark rooms by themselves, so the caregiver's answer matters more.
+- **People in photos.** When YOLO sees a person, the app asks for photos without people next time. Photos are still not kept.
+- **New hazards are reported by hand.** The detector cannot see a slippery floor, an exit door or a fire risk, so `found_by` is `manual` for those in `hazard_class`.
+- **Live database.** The new hazards are in `0008_reference_data.sql`, the one migration that changes later. Run it again on Supabase before the new API code, or saving a new hazard fails.

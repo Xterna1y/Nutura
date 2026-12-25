@@ -9,7 +9,7 @@ Search the code for `TODO(` to find the marked places.
 | Yusri | `api/app/domain` | Check the engine against the report, starting with questions 1 to 5 and 9 in `DECISIONS.md`. Add Bahasa Melayu phrases for the voice mapper in `contracts/codes/options.json`. Voice stays hidden in BM until then. |
 | Ki Hurn | `db` (start with `db/README.md`), `api/app/modules` | Approve more of the 163 draft services. Check the 15 verified services again before 24 June 2027. |
 | Wei Yi | `contracts`, `.github/workflows/ci.yml`, `app/src/api` | Protect `main` on GitHub and confirm CI passes. Confirm question 10 in `DECISIONS.md`. Write the demo script and test plan. Choose the demo account. |
-| Reo | `worker`, `api/app/modules/home`, `app/src/screens/SafetyCheck.tsx` | Try `CV_BACKEND=yolo` on real photos. Add the blur and brightness check. Upload photos to a private bucket. Keep the product backlog. |
+| Reo | `worker`, `api/app/modules/home`, `app/src/screens/SafetyCheck.tsx`, `docs/BACKLOG.md` | Try `python -m worker.try_photos` on real photos and adjust the limits in `worker/quality.py`. Check the 4 new hazard codes. Build the upload-first flow with Ki Hurn (BACKLOG B-1). Keep the backlog. |
 
 What each owner still has to change for the realignment of 21 December is in the last section of [DECISIONS.md](DECISIONS.md).
 

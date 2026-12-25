@@ -480,6 +480,12 @@ components:
             $ref: '#/components/schemas/ConcernOut'
           type: array
           title: Concerns
+        photos:
+          items:
+            $ref: '#/components/schemas/PhotoOut'
+          type: array
+          title: Photos
+          default: []
       type: object
       required:
       - assessment_id
@@ -879,6 +885,27 @@ components:
       - questions
       - suggestions
       title: OnboardingSchema
+    PhotoOut:
+      properties:
+        index:
+          type: integer
+          title: Index
+        problem:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Problem
+        notes:
+          items:
+            type: string
+          type: array
+          title: Notes
+          default: []
+      type: object
+      required:
+      - index
+      - problem
+      title: PhotoOut
     PlaceToCall:
       properties:
         service_id:

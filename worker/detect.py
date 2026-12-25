@@ -13,6 +13,7 @@ class Detection:
     label: str
     confidence: float
     box: tuple[float, float, float, float]  # x1, y1, x2, y2 as a share of the photo, 0 to 1
+    photo: int = 0  # which photo it was found in, counting from 0
 
 
 class Detector(Protocol):
@@ -27,28 +28,31 @@ class StubDetector:
     version = "stub"
 
     def detect(self, images: list[Any], room_type: str) -> list[Detection]:
-        return [Detection("toilet", 0.91, (0.3, 0.4, 0.6, 0.9))] if room_type == "BATHROOM" else []
+        return [Detection("toilet", 0.91, (0.3, 0.4, 0.6, 0.9))] if room_type == "BATHROOM" and images else []
 
 
 class YoloDetector:
-    """Pretrained COCO weights on the CPU. Downloads the weights the first time it runs."""
+    """Pretrained COCO weights on the CPU. Downloads the weights (about 5 MB) the first time it runs."""
 
     version = "yolo11n-coco"
 
     def __init__(self) -> None:
-        from ultralytics import YOLO  # optional: pip install -e ".[vision]"
+        from ultralytics import YOLO  # optional: pip install -e "./api[vision]"
 
         self.model = YOLO("yolo11n.pt")
 
     def detect(self, images: list[Any], room_type: str) -> list[Detection]:
         found = []
-        for result in self.model.predict(images, device="cpu", conf=0.4, verbose=False):
+        results = self.model.predict(images, device="cpu", conf=0.35, verbose=False)
+        for photo, result in enumerate(results):
             for box in result.boxes:
+                x1, y1, x2, y2 = (round(float(v), 4) for v in box.xyxyn[0])
                 found.append(
                     Detection(
                         label=result.names[int(box.cls)],
                         confidence=round(float(box.conf), 3),
-                        box=tuple(round(float(v), 4) for v in box.xyxyn[0]),  # type: ignore[arg-type]
+                        box=(x1, y1, x2, y2),
+                        photo=photo,
                     )
                 )
         return found

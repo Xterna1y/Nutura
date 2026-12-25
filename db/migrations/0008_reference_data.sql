@@ -69,7 +69,11 @@ insert into hazard_class (code, name_en, name_ms, found_by) values
   ('NO_GRAB_BAR', 'No grab bar in the bathroom', 'Tiada palang pemegang di bilik air', 'rule'),
   ('TRIP_CABLE', 'Cable across the floor', 'Kabel merentangi lantai', 'detector'),
   ('LOW_LIGHT', 'Dim lighting', 'Pencahayaan malap', 'rule'),
-  ('OBSTRUCTED_PATH', 'Blocked walking path', 'Laluan terhalang', 'detector')
+  ('OBSTRUCTED_PATH', 'Blocked walking path', 'Laluan terhalang', 'detector'),
+  ('SLIPPERY_FLOOR', 'Slippery floor', 'Lantai licin', 'manual'),
+  ('UNSECURED_EXIT', 'Door they could leave by unnoticed', 'Pintu yang boleh dibuka tanpa disedari', 'manual'),
+  ('ITEMS_IN_REACH', 'Sharp or harmful items within reach', 'Barang tajam atau berbahaya mudah dicapai', 'detector'),
+  ('FIRE_RISK', 'Fire risk, such as a gas stove', 'Risiko kebakaran, seperti dapur gas', 'manual')
   on conflict (code) do update set name_en = excluded.name_en, name_ms = excluded.name_ms, found_by = excluded.found_by;
 
 delete from hazard_category_map;
@@ -87,7 +91,12 @@ insert into hazard_category_map (hazard_code, category_code, link_type) values
   ('NO_GRAB_BAR', 'REHAB', 'related'),
   ('TRIP_CABLE', 'EQUIPMENT_HOME_MOD', 'primary'),
   ('LOW_LIGHT', 'EQUIPMENT_HOME_MOD', 'primary'),
-  ('OBSTRUCTED_PATH', 'EQUIPMENT_HOME_MOD', 'primary');
+  ('OBSTRUCTED_PATH', 'EQUIPMENT_HOME_MOD', 'primary'),
+  ('SLIPPERY_FLOOR', 'EQUIPMENT_HOME_MOD', 'primary'),
+  ('SLIPPERY_FLOOR', 'REHAB', 'related'),
+  ('UNSECURED_EXIT', 'EQUIPMENT_HOME_MOD', 'primary'),
+  ('ITEMS_IN_REACH', 'EQUIPMENT_HOME_MOD', 'primary'),
+  ('FIRE_RISK', 'EQUIPMENT_HOME_MOD', 'primary');
 
 delete from need_category_map;
 

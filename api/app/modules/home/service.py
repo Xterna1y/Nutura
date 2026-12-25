@@ -4,16 +4,16 @@ import io
 from dataclasses import asdict
 
 from fastapi import UploadFile
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
+from worker.check import check_room
 from worker.detect import get_detector
-from worker.rules import possible_concerns
 
 from app.core import codes
 from app.core.config import get_settings
 from app.core.db import Row, Session
 from app.core.errors import AppError, FieldError
 from app.modules.home.repository import home_repository
-from app.modules.home.schemas import AssessmentOut, ConcernOut
+from app.modules.home.schemas import AssessmentOut, ConcernOut, PhotoOut
 from app.modules.profile.repository import profile_repository
 from app.modules.recommendations.repository import recommendation_repository
 
@@ -30,8 +30,8 @@ def _open(photo: UploadFile) -> Image.Image:
     if len(data) > MAX_BYTES:
         raise _invalid("photos", "TOO_LARGE", "Each photo must be under 10 MB")
     try:
-        # Re-creating the picture as RGB also leaves its location data behind.
-        return Image.open(io.BytesIO(data)).convert("RGB")
+        # Turn it the way the phone held it, then copy it as RGB, which leaves its location data behind.
+        return ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
         raise _invalid("photos", "NOT_AN_IMAGE", "That file is not a photo we can read") from exc
 
@@ -48,23 +48,24 @@ def assess(session: Session, room_type: str, manual: list[str], photos: list[Upl
     if len(photos) > MAX_PHOTOS:
         raise _invalid("photos", "TOO_MANY", f"Add up to {MAX_PHOTOS} photos")
 
-    # TODO(Reo): upload to the private bucket by signed URL and record media_upload.
-    # For now photos are checked in memory and then dropped, so none are stored.
+    # Photos are checked in memory and then dropped, so none are stored, as the consent says.
+    # TODO(Reo, Ki Hurn): the agreed flow uploads to a private bucket first. See docs/BACKLOG.md, B-1.
     images = [_open(p) for p in photos]
     detector = get_detector(get_settings().cv_backend)
-    detections = detector.detect(images, room_type) if images else []
+    room = check_room(images, room_type, detector)
+    if images and not room.usable and not manual:
+        fields = [FieldError(field=f"photos.{p.index}", code=str(p.problem)) for p in room.photos]
+        raise AppError(422, "VALIDATION_FAILED", "None of the photos is clear enough to check", fields)
 
     concerns: list[Row] = [
         {"concern_code": c, "source": "manual", "status": "confirmed"} for c in dict.fromkeys(manual)
     ]
     concerns += [
-        {"concern_code": c, "source": "ai", "status": "potential"}
-        for c in possible_concerns(detections, room_type)
-        if c not in manual
+        {"concern_code": c, "source": "ai", "status": "potential"} for c in room.concerns if c not in manual
     ]
     home = home_repository(session)
     assessment_id, rows = home.add_assessment(
-        room_type, detector.version, [asdict(d) for d in detections], concerns
+        room_type, detector.version, [asdict(d) for d in room.detections], concerns
     )
     if manual:
         home.mark_room_fresh(rows[0]["room_id"])
@@ -72,9 +73,10 @@ def assess(session: Session, room_type: str, manual: list[str], photos: list[Upl
     return AssessmentOut(
         assessment_id=assessment_id,
         room_type=room_type,
-        status="completed",
+        status="partial" if room.usable < len(images) else "completed",
         model_version=detector.version,
         concerns=[ConcernOut.model_validate(r) for r in rows],
+        photos=[PhotoOut(index=p.index, problem=p.problem, notes=list(p.notes)) for p in room.photos],
     )
 
 

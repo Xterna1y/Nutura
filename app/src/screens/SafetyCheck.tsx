@@ -1,16 +1,19 @@
 /** Module B demo slice: consent, room, photos or manual report, result, confirm. Owner: Reo. */
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { api } from '../api/client';
 import type { Assessment } from '../api/types';
 import { OptionList } from '../components/OptionList';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../components/ui';
 import { concernLabel, concerns, rooms } from '../domain/codes';
+import { issuesFromError, issuesFromResult, type PhotoIssue } from '../domain/photos';
 import { useText } from '../i18n';
 import { toUploadFile } from '../lib/photos';
 import type { TabProps } from '../navigation';
 import { useSession } from '../state/session';
+import { colors, RADIUS, space } from '../theme';
 
 const MAX_PHOTOS = 3;
 
@@ -23,6 +26,7 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
   const [photos, setPhotos] = useState<ImagePicker.ImagePickerAsset[]>([]);
   const [manual, setManual] = useState<string[]>([]);
   const [result, setResult] = useState<Assessment | null>(null);
+  const [issues, setIssues] = useState<PhotoIssue[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,6 +36,12 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
     try {
       await work();
     } catch (e) {
+      const photoProblems = issuesFromError(e);
+      if (photoProblems) {
+        setIssues(photoProblems);
+        setError(t('safety.fixPhotos'));
+        return;
+      }
       setError(t(`errors.${handle(e)}`, { defaultValue: t('errors.UNKNOWN') }));
     } finally {
       setBusy(false);
@@ -47,8 +57,11 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
         quality: 0.7,
         exif: false,
       });
-      // TODO(Reo): check blur and brightness here, before upload.
-      if (!picked.canceled) setPhotos(picked.assets.slice(0, MAX_PHOTOS));
+      // The API checks each photo for blur, brightness and size, and says which ones it left out.
+      if (!picked.canceled) {
+        setPhotos(picked.assets.slice(0, MAX_PHOTOS));
+        setIssues([]);
+      }
     });
 
   const check = () =>
@@ -57,7 +70,9 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
       form.append('room_type', room);
       manual.forEach((code) => form.append('manual_concerns', code));
       photos.forEach((photo) => form.append('photos', toUploadFile(photo)));
-      setResult(await api.assess(form));
+      const checked = await api.assess(form);
+      setIssues(issuesFromResult(checked));
+      setResult(checked);
     });
 
   const act = (id: string, action: 'confirm' | 'dismiss') =>
@@ -71,7 +86,23 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
     setPhotos([]);
     setManual([]);
     setResult(null);
+    setIssues([]);
   };
+
+  const remove = (index: number) => {
+    setPhotos((p) => p.filter((_, i) => i !== index));
+    // Problems are numbered by photo, so they no longer match once one is removed.
+    setIssues([]);
+  };
+
+  /** One line for each photo that was left out or has a note, such as "Photo 1: Too dark." */
+  const issueText = (issue: PhotoIssue) =>
+    [
+      issue.problem ? t(`safety.problem_${issue.problem}`, { defaultValue: issue.problem }) : null,
+      ...issue.notes.map((n) => t(`safety.note_${n}`, { defaultValue: n })),
+    ]
+      .filter(Boolean)
+      .join(' ');
 
   const problem = error ? <Notice error>{error}</Notice> : null;
 
@@ -105,6 +136,12 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
         <Heading>{t('safety.title')}</Heading>
         <Notice>{t('safety.disclaimer')}</Notice>
         {isSample ? <Notice>{t('safety.sample')}</Notice> : null}
+        {result.status === 'partial' ? <Notice>{t('safety.leftOut')}</Notice> : null}
+        {issues.map((issue) => (
+          <Body key={issue.index}>
+            {t('safety.photo', { n: issue.index + 1 })}: {issueText(issue)}
+          </Body>
+        ))}
         {problem}
         {result.concerns.length === 0 ? <Body>{t('safety.none')}</Body> : null}
         {result.concerns.map((c) => (
@@ -151,8 +188,25 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
       {room ? (
         <>
           <Title>{t('safety.photos')}</Title>
+          <Body muted>{t('safety.tips')}</Body>
           <Button kind="secondary" label={t('safety.choose')} onPress={pick} />
-          {photos.length ? <Body>{t('safety.chosen', { n: photos.length })}</Body> : null}
+          {photos.map((photo, i) => {
+            const issue = issues.find((x) => x.index === i);
+            return (
+              <View key={photo.uri} style={styles.photo}>
+                <Image
+                  source={{ uri: photo.uri }}
+                  style={styles.thumb}
+                  accessibilityLabel={t('safety.photo', { n: i + 1 })}
+                />
+                <View style={styles.photoText}>
+                  <Body>{t('safety.photo', { n: i + 1 })}</Body>
+                  {issue ? <Body muted>{issueText(issue)}</Body> : null}
+                  <Button kind="plain" label={t('safety.remove', { n: i + 1 })} onPress={() => remove(i)} />
+                </View>
+              </View>
+            );
+          })}
           <Title>{t('safety.manual')}</Title>
           <OptionList
             multi
@@ -168,3 +222,9 @@ export function SafetyCheckScreen({ navigation }: TabProps<'Safety'>) {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  photo: { flexDirection: 'row', gap: space.m, alignItems: 'center' },
+  thumb: { width: 96, height: 96, borderRadius: RADIUS, backgroundColor: colors.border },
+  photoText: { flex: 1, alignItems: 'flex-start' },
+});

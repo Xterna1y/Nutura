@@ -171,6 +171,12 @@ def directory_sql(services: list[dict], on_update: dict[str, str]) -> list[str]:
 # Found by Reo's detector or by a room rule (realignment doc, hazards table). The rest are reported
 # by the caregiver.
 FOUND_BY_RULE = {"NO_GRAB_BAR", "STAIRS_NO_HANDRAIL", "LOW_LIGHT"}
+# Not visible to the detector, so only the caregiver can report them.
+FOUND_BY_HAND = {"SLIPPERY_FLOOR", "UNSECURED_EXIT", "FIRE_RISK"}
+
+
+def found_by(code: str) -> str:
+    return "rule" if code in FOUND_BY_RULE else "manual" if code in FOUND_BY_HAND else "detector"
 
 
 def reference_sql() -> list[str]:
@@ -218,10 +224,7 @@ def reference_sql() -> list[str]:
         insert(
             "hazard_class",
             "code, name_en, name_ms, found_by",
-            [
-                f"({', '.join(label(c))}, {lit('rule' if c['code'] in FOUND_BY_RULE else 'detector')})"
-                for c in concerns
-            ],
+            [f"({', '.join(label(c))}, {lit(found_by(c['code']))})" for c in concerns],
             upsert=True,
             key="code",
         ),

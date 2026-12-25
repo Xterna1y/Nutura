@@ -198,6 +198,11 @@ export interface components {
             model_version: string;
             /** Concerns */
             concerns: components["schemas"]["ConcernOut"][];
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["PhotoOut"][];
         };
         /** Body_create_assessment_v1_assessments_post */
         Body_create_assessment_v1_assessments_post: {
@@ -404,6 +409,18 @@ export interface components {
             suggestions: {
                 [key: string]: unknown;
             }[];
+        };
+        /** PhotoOut */
+        PhotoOut: {
+            /** Index */
+            index: number;
+            /** Problem */
+            problem: string | null;
+            /**
+             * Notes
+             * @default []
+             */
+            notes: string[];
         };
         /**
          * PlaceToCall

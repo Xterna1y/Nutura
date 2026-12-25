@@ -262,7 +262,6 @@
     "room": "Bilik yang mana?",
     "photos": "Tambah sehingga 3 gambar",
     "choose": "Pilih gambar",
-    "chosen": "{{n}} gambar dipilih",
     "manual": "Atau beritahu kami apa yang anda lihat",
     "run": "Semak bilik ini",
     "disclaimer": "Ini ialah kemungkinan kebimbangan yang ditemui dalam gambar anda. Ini bukan pemeriksaan rumah profesional dan tidak bermaksud rumah anda selamat.",
@@ -274,6 +273,17 @@
     "confirmed": "Disahkan",
     "dismissed": "Diketepikan",
     "another": "Semak bilik lain",
-    "see": "Lihat perkhidmatan"
+    "see": "Lihat perkhidmatan",
+    "photo": "Gambar {{n}}",
+    "remove": "Buang gambar {{n}}",
+    "tips": "Hidupkan lampu, pegang telefon dengan stabil dan masukkan lantai dalam gambar.",
+    "fixPhotos": "Tiada gambar yang cukup jelas untuk disemak. Tukar gambar yang bertanda di bawah, atau beritahu kami apa yang anda lihat.",
+    "leftOut": "Sesetengah gambar tidak digunakan. Gambar lain telah disemak.",
+    "problem_TOO_DARK": "Terlalu gelap. Hidupkan lampu dan ambil semula.",
+    "problem_TOO_BRIGHT": "Terlalu terang. Elakkan menghala ke tingkap atau lampu.",
+    "problem_BLURRY": "Terlalu kabur. Pegang telefon dengan stabil dan ambil semula.",
+    "problem_TOO_SMALL": "Terlalu kecil. Gunakan gambar yang diambil dengan kamera telefon.",
+    "note_SOFT": "Sedikit kabur. Gambar yang lebih jelas lebih membantu.",
+    "note_PERSON": "Menunjukkan seseorang. Lain kali, ambil gambar tanpa orang."
   }
 }

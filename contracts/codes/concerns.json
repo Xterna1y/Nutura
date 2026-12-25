@@ -115,5 +115,62 @@
       "en": "Move furniture to leave a clear path.",
       "ms": "Alihkan perabot supaya laluan lapang."
     }
+  },
+  {
+    "code": "SLIPPERY_FLOOR",
+    "label": {
+      "en": "Slippery floor",
+      "ms": "Lantai licin"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD",
+      "REHAB"
+    ],
+    "advice": {
+      "en": "Use a non-slip mat and dry the floor after washing.",
+      "ms": "Gunakan alas tidak licin dan keringkan lantai selepas mandi atau mencuci."
+    }
+  },
+  {
+    "code": "UNSECURED_EXIT",
+    "label": {
+      "en": "Door they could leave by unnoticed",
+      "ms": "Pintu yang boleh dibuka tanpa disedari"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Ask about a door alarm or a lock they cannot open easily.",
+      "ms": "Tanya tentang penggera pintu atau kunci yang tidak mudah dibuka."
+    }
+  },
+  {
+    "code": "ITEMS_IN_REACH",
+    "label": {
+      "en": "Sharp or harmful items within reach",
+      "ms": "Barang tajam atau berbahaya mudah dicapai"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Keep knives, scissors, medicines and cleaning products locked away.",
+      "ms": "Simpan pisau, gunting, ubat dan bahan pencuci di tempat berkunci."
+    }
+  },
+  {
+    "code": "FIRE_RISK",
+    "label": {
+      "en": "Fire risk, such as a gas stove",
+      "ms": "Risiko kebakaran, seperti dapur gas"
+    },
+    "categories": [
+      "EQUIPMENT_HOME_MOD"
+    ],
+    "advice": {
+      "en": "Ask about a stove that turns itself off, and fit a smoke alarm.",
+      "ms": "Tanya tentang dapur yang padam sendiri, dan pasang penggera asap."
+    }
   }
 ]
