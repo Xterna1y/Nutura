@@ -39,7 +39,7 @@ def test_a_row_without_postcode_must_come_to_the_home():
 
 def test_unverified_services_are_never_shown(real, client, example):
     # No distance limit and every category, so nearly everything can appear.
-    answers = {**example, "distance_limit_km": "ANY", "income_band": "B40"}
+    answers = {**example, "distance_limit_km": "ANY", "income_band": "RM5000_OR_LESS"}
     run = recommend(client, save(client, answers), codes.category_codes())
     shown = {i["service_id"] for group in ("confirmed", "unconfirmed") for i in run[group]}
     assert shown and not shown & UNVERIFIED

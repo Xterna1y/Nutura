@@ -20,6 +20,6 @@
   "stage": "NOT_SURE",
   "citizenship": "MALAYSIAN",
   "oku_status": "NO",
-  "income_band": "M40",
+  "income_band": "RM5001_10000",
   "input_modes": { "distance_limit_km": "VOICE" }
 }

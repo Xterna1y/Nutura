@@ -17,7 +17,7 @@ insert into service_category (code, name_en, name_ms) values
   on conflict (code) do update set name_en = excluded.name_en, name_ms = excluded.name_ms;
 
 insert into language (code, name_en, name_ms) values
-  ('MALAY', 'Malay', 'Bahasa Melayu'),
+  ('MALAY', 'Bahasa Melayu', 'Bahasa Melayu'),
   ('ENGLISH', 'English', 'Bahasa Inggeris'),
   ('MANDARIN', 'Mandarin', 'Mandarin'),
   ('TAMIL', 'Tamil', 'Tamil'),
@@ -57,7 +57,7 @@ insert into reason_code (code, kind, description) values
   ('ASK_NURSING', 'ask', 'Ask about nursing care if they need it'),
   ('ASK_WANDERING', 'ask', 'Ask how they keep people who wander safe'),
   ('ASK_BUDGET', 'ask', 'Ask about the monthly cost'),
-  ('RELAXED_DISTANCE', 'info', 'Further than the {{km}} km you chose'),
+  ('RELAXED_DISTANCE', 'relaxed', 'Further than the {{km}} km you chose'),
   ('VERIFIED_ON', 'info', 'Details checked {{date}}')
   on conflict (code) do update set kind = excluded.kind, description = excluded.description;
 

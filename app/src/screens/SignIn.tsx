@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { LanguageButton } from '../components/LanguageButton';
 import { Body, Button, Field, Heading, Notice, Screen } from '../components/ui';
 import { useText } from '../i18n';
 import { isDevAuth, sendCode, verifyCode } from '../lib/auth';
@@ -30,7 +29,6 @@ export function SignInScreen() {
   if (step === 'email') {
     return (
       <Screen top>
-        <LanguageButton />
         <Heading>{t('signIn.title')}</Heading>
         <Body>{t('signIn.intro')}</Body>
         <Field
@@ -41,7 +39,7 @@ export function SignInScreen() {
           autoCapitalize="none"
           autoComplete="email"
         />
-        {error ? <Notice error>{error}</Notice> : null}
+        {error ? <Notice error>{t(error)}</Notice> : null}
         <Button
           label={t('signIn.send')}
           busy={busy}
@@ -50,7 +48,7 @@ export function SignInScreen() {
             run(async () => {
               await sendCode(email.trim());
               setStep('code');
-            }, t('signIn.sendFailed'))
+            }, 'signIn.sendFailed')
           }
         />
       </Screen>
@@ -68,7 +66,7 @@ export function SignInScreen() {
         autoComplete="one-time-code"
         maxLength={6}
       />
-      {error ? <Notice error>{error}</Notice> : null}
+      {error ? <Notice error>{t(error)}</Notice> : null}
       <Button
         label={t('signIn.verify')}
         busy={busy}
@@ -77,10 +75,14 @@ export function SignInScreen() {
           run(async () => {
             await verifyCode(email.trim(), code);
             await restore();
-          }, t('signIn.wrongCode'))
+          }, 'signIn.wrongCode')
         }
       />
-      <Button kind="plain" label={t('common.back')} onPress={() => setStep('email')} />
+      <Button kind="plain" label={t('common.back')} onPress={() => {
+          setError('');
+          setStep('email');
+        }}
+      />
     </Screen>
   );
 }

@@ -174,6 +174,10 @@ FOUND_BY_RULE = {"NO_GRAB_BAR", "STAIRS_NO_HANDRAIL", "LOW_LIGHT"}
 
 
 def reference_sql() -> list[str]:
+    # The app's language files hold the sentences. The contract holds codes only.
+    sentences = json.loads((ROOT / "app/src/i18n/en.json").read_text(encoding="utf-8"))["reason"]
+    sentences["HOME_CONCERN"] = sentences["BOOST_HOME_CONCERN_points"]
+
     def label(x: dict) -> list[str]:
         return [lit(x["code"]), lit(x["label"]["en"]), lit(x["label"]["ms"])]
 
@@ -204,7 +208,10 @@ def reference_sql() -> list[str]:
         insert(
             "reason_code",
             "code, kind, description",
-            [f"({lit(r['code'])}, {lit(r['kind'])}, {lit(r['text']['en'])})" for r in codes.load("reasons")],
+            [
+                f"({lit(r['code'])}, {lit(r['kind'])}, {lit(sentences[r['code']])})"
+                for r in codes.load("reasons")
+            ],
             upsert=True,
             key="code",
         ),

@@ -12,6 +12,10 @@ import type {
   ServiceDetail,
 } from './types';
 
+/** The phone sets no limit of its own, so a blocked connection would leave the button spinning. */
+const TIMEOUT_MS = 15_000;
+const UPLOAD_TIMEOUT_MS = 60_000;
+
 function baseUrl(): string {
   if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
   // While developing, the API normally runs on the same computer as Expo.
@@ -37,17 +41,26 @@ async function request<T>(method: string, path: string, body?: object): Promise<
   const isForm = body instanceof FormData;
   if (body && !isForm) headers['Content-Type'] = 'application/json';
 
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), isForm ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS);
   let response: Response;
+  let data;
   try {
     response = await fetch(`${baseUrl()}/v1${path}`, {
       method,
       headers,
       body: isForm ? body : body && JSON.stringify(body),
+      signal: abort.signal,
+    });
+    data = await response.json().catch((e) => {
+      if (abort.signal.aborted) throw e;
+      return null;
     });
   } catch {
-    throw new ApiError(0, 'OFFLINE', 'Cannot reach the server');
+    throw new ApiError(0, 'OFFLINE', `Cannot reach ${baseUrl()}`);
+  } finally {
+    clearTimeout(timer);
   }
-  const data = await response.json().catch(() => null);
   if (!response.ok) {
     const error = data?.error;
     throw new ApiError(response.status, error?.code ?? 'UNKNOWN', error?.message ?? '', error?.fields);
@@ -57,7 +70,7 @@ async function request<T>(method: string, path: string, body?: object): Promise<
 
 export const api = {
   setConsent: (purpose: 'general' | 'home_photo', granted: boolean) =>
-    request('POST', '/consents', { purpose, granted, notice_version: '1' }),
+    request('POST', '/consents', { purpose, granted, notice_version: '2' }),
   saveProfile: (profile: MatchingProfile) =>
     request<{ profile_version_id: string }>('POST', '/profile/versions', profile),
   interpret: (question_id: string, transcript: string, language: 'en' | 'ms') =>

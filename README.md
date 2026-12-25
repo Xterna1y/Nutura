@@ -17,10 +17,10 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 copy .env.example .env
-uvicorn app.main:app --reload --host 0.0.0.0
+.venv\Scripts\uvicorn app.main:app --reload --host 0.0.0.0
 ```
 
-Open http://localhost:8000/docs to try the endpoints. On macOS, activate with `source .venv/bin/activate` and use `cp`.
+Next time, only `cd api` and the last line are needed. Keep `--host 0.0.0.0`: without it the API answers this computer only, and a phone cannot reach it. Open http://localhost:8000/docs to try the endpoints. On macOS, activate with `source .venv/bin/activate`, use `cp`, and start with `uvicorn`.
 
 **2. App** (a second terminal)
 
@@ -31,7 +31,28 @@ copy .env.example .env
 npx expo start
 ```
 
-Press `w` for the browser, or scan the QR code with Expo Go on a phone on the same Wi-Fi. If the phone says it cannot reach NUTURA, allow Python through Windows Firewall for private networks.
+Press `w` for the browser, or use a phone as below.
+
+**3. Phone** (Expo Go)
+
+1. Put the phone on the same Wi-Fi as the computer, with mobile data and any VPN off.
+2. Find the computer's address. Expo prints it near the QR code, for example `exp://192.168.1.10:8081` means `192.168.1.10`.
+3. In the phone's browser, open `http://<PC address>:8000/v1/health`. It should show `"status":"ok"`.
+4. Scan the QR code with Expo Go.
+
+If step 3 fails, or the app says it cannot reach NUTURA, check these in order:
+
+- **The API is running with `--host 0.0.0.0`.** Its window should say `Uvicorn running on http://0.0.0.0:8000`, not `127.0.0.1`.
+- **Windows Firewall lets the phone in.** If Windows asks about Python, choose Allow. If it did not ask, run this once in PowerShell opened with "Run as administrator". It opens port 8000 to devices on the same network only:
+
+  ```powershell
+  New-NetFirewallRule -DisplayName "NUTURA API (dev)" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8000 -RemoteAddress LocalSubnet -Profile Private,Public
+  ```
+
+  A block rule wins over this one. If Allow was refused earlier, find and remove the Python block in "Windows Defender Firewall with Advanced Security", under Inbound Rules. To undo the rule: `Remove-NetFirewallRule -DisplayName "NUTURA API (dev)"`.
+- **`EXPO_PUBLIC_API_URL` in `app/.env` is empty.** `localhost` there means the phone itself. After changing `.env`, restart with `npx expo start --clear`.
+- **Expo is not in tunnel mode.** `--tunnel` carries the app but not the API.
+- **The Wi-Fi lets devices talk to each other.** Campus and guest Wi-Fi often do not. Use a phone hotspot for both, then restart Expo, because the address changes.
 
 In memory mode, restarting the API clears everything saved. The app then asks for consent again.
 
@@ -48,7 +69,7 @@ CI (`.github/workflows/ci.yml`) runs the same checks on every pull request and e
 
 | Folder | What is in it |
 |---|---|
-| `contracts/codes` | Every code and its English and BM text: questions, categories, reasons, concerns, weights |
+| `contracts/codes` | Every code and its English and BM text: questions, categories, concerns, weights. The text for reasons is in `app/src/i18n` |
 | `contracts/openapi.yaml` | The API contract, generated from the code |
 | `api/app/domain/engine` | The recommendation engine. A pure function with no database access |
 | `api/app/domain/mapper` | Spoken answer to option code |

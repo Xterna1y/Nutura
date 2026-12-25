@@ -4,6 +4,7 @@ The database tests need TEST_DATABASE_URL, like test_postgres.py.
 """
 
 import csv
+import json
 
 import psycopg
 import pytest
@@ -136,7 +137,7 @@ def test_the_migration_keeps_yes_and_turns_the_rest_into_unknown(conn):
         ("home", "unknown"),
     )
     assert {i for i, (_, s) in found.items() if s == "yes"} == {SERVICE["harapan-day"], SERVICE["kl-memory"]}
-    text = next(r["text"]["en"] for r in codes.load("reasons") if r["code"] == "UNKNOWN_SUBSIDY")
+    text = json.loads((REPO_ROOT / "app/src/i18n/en.json").read_text("utf-8"))["reason"]["UNKNOWN_SUBSIDY"]
     reason = conn.execute("select kind, description from reason_code where code = 'UNKNOWN_SUBSIDY'")
     assert reason.fetchone() == {"kind": "unknown", "description": text}
     # What people confirm afterwards is kept when it runs again.

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { OptionList } from '../components/OptionList';
 import { Body, Button, Heading, Screen } from '../components/ui';
 import { categories, categoryLabel, suggestionLabel } from '../domain/codes';
@@ -10,15 +12,23 @@ import { useDraft } from '../state/draft';
 export function SuggestionsScreen({ navigation }: ScreenProps<'Suggestions'>) {
   const { t, label } = useText();
   const { answers, approvedSuggestions, setApprovedSuggestions } = useDraft();
+  const [atStart] = useState(approvedSuggestions);
   const sought = soughtCategories(answers);
   const suggested = suggestedTypes(answers).filter((s) => !sought.includes(s.category));
+  // Types agreed to earlier stay in the list, so they can always be taken off again.
+  const earlier = atStart.filter(
+    (c) => !sought.includes(c) && !suggested.some((s) => s.category === c),
+  );
   const options = suggested.length
-    ? suggested.map((s) => ({
-        code: s.category,
-        label: categoryLabel(s.category),
-        note: label(suggestionLabel(s.because)),
-      }))
-    : categories;
+    ? [
+        ...suggested.map((s) => ({
+          code: s.category,
+          label: categoryLabel(s.category),
+          note: label(suggestionLabel(s.because)),
+        })),
+        ...earlier.map((code) => ({ code, label: categoryLabel(code) })),
+      ]
+    : categories.filter((c) => !sought.includes(c.code));
   const chosen = approvedSuggestions.length + sought.length;
 
   return (

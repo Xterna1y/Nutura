@@ -1,26 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Linking } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { api } from '../api/client';
 import type { ServiceDetail } from '../api/types';
+import { ListenButton } from '../components/ListenButton';
 import { ProvenanceTag } from '../components/ProvenanceTag';
 import { ReasonList } from '../components/ReasonList';
 import { ScoreBadge } from '../components/ScoreBadge';
 import { ServicePhotos } from '../components/ServicePhotos';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel } from '../domain/codes';
+import { serviceFacts } from '../domain/facts';
 import { mapsUrl } from '../domain/maps';
-import { distanceText, reasonKind } from '../domain/reasons';
+import { distanceText, reasonKind, reasonText, truthful } from '../domain/reasons';
 import { useText } from '../i18n';
 import type { ScreenProps } from '../navigation';
 import { useSession } from '../state/session';
+import { colors, font } from '../theme';
+
+const Group = ({ children }: { children: string }) => (
+  <Text accessibilityRole="header" style={styles.group}>
+    {children}
+  </Text>
+);
 
 export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
   const { item } = route.params;
   // A place to call has no score or reasons.
   const match = 'display_score' in item ? item : null;
-  const reasons = match?.reasons ?? [];
-  const { t, label } = useText();
+  const reasons = truthful(match?.reasons ?? []);
+  const { t, label, language } = useText();
   const handle = useSession((s) => s.handle);
   const [detail, setDetail] = useState<ServiceDetail | null>(null);
   const [error, setError] = useState('');
@@ -39,7 +48,10 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
   const open = (url: string) =>
     void Linking.openURL(url).catch(() => setError('service.cannotOpen'));
   const kinds = (...wanted: string[]) => reasons.filter((r) => wanted.includes(reasonKind(r)));
-  const why = kinds('boost', 'matched', 'unmet');
+  const boost = kinds('boost');
+  const fits = kinds('matched');
+  const unmet = kinds('unmet', 'relaxed');
+  const sentences = (some: typeof fits) => some.map((r) => reasonText(r, t, language));
   const toAsk = kinds('unknown', 'ask');
   // Skip what the reasons above already say. Anything else unknown is still worth asking about.
   const covered = new Set<unknown>(
@@ -50,6 +62,14 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
   );
   if (detail?.cost_unit === 'free') covered.add('subsidy_accepted');
   const alsoAsk = (detail?.unknown_fields ?? []).filter((f) => !f.startsWith('rule_') && !covered.has(f));
+
+  const spoken = [
+    ...sentences(boost),
+    ...(fits.length ? [t('service.fits'), ...sentences(fits)] : []),
+    ...(unmet.length ? [t('service.unmet'), ...sentences(unmet)] : []),
+    ...(toAsk.length ? [t('service.check'), ...sentences(toAsk)] : []),
+    t('service.limits'),
+  ].join('. ');
 
   return (
     <Screen
@@ -107,10 +127,33 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
           ) : null}
         </>
       ) : null}
+      {detail ? (
+        <Card>
+          <Title>{t('service.details')}</Title>
+          {serviceFacts(detail, t, language).map(([name, value]) => (
+            <View key={name} accessible>
+              <Body muted>{name}</Body>
+              <Body>{value}</Body>
+            </View>
+          ))}
+          {detail.website ? (
+            <Button kind="plain" label={t('service.website')} onPress={() => open(detail.website!)} />
+          ) : null}
+          {detail.source_url && detail.source_url !== detail.website ? (
+            <Button kind="plain" label={t('service.source')} onPress={() => open(detail.source_url!)} />
+          ) : null}
+        </Card>
+      ) : null}
       {match ? (
         <Card>
           <Title>{t('service.why')}</Title>
-          <ReasonList reasons={why} />
+          <ListenButton text={spoken} />
+          <ReasonList reasons={boost} />
+          {fits.length ? <Group>{t('service.fits')}</Group> : null}
+          <ReasonList reasons={fits} />
+          {unmet.length ? <Group>{t('service.unmet')}</Group> : null}
+          <ReasonList reasons={unmet} />
+          <Body muted>{t('service.limits')}</Body>
         </Card>
       ) : null}
       {toAsk.length || alsoAsk.length ? (
@@ -123,3 +166,5 @@ export function ServiceDetailScreen({ route }: ScreenProps<'ServiceDetail'>) {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ group: { fontSize: font.body, fontWeight: '700', color: colors.text } });

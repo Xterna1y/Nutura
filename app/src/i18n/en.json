@@ -9,7 +9,7 @@
     "loading": "Loading",
     "soon": "This part is planned for later.",
     "demo": "Demo data",
-    "language": "Bahasa Melayu"
+    "language": "Language"
   },
   "errors": {
     "OFFLINE": "We cannot reach NUTURA. Check your internet and try again.",
@@ -38,7 +38,8 @@
     "body": "NUTURA saves your answers about the person you care for, including health and income details, to suggest services. Voice recordings are never kept.",
     "limits": "NUTURA gives suggestions only. It does not diagnose, and it cannot promise that a service will accept you.",
     "agree": "I agree",
-    "decline": "No, sign out"
+    "decline": "No, sign out",
+    "person": "By agreeing, you confirm that you help care for this person and may share these details. Ask them first if you can."
   },
   "tabs": {
     "Home": "Home",
@@ -50,9 +51,11 @@
   "home": {
     "title": "Find the right care",
     "start": "Answer the questions",
-    "resume": "Continue your answers",
+    "resume": "Continue answering",
     "edit": "Check or change your answers",
-    "safety": "Check home safety"
+    "safety": "Check home safety",
+    "safetyTitle": "Home safety",
+    "safetyBody": "Optional. Check your home room by room for possible hazards."
   },
   "before": {
     "title": "Before the questions",
@@ -62,23 +65,42 @@
   },
   "question": {
     "progress": "Question {{n}} of {{total}}",
-    "partA": "About you and the help you need",
-    "partB": "About the person you care for",
+    "step": "Step {{n}} of 4: {{name}}",
+    "step1": "Help needed",
+    "step2": "The person you care for",
+    "step3": "Daily life",
+    "step4": "Diagnosis and eligibility",
+    "optional": "Optional question {{n}} of {{total}}",
     "multi": "Choose all that apply",
-    "postcode": "Postcode"
+    "postcode": "Postcode",
+    "stop": "Stop for now",
+    "first": "Choose an answer first.",
+    "firstNotSure": "Choose an answer first. “Not sure” is fine.",
+    "firstPostcode": "Type a 5-digit postcode first."
+  },
+  "listen": {
+    "start": "Listen",
+    "stop": "Stop reading"
   },
   "voice": {
-    "speak": "Answer by voice",
-    "listening": "Listening",
+    "speak": "Speak your answer",
+    "listening": "Listening. Speak now.",
     "finished": "I have finished",
+    "note": "It stops 2 seconds after you finish speaking. NUTURA keeps no recording.",
+    "recognising": "Finding your answer",
     "isThisRight": "Is this right?",
-    "yes": "Yes",
-    "no": "No",
+    "heard": "We heard: “{{words}}”",
+    "willSave": "We will save: {{answer}}",
+    "yes": "Yes, save it",
+    "no": "No, that is wrong",
     "didYouMean": "Did you mean one of these?",
-    "retry": "We did not catch that. Please try once more.",
+    "none": "None of these",
+    "retry": "We did not get that right. Please try once more.",
     "tap": "Please tap your answer",
     "tapInstead": "Tap an answer instead",
-    "denied": "To answer by voice, allow the microphone in Settings."
+    "denied": "To answer by voice, allow the microphone in Settings.",
+    "unavailable": "Voice is not available on this phone right now. Please tap your answer.",
+    "example": "For example: “{{answer}}”"
   },
   "suggest": {
     "title": "These types may help",
@@ -92,7 +114,8 @@
     "missing": "Not answered yet",
     "finish": "Answer the questions marked below first.",
     "types": "Types of help to show",
-    "skipped": "Skipped"
+    "skipped": "Skipped",
+    "kept": "Your answers are kept on this phone."
   },
   "results": {
     "finding": "Finding services",
@@ -114,22 +137,78 @@
     "samePostcode": "In your postcode area",
     "comesToYou": "Comes to your home",
     "checked": "Details checked {{date}}",
+    "support": "Need to talk to someone? {{name}}: {{phone}}",
     "checkedOnline": "Checked online {{date}}. Please call to confirm.",
     "notVerified": "Not verified yet. Call to check the details.",
     "toCall": "More places nearby to call",
     "toCallHelp": "These are on an official government list, but we have not checked them. Call before you visit.",
     "callNumber": "Call {{phone}}",
-    "details": "See details",
-    "support": "Need to talk to someone? {{name}}: {{phone}}"
+    "widenNote": "Eligibility, access and verification rules stay the same.",
+    "details": "See details"
+  },
+  "reason": {
+    "BOOST_HOME_CONCERN": "Suggested because of your home check",
+    "BOOST_HOME_CONCERN_points": "Suggested because of your home check (+{{points}} points)",
+    "MATCHED_CATEGORY": "Offers {{category}}",
+    "MATCHED_HOME_BASED": "Comes to your home",
+    "MATCHED_DISTANCE": "About {{km}} km away",
+    "MATCHED_FREE": "Free service",
+    "MATCHED_BUDGET": "Within your monthly budget",
+    "MATCHED_LANGUAGE": "Speaks {{languages}}",
+    "MATCHED_SCHEDULE": "Open when you need help",
+    "MATCHED_DEMENTIA_CARE": "Staff trained in dementia care",
+    "UNMET_BUDGET": "Costs more than your budget",
+    "UNMET_LANGUAGE": "Does not list a language you chose",
+    "UNMET_SCHEDULE": "Does not cover all the times you need",
+    "UNKNOWN_VERIFICATION": "We have not verified this service yet",
+    "UNKNOWN_ACCESS": "Wheelchair access not confirmed",
+    "UNKNOWN_ELIGIBILITY": "Eligibility not confirmed: {{attribute}}",
+    "UNKNOWN_CARE": "Not confirmed: {{capability}}",
+    "UNKNOWN_COST": "Cost not listed",
+    "UNKNOWN_COST_UNIT": "Charged {{unit}}, so ask about the monthly cost",
+    "UNKNOWN_SUBSIDY": "Not free, so ask if a subsidy is available",
+    "UNKNOWN_LANGUAGE": "Languages not listed",
+    "UNKNOWN_SCHEDULE": "Opening times not listed",
+    "ASK_AGE": "Ask about the age requirement",
+    "ASK_CITIZENSHIP": "Ask about the citizenship requirement",
+    "ASK_INCOME": "Ask about the income requirement",
+    "ASK_OKU": "Ask if an OKU card is needed",
+    "ASK_DIAGNOSIS": "Ask if a diagnosis is needed",
+    "ASK_REFERRAL": "Ask if a referral letter is needed",
+    "ASK_MOBILITY": "Ask about step-free access if they need it",
+    "ASK_NURSING": "Ask about nursing care if they need it",
+    "ASK_WANDERING": "Ask how they keep people who wander safe",
+    "ASK_BUDGET": "Ask about the monthly cost",
+    "RELAXED_DISTANCE": "Further than the {{km}} km you chose",
+    "VERIFIED_ON": "Details checked {{date}}",
+    "UNKNOWN_CODE": "See the provider details",
+    "MATCHED_DISTANCE_near": "In your postcode area"
   },
   "service": {
-    "why": "Why this suggestion",
-    "check": "Please check with the provider",
+    "why": "Why we suggest this",
+    "check": "To check with the provider",
     "call": "Call",
     "whatsapp": "WhatsApp",
     "maps": "Open in Google Maps",
     "by": "Run by {{name}}",
-    "cannotOpen": "This phone cannot open that app."
+    "cannotOpen": "This phone cannot open that app.",
+    "fits": "Fits your answers",
+    "unmet": "Does not fit",
+    "limits": "The score shows how well the service fits your answers. It does not promise a place or that you qualify.",
+    "details": "About this service",
+    "website": "Open the website",
+    "source": "See where these details came from",
+    "who": "Who can use it",
+    "cost": "Cost",
+    "times": "Days and times",
+    "languages": "Staff languages",
+    "stepFree": "Step-free access",
+    "yes": "Yes",
+    "no": "No",
+    "free": "Free",
+    "to": "to",
+    "gte": "{{n}} and over",
+    "lte": "{{n}} and under"
   },
   "photos": {
     "of": "Photo of {{name}}: {{shows}}",
@@ -178,7 +257,7 @@
   },
   "safety": {
     "title": "Safety check",
-    "consent": "NUTURA will look at the photos you choose for possible hazards. Avoid photos that show people. Photos are checked and then not kept.",
+    "consent": "This is your home media consent. NUTURA will look at the photos you choose for possible hazards. Avoid photos that show people. Photos are checked and then not kept.",
     "agree": "I agree to a photo check",
     "room": "Which room?",
     "photos": "Add up to 3 photos",

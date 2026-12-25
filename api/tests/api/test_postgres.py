@@ -124,7 +124,7 @@ def real_directory(monkeypatch):
 
 
 def test_real_services_match_memory_mode(real_directory, sign_in, example):
-    example.update(distance_limit_km="ANY", income_band="B40", categories_sought=["DAY_CARE"])
+    example.update(distance_limit_km="ANY", income_band="RM5000_OR_LESS", categories_sought=["DAY_CARE"])
     counts = "select verification_status, count(*) from service where not is_demo group by 1 order by 1"
     assert real_directory.execute(counts).fetchall() == [("unverified", 5), ("verified", 15)]
     client = sign_in()

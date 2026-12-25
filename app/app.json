@@ -30,7 +30,14 @@
         {
           "photosPermission": "NUTURA uses the photos you choose to look for possible home safety concerns.",
           "cameraPermission": false,
-          "microphonePermission": false
+          "microphonePermission": "NUTURA uses the microphone when you choose to answer a question by voice."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "NUTURA uses the microphone when you choose to answer a question by voice.",
+          "speechRecognitionPermission": "NUTURA turns your spoken answer into text on this phone."
         }
       ]
     ],

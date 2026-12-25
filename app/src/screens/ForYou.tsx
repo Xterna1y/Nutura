@@ -2,11 +2,13 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ListenButton } from '../components/ListenButton';
+import { OnboardingButton } from '../components/OnboardingButton';
 import { PlaceToCallCard } from '../components/PlaceToCallCard';
 import { ServiceCard } from '../components/ServiceCard';
 import { Body, Button, Heading, Notice, Screen, Title } from '../components/ui';
 import { categoryLabel, suggestionLabel, supportContact } from '../domain/codes';
-import { lowerFirst } from '../domain/reasons';
+import { distanceText, lowerFirst } from '../domain/reasons';
 import { useText } from '../i18n';
 import type { TabProps } from '../navigation';
 import { useDraft } from '../state/draft';
@@ -16,9 +18,9 @@ import { colors, font, space, TOUCH } from '../theme';
 
 export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
   const { t, label } = useText();
-  const { run, loading, load, create } = useResults();
+  const { run, loading, relaxedKm, load, create } = useResults();
   const handle = useSession((s) => s.handle);
-  const { approvedSuggestions, setApprovedSuggestions } = useDraft();
+  const { approvedSuggestions, setApprovedSuggestions, unsearched } = useDraft();
   const [tab, setTab] = useState<'confirmed' | 'unconfirmed'>('confirmed');
   const [error, setError] = useState('');
 
@@ -54,21 +56,33 @@ export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
         ) : (
           <>
             <Body>{t('results.noRun')}</Body>
-            <Button label={t('home.start')} onPress={() => navigation.navigate('BeforeQuestions')} />
+            <OnboardingButton />
           </>
         )}
       </Screen>
     );
   }
 
-  const refresh = (categories = run.approved_categories, km?: number) =>
-    void attempt(() => create(run.profile_version_id, categories, km));
+  // Changed answers replace the old ones here, and a wider distance accepted for the old ones no longer counts.
+  const approved = unsearched?.approved ?? run.approved_categories;
+  const refresh = (categories = approved, km = unsearched ? undefined : relaxedKm) =>
+    void attempt(() => create(unsearched?.versionId ?? run.profile_version_id, categories, km));
   const addCategory = (code: string) => {
     setApprovedSuggestions([...new Set([...approvedSuggestions, code])]);
-    refresh([...run.approved_categories, code]);
+    refresh([...new Set([...approved, code])]);
   };
   const total = run.confirmed.length + run.unconfirmed.length;
   const items = run[tab];
+  const spoken = items
+    .map(({ service, distance_km, display_score }) =>
+      [
+        label({ en: service.name_en, ms: service.name_ms }),
+        label(categoryLabel(service.category_code)),
+        distanceText(distance_km, t),
+        t('results.scoreLabel', { score: display_score }),
+      ].join('. '),
+    )
+    .join('. ');
 
   return (
     <Screen top>
@@ -84,6 +98,7 @@ export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
       {total === 0 ? (
         <>
           <Title>{t('results.noMatch')}</Title>
+          {run.relaxation_options.length ? <Body muted>{t('results.widenNote')}</Body> : null}
           {run.relaxation_options.map((o) => (
             <Button
               key={`${o.type}-${o.distance_limit_km ?? o.category}`}
@@ -96,11 +111,12 @@ export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
               }
               onPress={() =>
                 o.type === 'DISTANCE'
-                  ? refresh(run.approved_categories, o.distance_limit_km!)
+                  ? refresh(approved, o.distance_limit_km!)
                   : addCategory(o.category!)
               }
             />
           ))}
+          <OnboardingButton />
           <Button
             kind="plain"
             label={t('results.support', { name: label(supportContact.name), phone: supportContact.phone })}
@@ -126,7 +142,7 @@ export function ForYouScreen({ navigation }: TabProps<'ForYou'>) {
             ))}
           </View>
           {tab === 'unconfirmed' ? <Body muted>{t('results.toCheckHelp')}</Body> : null}
-          {items.length === 0 ? <Body>{t('results.emptyTab')}</Body> : null}
+          {items.length === 0 ? <Body>{t('results.emptyTab')}</Body> : <ListenButton text={spoken} />}
           {items.map((item) => (
             <ServiceCard
               key={item.service_id}
@@ -177,6 +193,6 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabOn: { borderBottomColor: colors.primary },
-  tabText: { fontSize: font.body, color: colors.muted },
+  tabText: { fontSize: font.body, color: colors.muted, textAlign: 'center' },
   tabTextOn: { color: colors.primary, fontWeight: '700' },
 });

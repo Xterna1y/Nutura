@@ -44,7 +44,7 @@ B = replace(
     cost_unit="per_day",
     dementia_trained="yes",  # assumed. Personal care and secure environment unknown.
 )
-C = replace(A, id="C", rules=(EligibilityRule("income", "in", ("B40",)),))
+C = replace(A, id="C", rules=(EligibilityRule("income", "in", ("RM5000_OR_LESS",)),))
 D = replace(
     base,
     id="D",

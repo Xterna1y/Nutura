@@ -8,7 +8,11 @@ from typing import Any
 
 
 def holds(condition: dict[str, Any], answers: dict[str, Any]) -> bool:
+    if "any_of" in condition:
+        return any(holds(c, answers) for c in condition["any_of"])
     value = answers.get(condition["field"])
+    if "has" in condition:
+        return bool(set(value or []) & set(condition["has"]))
     if "in" in condition:
         return value in condition["in"]
     if "not_subset_of" in condition:

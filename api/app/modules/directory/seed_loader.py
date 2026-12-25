@@ -28,7 +28,7 @@ def _list(text: str) -> list[str]:
 
 
 def _rule(text: str) -> dict[str, Any]:
-    """ "income:in:B40|M40" or "citizenship:unknown"."""
+    """ "income:in:RM5000_OR_LESS|RM5001_10000" or "citizenship:unknown"."""
     attribute, operator, *value = text.split(":")
     return {"attribute": attribute, "operator": operator, "value": _list(value[0]) if value else []}
 

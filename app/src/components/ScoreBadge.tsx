@@ -15,7 +15,7 @@ export function ScoreBadge({ score }: { score: number }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 4 },
   score: { fontSize: font.heading, fontWeight: '700', color: colors.primary },
   rest: { fontSize: font.small, color: colors.muted },
 });

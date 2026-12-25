@@ -6,7 +6,7 @@ import { useText } from '../i18n';
 import { space } from '../theme';
 import { Body } from './ui';
 
-const MARKS: Record<string, string> = { boost: '+', matched: '✓', unmet: '✕', unknown: '?', ask: '?' };
+const MARKS: Record<string, string> = { boost: '+', matched: '✓', unmet: '–', relaxed: '–', unknown: '?', ask: '?' };
 
 export function ReasonList({ reasons }: { reasons: Reason[] }) {
   const { t, language } = useText();

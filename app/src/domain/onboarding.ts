@@ -26,6 +26,10 @@ export function toggle(selected: string[], code: string): string[] {
   return [...selected.filter((c) => !EXCLUSIVE.includes(c)), code];
 }
 
+/** Spoken answers join the ones already chosen, unless an exclusive answer replaces them as it does by tap. */
+export const add = (selected: string[], codes: string[]) =>
+  codes.reduce((all, code) => (all.includes(code) ? all : toggle(all, code)), selected);
+
 export const wantsSuggestions = (answers: Answers) =>
   (answers.categories_sought ?? []).includes('SUGGEST');
 
