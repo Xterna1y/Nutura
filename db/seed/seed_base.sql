@@ -590,7 +590,7 @@ insert into postcode_area (postcode, area_code, area_name, state, centroid) valu
 
 update ranking_config_version set is_active = false where version_no <> 1;
 
-insert into ranking_config_version (version_no, weights, params, is_active) values (1, '{"WC-01": 0.3, "WC-02": 0.2, "WC-03": 0.2, "WC-04": 0.15, "WC-05": 0.1, "WC-06": 0.05}'::jsonb, '{"boost_step": 0.08, "boost_max": 0.16, "any_distance_km": 50, "coverage_weight": 0.7, "capability_weight": 0.3, "suggested_category_weight": 0.5, "stale_months": 6, "recency_steps": [[2, 1.0], [4, 0.7], [6, 0.4]], "relax_steps_km": [5, 10, 20, 30], "schedule_exempt_categories": ["MEMORY_CLINIC", "EQUIPMENT_HOME_MOD"], "secure_care_categories": ["DAY_CARE", "RESPITE", "NURSING_HOME"], "nursing_rule_categories": null}'::jsonb, true)
+insert into ranking_config_version (version_no, weights, params, is_active) values (1, '{"WC-01": 0.3, "WC-02": 0.2, "WC-03": 0.2, "WC-04": 0.15, "WC-05": 0.1, "WC-06": 0.05}'::jsonb, '{"boost_step": 0.08, "boost_max": 0.16, "any_distance_km": 50, "coverage_weight": 0.7, "capability_weight": 0.3, "suggested_category_weight": 0.5, "stale_months": 6, "recency_steps": [[2, 1.0], [4, 0.7], [6, 0.4]], "relax_steps_km": [5, 10, 20, 30], "schedule_exempt_categories": ["MEMORY_CLINIC", "EQUIPMENT_HOME_MOD"], "secure_care_categories": ["DAY_CARE", "RESPITE", "NURSING_HOME"], "nursing_rule_categories": ["HOME_CARE", "DAY_CARE", "RESPITE", "NURSING_HOME"]}'::jsonb, true)
   on conflict (version_no) do update set weights = excluded.weights, params = excluded.params, is_active = true;
 
 commit;

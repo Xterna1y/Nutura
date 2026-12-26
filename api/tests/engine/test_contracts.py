@@ -16,7 +16,7 @@ def test_suggestion_cases():
 
 def test_every_reason_the_engine_uses_has_text():
     source = "".join(p.read_text() for p in (API_DIR / "app/domain/engine").glob("*.py"))
-    used = set(re.findall(r'"((?:MATCHED|UNMET|UNKNOWN|ASK|RELAXED|VERIFIED|HOME)_[A-Z_]+[A-Z])"', source))
+    used = set(re.findall(r'"((?:MATCHED|UNMET|UNKNOWN|ASK|RELAXED|VERIFIED|BOOST)_[A-Z_]+[A-Z])"', source))
     attributes = ["AGE", "CITIZENSHIP", "INCOME", "OKU", "DIAGNOSIS", "REFERRAL"]
     used |= {f"ASK_{a}" for a in attributes}
     assert len(used) > 25

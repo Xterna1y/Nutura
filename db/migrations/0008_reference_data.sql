@@ -26,7 +26,7 @@ insert into language (code, name_en, name_ms) values
   on conflict (code) do update set name_en = excluded.name_en, name_ms = excluded.name_ms;
 
 insert into reason_code (code, kind, description) values
-  ('HOME_CONCERN', 'boost', 'Suggested because of your home check (+{{points}} points)'),
+  ('BOOST_HOME_CONCERN', 'boost', 'Suggested because of your home check'),
   ('MATCHED_CATEGORY', 'matched', 'Offers {{category}}'),
   ('MATCHED_HOME_BASED', 'matched', 'Comes to your home'),
   ('MATCHED_DISTANCE', 'matched', 'About {{km}} km away'),

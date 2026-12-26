@@ -91,7 +91,7 @@ def test_boost_only_adds(profile, config):
     for key, item in after.items():
         assert item.base_score == before[key].base_score
         assert item.display_score >= before[key].display_score
-    assert after["D"].reasons[0].code == "HOME_CONCERN"
+    assert after["D"].reasons[0].code == "BOOST_HOME_CONCERN"
     assert after["D"].reasons[0].params == {"points": 8}
 
 
@@ -101,4 +101,4 @@ def test_boost_is_capped(profile, config):
 
 
 def test_concern_suggests_a_category_that_is_not_approved(profile, config):
-    assert ("EQUIPMENT_HOME_MOD", "HOME_CONCERN") in run(profile, config).suggested_categories
+    assert ("EQUIPMENT_HOME_MOD", "BOOST_HOME_CONCERN") in run(profile, config).suggested_categories

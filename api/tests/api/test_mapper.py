@@ -56,3 +56,104 @@ def test_numbers():
     assert parse_number("one thousand five hundred") == 1500
     assert parse_number("two hundred and fifty") == 250
     assert parse_number("no number here") is None
+
+
+@pytest.mark.parametrize(
+    ("question", "said", "expected", "band"),
+    [
+        # Malay
+        ("Q1", "saya cari jagaan harian", ["DAY_CARE"], "read_back"),
+        ("Q1", "klinik memori dan fisioterapi", ["MEMORY_CLINIC", "REHAB"], "read_back"),
+        ("Q2", "sepuluh kilometer", ["KM_10"], "read_back"),
+        ("Q2", "dalam dua puluh km lah", ["KM_20"], "read_back"),
+        ("Q2", "lima belas kilometer", ["KM_10"], "ask"),
+        ("Q2", "tak kisah", ["ANY"], "read_back"),
+        ("Q3", "seribu ringgit", ["RM500_1500"], "read_back"),
+        ("Q3", "dua ribu lima ratus", ["RM1500_3000"], "read_back"),
+        ("Q3", "2 ribu", ["RM1500_3000"], "read_back"),
+        ("Q3", "lebih kurang lapan ratus", ["RM500_1500"], "read_back"),
+        ("Q4", "hujung minggu je", ["WEEKEND"], "read_back"),
+        ("Q4", "isnin sampai jumaat", ["WEEKDAY_DAY"], "read_back"),
+        ("Q14", "doktor dah sahkan", ["YES"], "read_back"),
+        ("Q14", "dah disahkan", ["YES"], "read_back"),
+        ("Q6", "umur dia tujuh puluh lapan", ["A75_PLUS"], "read_back"),
+        ("Q7", "dia guna tongkat", ["NEEDS_HELP_OR_AID"], "read_back"),
+        ("Q7", "dia tak boleh jalan sendiri", ["WALKS_ALONE"], "ask"),
+        ("Q8", "ya, dia ada jatuh", ["YES"], "read_back"),
+        ("Q8", "tak pernah jatuh", ["NO"], "read_back"),
+        ("Q8", "tak tahu", ["NOT_SURE"], "read_back"),
+        ("Q9", "kadang-kadang", ["SOMETIMES"], "read_back"),
+        ("Q13", "Melayu dan Inggeris", ["MALAY", "ENGLISH"], "read_back"),
+        ("Q16", "tahap awal", ["EARLY"], "read_back"),
+        # Mixed
+        ("Q1", "I nak cari day care", ["DAY_CARE"], "read_back"),
+        ("Q3", "around lima ratus ringgit", ["RM500_1500"], "read_back"),
+        ("Q7", "she pakai wheelchair", ["WHEELCHAIR"], "read_back"),
+        ("Q8", "not sure lah", ["NOT_SURE"], "read_back"),
+        ("Q11", "sikit help je", ["SOME"], "read_back"),
+        # "Tidak" also means "not", so on its own inside a sentence it is checked, not assumed.
+        ("Q8", "tidak", ["NO"], "read_back"),
+        ("Q8", "tidak ingat sangat", ["NO"], "ask"),
+        # No answer in it
+        ("Q8", "cuaca hari ini panas", [], "fail"),
+    ],
+)
+def test_interpret_malay_and_mixed(question, said, expected, band):
+    test_interpret(question, said, expected, band)
+
+
+@pytest.mark.parametrize(
+    ("question", "said", "expected", "band"),
+    [
+        ("Q6", "she is under 60", ["U60"], "read_back"),
+        ("Q6", "umur bawah enam puluh", ["U60"], "read_back"),
+        ("Q3", "less than 500", ["U500"], "read_back"),
+        ("Q3", "lebih daripada tiga ribu", ["O3000"], "read_back"),
+        ("Q3", "3000 ke atas", ["O3000"], "read_back"),
+        ("Q3", "not more than 500", ["RM500_1500"], "read_back"),
+        ("Q3", "tak lebih tiga ribu", ["RM1500_3000"], "read_back"),
+        ("Q2", "less than 10 km", ["KM_10"], "read_back"),
+        ("Q2", "more than 10 km", ["KM_10"], "ask"),
+        ("Q3", "about 1500 to 3000", ["RM1500_3000"], "read_back"),
+        ("Q3", "dalam seribu lima ratus hingga tiga ribu", ["RM1500_3000"], "read_back"),
+        ("Q2", "5 to 10 km", ["KM_5"], "ask"),
+    ],
+)
+def test_limits_and_ranges(question, said, expected, band):
+    test_interpret(question, said, expected, band)
+
+
+def test_malay_commands():
+    assert interpret(codes.question("Q8"), "Tolong ulang")["command"] == "REPEAT"
+    assert interpret(codes.question("Q8"), "tak faham")["command"] == "REPEAT"
+    assert interpret(codes.question("Q8"), "soalan sebelum")["command"] == "BACK"
+
+
+def test_every_malay_label_and_phrase_maps_to_its_own_option():
+    for q in codes.questions():
+        for o in q["options"] if q["voice"] else []:
+            for said in (o["label"]["ms"], *o["phrases"]):
+                got = interpret(q, said)
+                assert got["option_codes"] == [o["code"]], (q["id"], o["code"], said, got)
+                assert got["confidence"] >= 0.85, (q["id"], o["code"], said, got)
+
+
+@pytest.mark.parametrize(
+    ("said", "number"),
+    [
+        ("lapan", 8),
+        ("sepuluh", 10),
+        ("sebelas", 11),
+        ("lima belas", 15),
+        ("tujuh puluh lapan", 78),
+        ("seratus dua puluh", 120),
+        ("seribu lima ratus", 1500),
+        ("dua ribu", 2000),
+        ("1 ribu 500", 1500),
+        ("1.5 ribu", 1500),
+        ("rm2000", 2000),
+        ("20km", 20),
+    ],
+)
+def test_malay_and_mixed_numbers(said, number):
+    assert parse_number(said) == number

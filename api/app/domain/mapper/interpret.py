@@ -8,12 +8,27 @@ import re
 from difflib import SequenceMatcher
 from typing import Any
 
-FILLERS = r"\b(um+|uh+|er+|erm|hmm+|well|like|please|maybe like|i think|lah|about|around)\b"
+FILLERS = (
+    r"\b(um+|uh+|er+|erm|hmm+|well|like|please|maybe like|i think|about|around|more or less"
+    r"|la|lah|eh|tolong|saya rasa|rasanya|lebih kurang|kurang lebih|kira kira)\b"
+)
+# Spoken Malay to the spelling used in options.json.
+SPOKEN = {
+    r"\b(tak|tk) ada\b|\btidak ada\b|\b(takde|takda|takdak)\b": "tiada",
+    r"\b(tak|tk|x)\b": "tidak",
+    r"\btau\b": "tahu",
+    r"\bdah\b": "sudah",
+}
 COMMANDS = {
-    "REPEAT": {"repeat", "repeat that", "say that again", "say again", "pardon"},
-    "BACK": {"back", "go back", "previous", "previous question"},
+    "REPEAT": {"repeat", "repeat that", "say that again", "say again", "pardon", "i don't understand"}
+    | {"ulang", "ulang semula", "ulang lagi", "cakap lagi sekali", "tidak faham"},
+    "BACK": {"back", "go back", "previous", "previous question"}
+    | {"balik", "kembali", "sebelum", "soalan sebelum", "soalan sebelumnya"},
 }
 NEGATIONS = {"not", "no", "never", "cannot", "can't", "don't", "doesn't", "isn't", "hasn't", "won't"}
+NEGATIONS |= {"tidak", "tiada", "bukan", "belum", "jangan"}
+# "Tidak" is both "no" and "not", so inside a sentence it is only a guess.
+BARE_NO = {"tidak", "tiada", "bukan", "belum"}
 UNITS = {
     w: n
     for n, w in enumerate(
@@ -21,7 +36,17 @@ UNITS = {
         "sixteen seventeen eighteen nineteen".split()
     )
 }
+UNITS |= {
+    w: n
+    for n, w in enumerate("kosong satu dua tiga empat lima enam tujuh lapan sembilan sepuluh sebelas".split())
+}
 TENS = {w: n * 10 for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+
+SCALES = {"hundred": 100, "ratus": 100, "thousand": 1000, "ribu": 1000}
+BETWEEN = r"\b(?:to|hingga|sampai|ke)\b(?! (?:atas|bawah)\b)"
+NOT_ABOVE = r"\b(?:not|no|tidak) (?:more than|over|lebih)\b"
+BELOW = r"\b(?:under|below|less than|bawah|kurang)\b"
+ABOVE = r"\b(?:over|above|more than|or more|lebih|ke atas)\b"
 
 SURE, LIKELY, MAYBE = 1.0, 0.9, 0.7
 
@@ -29,33 +54,49 @@ SURE, LIKELY, MAYBE = 1.0, 0.9, 0.7
 def normalise(text: str) -> str:
     text = text.lower().replace("’", "'")
     text = re.sub(r"(?<=\d),(?=\d)", "", text)
-    text = re.sub(r"[^\w\s']", " ", text)
-    return " ".join(re.sub(FILLERS, " ", text).split())
+    text = re.sub(r"(?<!\d)\.|\.(?!\d)|[^\w\s'.]", " ", text)
+    text = " ".join(re.sub(FILLERS, " ", " ".join(text.split())).split())
+    for spoken, written in SPOKEN.items():
+        text = re.sub(spoken, written, text)
+    return text
 
 
 def parse_number(text: str) -> float | None:
-    """Reads the first number, in digits or in English words up to 999,999."""
-    if m := re.search(r"\d+(?:\.\d+)?", text):
-        return float(m.group())
-    total = current = 0
-    seen = False
-    for word in text.split():
-        if word in UNITS:
+    """Reads the first number up to 999,999: digits, English or Malay words, or a mix ("2 ribu")."""
+    total = current = 0.0
+    seen = last_was_digits = False
+    # "rm2000" and "20km" are split so the digits stand alone.
+    for word in re.findall(r"\d+(?:\.\d+)?|[^\W\d]+", text):
+        is_digits = word[0].isdigit()
+        if is_digits:
+            if last_was_digits:
+                break
+            current += float(word)
+        elif word in UNITS:
             current += UNITS[word]
         elif word in TENS:
             current += TENS[word]
-        elif word == "hundred" and seen:
-            current *= 100
-        elif word == "thousand" and seen:
-            total, current = total + current * 1000, 0
+        elif word == "seratus":
+            current += 100
+        elif word == "seribu":
+            total += 1000
+        elif word == "belas" and seen:
+            current += 10
+        elif word == "puluh" and seen:
+            current += current % 10 * 9  # 102 (seratus dua) becomes 120
+        elif word in SCALES and seen:
+            if SCALES[word] == 1000:
+                total, current = total + current * 1000, 0.0
+            else:
+                current *= 100
         elif word == "and" and seen:
             continue
         elif seen:
             break
         else:
             continue
-        seen = True
-    return float(total + current) if seen else None
+        seen, last_was_digits = True, is_digits
+    return total + current if seen else None
 
 
 def _result(
@@ -81,13 +122,40 @@ def _from_number(options: list[dict[str, Any]], number: float) -> dict[str, Any]
     return _result(near[:1], MAYBE, near[1:]) if near else None
 
 
+def _from_spoken_number(options: list[dict[str, Any]], text: str) -> dict[str, Any] | None:
+    """Reads "10 km", "under 60", "3000 ke atas" and "1500 to 3000"."""
+    # The middle of a spoken range falls inside the option that covers it.
+    ends = [parse_number(part) for part in re.split(BETWEEN, text, maxsplit=1)]
+    if len(ends) == 2 and ends[0] is not None and ends[1] is not None:
+        return _from_number(options, (ends[0] + ends[1]) / 2)
+    number = parse_number(text)
+    if number is None:
+        return None
+    if re.search(NOT_ABOVE, text):
+        return _from_number(options, number)
+    if re.search(BELOW, text):
+        below = _from_number(options, number - 1)
+        # "Under 10 km" is the 10 km option, because distances are limits.
+        return below if below and below["confidence"] == LIKELY else _from_number(options, number)
+    if re.search(ABOVE, text):
+        return _from_number(options, number + 1)
+    return _from_number(options, number)
+
+
+def _phrases(option: dict[str, Any]) -> set[str]:
+    """Both languages are always tried, because people mix them."""
+    return {normalise(p) for p in (*option["label"].values(), *option["phrases"])}
+
+
 def _phrase_hits(options: list[dict[str, Any]], text: str) -> list[tuple[int, int, str, float]]:
     """(start, end, code, confidence) for each phrase found as whole words."""
     hits = []
     for o in options:
-        for phrase in {normalise(p) for p in (o["label"]["en"], *o["phrases"])}:
+        for phrase in _phrases(o):
             for m in re.finditer(rf"(?<![\w']){re.escape(phrase)}(?![\w'])", text):
                 confidence = SURE if phrase == text else LIKELY
+                if phrase in BARE_NO and phrase != text:
+                    confidence = MAYBE
                 before = text[: m.start()].split()[-3:]
                 # "can't walk alone" must not be read as "walks alone".
                 if NEGATIONS & set(before) and not NEGATIONS & set(phrase.split()):
@@ -116,9 +184,8 @@ def interpret(question: dict[str, Any], transcript: str) -> dict[str, Any]:
     hits = _phrase_hits(options, text)
     whole = [h for h in hits if h[3] == SURE]
     has_ranges = any("range" in o for o in options)
-    if not whole and has_ranges and (number := parse_number(text)) is not None:
-        if found := _from_number(options, number):
-            return found
+    if not whole and has_ranges and (found := _from_spoken_number(options, text)):
+        return found
 
     if hits:
         codes = list(dict.fromkeys(h[2] for h in hits))
@@ -133,10 +200,7 @@ def interpret(question: dict[str, Any], transcript: str) -> dict[str, Any]:
     scored = sorted(
         (
             (
-                max(
-                    SequenceMatcher(None, text, normalise(p)).ratio()
-                    for p in (o["label"]["en"], *o["phrases"])
-                ),
+                max(SequenceMatcher(None, text, p).ratio() for p in _phrases(o)),
                 o["code"],
             )
             for o in options

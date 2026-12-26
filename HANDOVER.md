@@ -173,7 +173,7 @@ POST /v1/recommendations
                      "boost": 0.0, "distance_km": 4.2,
                      "reasons": [ {"code":"MATCHED_CATEGORY","params":{"category":"DAY_CARE"}} ] } ],
   "unconfirmed": [ ... same shape ... ],
-  "suggested_categories": [ {"code":"EQUIPMENT_HOME_MOD","because":"HOME_CONCERN"} ],
+  "suggested_categories": [ {"code":"EQUIPMENT_HOME_MOD","because":"BOOST_HOME_CONCERN"} ],
   "relaxation_options": [] }
 ```
 
@@ -351,7 +351,7 @@ Weights are stored in a `ranking_config` table with a version number, not hard-c
 - UNMET_BUDGET, UNMET_LANGUAGE, UNMET_SCHEDULE
 - UNKNOWN_VERIFICATION, UNKNOWN_ACCESS, UNKNOWN_ELIGIBILITY, UNKNOWN_COST, UNKNOWN_COST_UNIT, UNKNOWN_LANGUAGE
 - ASK_INCOME (and the other ASK_ codes)
-- HOME_CONCERN (name still to confirm vs ENV_CONCERN)
+- BOOST_HOME_CONCERN
 - RELAXED_DISTANCE, VERIFIED_ON
 
 The panel shows up to 3 matched reasons, all unmet reasons, then unknown and ask reasons under "Please check with the provider".
@@ -482,7 +482,7 @@ Design rules:
 - [ ] The B40-only service never appears for an M40 profile (shown in a test).
 - [ ] An unknown wheelchair-access service appears under To check with "Wheelchair access not confirmed".
 - [ ] The service detail shows "Details checked [date]", and the Call and WhatsApp buttons open the phone apps.
-- [ ] (Module B) Confirming a concern marks the results out of date. Refresh boosts a related service with the HOME_CONCERN reason. No other score goes down.
+- [ ] (Module B) Confirming a concern marks the results out of date. Refresh boosts a related service with the BOOST_HOME_CONCERN reason. No other score goes down.
 - [ ] The engine tests pass in CI.
 
 ---
@@ -492,7 +492,7 @@ Design rules:
 | Decision | Default for now |
 |---|---|
 | Ranking weights and boost size | As in Section 8, pending client sign-off |
-| Reason code name | HOME_CONCERN vs ENV_CONCERN; default HOME_CONCERN |
+| Reason code name | Settled: BOOST_HOME_CONCERN |
 | B40 / M40 / T20 ringgit ranges | Leave labels without numbers until the client confirms |
 | Questions to drop if onboarding exceeds 5 minutes | A4, then A2, then B12 |
 | Supabase Queues vs Redis + RQ | Not needed for the demo |

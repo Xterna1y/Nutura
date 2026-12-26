@@ -45,6 +45,11 @@
       "RESPITE",
       "NURSING_HOME"
     ],
-    "nursing_rule_categories": null
+    "nursing_rule_categories": [
+      "HOME_CARE",
+      "DAY_CARE",
+      "RESPITE",
+      "NURSING_HOME"
+    ]
   }
 }

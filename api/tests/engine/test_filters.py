@@ -93,6 +93,18 @@ def test_mc03_without_an_address_only_home_visits_match(place):
     assert place({**home, "covers_area": False}, distance_limit_km="ANY")[0] == "excluded"
 
 
+@pytest.mark.parametrize("change", [{}, {"transport": "yes"}])
+def test_widened_search_does_not_say_a_far_service_fits(place, change):
+    # Decision 11: past the distance the caregiver chose, only RELAXED_DISTANCE is shown.
+    _, reasons = place({"distance_km": 15.0, **change}, relaxed=20, can_escort="NO")
+    assert "RELAXED_DISTANCE" in reasons and "MATCHED_DISTANCE" not in reasons
+
+
+def test_widened_search_still_says_a_near_service_fits(place):
+    _, reasons = place({"distance_km": 9.0}, relaxed=20)
+    assert "MATCHED_DISTANCE" in reasons and "RELAXED_DISTANCE" not in reasons
+
+
 @pytest.mark.parametrize(
     ("service", "answers", "group", "reason"),
     [
@@ -104,7 +116,12 @@ def test_mc03_without_an_address_only_home_visits_match(place):
         (rule("age", "gte", "60"), {"age_band": "U60"}, "excluded", None),
         (rule("age", "gte", "70"), {"age_band": "A65_74"}, "unconfirmed", "UNKNOWN_ELIGIBILITY"),
         (rule("citizenship", "unknown"), {}, "unconfirmed", "UNKNOWN_ELIGIBILITY"),
-        (rule("referral", "in", "HAS_LETTER"), {"referral_status": "NO_LETTER"}, "excluded", None),
+        (
+            rule("referral", "in", "HAS_LETTER"),
+            {"referral_status": "NO_LETTER"},
+            "unconfirmed",
+            "UNKNOWN_ELIGIBILITY",
+        ),
         (rule("referral", "in", "HAS_LETTER"), {"referral_status": None}, "confirmed", "ASK_REFERRAL"),
     ],
 )
@@ -135,6 +152,27 @@ def test_mc06_nursing_and_secure_care(place):
     assert place({"secure_environment": "no"}, wandering="SOMETIMES")[0] == "confirmed"
     group, reasons = place({"nursing_care": "no"}, nursing_need="NOT_SURE")
     assert group == "confirmed" and "ASK_NURSING" in reasons
+
+
+@pytest.mark.parametrize(
+    ("category", "group"),
+    [
+        ("HOME_CARE", "excluded"),
+        ("DAY_CARE", "excluded"),
+        ("RESPITE", "excluded"),
+        ("NURSING_HOME", "excluded"),
+        ("MEMORY_CLINIC", "confirmed"),
+        ("REHAB", "confirmed"),
+        ("NGO_SUPPORT", "confirmed"),
+        ("PATIENT_TRANSPORT", "confirmed"),
+        ("EQUIPMENT_HOME_MOD", "confirmed"),
+    ],
+)
+def test_mc06_nursing_applies_only_to_hands_on_care(profile, config, category, group):
+    s = replace(OK, categories=(category,), nursing_care="no")
+    p = profile.model_copy(update={"nursing_need": "YES"})
+    r = recommend(p, [s], [category], [], config, reference(), TODAY)
+    assert ("confirmed" if r.confirmed else "excluded") == group
 
 
 def test_mc07_free_only(place):
