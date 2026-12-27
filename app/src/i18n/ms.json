@@ -7,9 +7,10 @@
     "skip": "Langkau soalan ini",
     "retry": "Cuba lagi",
     "loading": "Memuatkan",
-    "soon": "Bahagian ini dirancang untuk kemudian.",
     "demo": "Data demo",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "comingSoon": "Akan datang. Halaman ini belum siap.",
+    "seeForYou": "Lihat perkhidmatan untuk anda"
   },
   "errors": {
     "OFFLINE": "Kami tidak dapat menghubungi NUTURA. Semak internet anda dan cuba lagi.",
@@ -285,5 +286,14 @@
     "problem_TOO_SMALL": "Terlalu kecil. Gunakan gambar yang diambil dengan kamera telefon.",
     "note_SOFT": "Sedikit kabur. Gambar yang lebih jelas lebih membantu.",
     "note_PERSON": "Menunjukkan seseorang. Lain kali, ambil gambar tanpa orang."
+  },
+  "discover": {
+    "body": "Tidak lama lagi, anda boleh melihat semua perkhidmatan penjagaan demensia di Lembah Klang mengikut jenis, bukan hanya yang sepadan dengan jawapan anda.",
+    "types": "Jenis yang boleh anda lihat"
+  },
+  "saved": {
+    "body": "Tidak lama lagi, anda boleh menyimpan perkhidmatan supaya mudah dicari semula dan dibandingkan.",
+    "empty": "Belum ada yang disimpan",
+    "emptyBody": "Perkhidmatan yang anda simpan akan dipaparkan di sini."
   }
 }

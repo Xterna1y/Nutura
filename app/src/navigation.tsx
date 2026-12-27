@@ -16,7 +16,7 @@ import { BeforeQuestionsScreen } from './screens/BeforeQuestions';
 import { ConsentScreen } from './screens/Consent';
 import { ForYouScreen } from './screens/ForYou';
 import { HomeScreen } from './screens/Home';
-import { PlaceholderScreen } from './screens/Placeholder';
+import { DiscoverScreen, SavedScreen } from './screens/Placeholder';
 import { QuestionScreen } from './screens/Question';
 import { ReviewScreen } from './screens/Review';
 import { SafetyCheckScreen } from './screens/SafetyCheck';
@@ -97,8 +97,8 @@ function Tabs() {
     >
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="ForYou" component={ForYouScreen} />
-      <Tab.Screen name="Discover" component={PlaceholderScreen} />
-      <Tab.Screen name="Saved" component={PlaceholderScreen} />
+      <Tab.Screen name="Discover" component={DiscoverScreen} />
+      <Tab.Screen name="Saved" component={SavedScreen} />
       <Tab.Screen name="Safety" component={SafetyCheckScreen} />
     </Tab.Navigator>
   );

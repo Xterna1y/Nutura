@@ -7,9 +7,10 @@
     "skip": "Skip this question",
     "retry": "Try again",
     "loading": "Loading",
-    "soon": "This part is planned for later.",
     "demo": "Demo data",
-    "language": "Language"
+    "language": "Language",
+    "comingSoon": "Coming soon. This page is not ready yet.",
+    "seeForYou": "See services for you"
   },
   "errors": {
     "OFFLINE": "We cannot reach NUTURA. Check your internet and try again.",
@@ -285,5 +286,14 @@
     "problem_TOO_SMALL": "Too small. Use a photo taken with the phone's camera.",
     "note_SOFT": "A little blurry. A sharper photo helps.",
     "note_PERSON": "Shows a person. Next time, take photos without people."
+  },
+  "discover": {
+    "body": "Soon you will be able to browse every dementia care service in the Klang Valley by type, not only the ones matched to your answers.",
+    "types": "Types you will be able to browse"
+  },
+  "saved": {
+    "body": "Soon you will be able to save services, so you can find them again and compare them.",
+    "empty": "Nothing saved yet",
+    "emptyBody": "Services you save will appear here."
   }
 }
